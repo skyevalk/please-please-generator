@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Please Please Generator</title>
 <style>
-:root{color-scheme:light;--ink:#290b37;--paper:#f8f2f8;--line:#e6d9e8;--pink:#ff3b82;--muted:#6d5773;--plum:#240b32}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:0 32px 38px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:73px;gap:12px}.brand{font-weight:850;font-size:19px;letter-spacing:-.06em}.brand b{color:#bb1258}a{color:inherit;text-underline-offset:3px}.intro{padding:33px 0 25px}h1{font-size:clamp(34px,6.8vw,91px);line-height:.98;letter-spacing:-.075em;margin:0 0 15px;font-weight:890}.intro p{margin:0;color:var(--muted);font-size:16px}.workspace{display:grid;grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:22px;min-width:0}h2{font-size:23px;letter-spacing:-.04em;margin:0 0 15px}fieldset{padding:0;border:0;margin:0 0 15px;min-width:0}legend,.label{font-weight:750;display:block;margin-bottom:7px}.chips{display:flex;flex-wrap:wrap;gap:6px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button,select,input[type=text]{min-height:38px;border:1px solid var(--line);border-radius:10px;background:white;padding:7px 10px}button:hover{border-color:#9c6ba6}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #a01960;outline-offset:3px}input[type=text],select{width:100%}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.minor{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:8px}input[type=range]{width:100%;margin:1px 0;accent-color:#b51761;cursor:pointer}.screen{height:clamp(185px,24vw,310px);border-radius:15px;background:#1a1122;position:relative;overflow:hidden;isolation:isolate;color:#fff;--anchor:70%;--alpha:.65;display:grid;place-items:center}.screen:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at var(--anchor) 32%,#ed409a 0%,#6e297e 35%,transparent 68%);opacity:var(--alpha);z-index:-1}.screen[data-place=right]{--anchor:27%}.screen[data-place=bottom]{--anchor:65%}.screen[data-vol="0"]{--alpha:.17}.screen[data-vol="2"]{--alpha:.9}.screen[data-mode=none]{background:#f5eafa;color:var(--ink);--alpha:0}.screen[data-mode=archive]{background:#291e36;--alpha:.14}.screen small{position:absolute;top:11px;left:12px;background:#210d2d;color:white;padding:4px 8px;border-radius:20px}.space{position:absolute;left:6%;top:39%;width:32%;height:28%;border:1px dashed currentColor;opacity:.72;border-radius:8px;display:grid;place-items:center;font-size:12px;text-align:center;padding:5px}.screen[data-place=right] .space{left:auto;right:6%}.screen[data-place=bottom] .space{left:6%;top:auto;bottom:7%;width:88%;height:21%}.motif{position:absolute;left:48%;top:22%;width:43%;height:62%;display:grid;align-content:center;justify-items:center;gap:9px;text-align:center}.screen[data-place=right] .motif{left:9%}.screen[data-place=bottom] .motif{left:29%;top:16%;height:52%}.screen[data-place=center] .motif{left:24%;width:52%}.screen[data-place=center] .space,.screen[data-mode=none] .motif{display:none}.screen[data-mode=none] .space{left:12%;width:76%;top:31%;height:40%}.motif span{background:#f8d9f0;color:var(--ink);border-radius:20px;padding:5px 13px;font-size:clamp(12px,1.35vw,18px);font-weight:800;max-width:100%;overflow-wrap:anywhere;line-height:1.16}.motif span:first-child{transform:rotate(-8deg)}.motif span:last-child{transform:rotate(8deg);background:#ff77a9}.screen[data-vol="0"] .motif{transform:scale(.82)}.screen[data-vol="2"] .motif{transform:scale(1.13)}.screen[data-place=center][data-mode=none] .space{display:grid}.result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:15px 0 8px}.result-head h2{margin:0}textarea{display:block;width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#faf6fa;padding:12px;font:13px/1.55 ui-monospace,monospace}.copy{background:var(--pink);border-color:transparent;font-weight:850}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.status{font-size:13px;color:var(--muted)}.hint{color:var(--muted);font-size:13px;margin:6px 0 0}.idea{padding:10px;border-radius:10px;background:#f8eff8;margin:0 0 14px;min-height:43px}.idea p{margin:0}.off,[hidden]{display:none!important}details{margin-top:14px}summary{cursor:pointer;font-weight:750}details .row{margin-top:8px}footer{margin-top:19px;color:var(--muted);font-size:12px;display:flex;gap:13px;flex-wrap:wrap}@media(max-width:850px){.workspace{grid-template-columns:1fr}.screen{height:245px}}@media(max-width:480px){main{padding:0 13px 22px}.panel{padding:15px}.row{grid-template-columns:1fr}.intro{padding-top:25px}header{min-height:55px}header a{display:none}}
+:root{color-scheme:light;--ink:#290b37;--paper:#f8f2f8;--line:#e6d9e8;--pink:#ff3b82;--muted:#6d5773;--plum:#240b32}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:0 32px 38px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:73px;gap:12px}.brand{font-weight:850;font-size:19px;letter-spacing:-.06em}.brand b{color:#bb1258}a{color:inherit;text-underline-offset:3px}.intro{padding:33px 0 25px}h1{font-size:clamp(34px,6.8vw,91px);line-height:.98;letter-spacing:-.075em;margin:0 0 15px;font-weight:890}.intro p{margin:0;color:var(--muted);font-size:16px}.workspace{display:grid;grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:22px;min-width:0}h2{font-size:23px;letter-spacing:-.04em;margin:0 0 15px}fieldset{padding:0;border:0;margin:0 0 15px;min-width:0}legend,.label{font-weight:750;display:block;margin-bottom:7px}.chips{display:flex;flex-wrap:wrap;gap:6px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button,select,input[type=text]{min-height:38px;border:1px solid var(--line);border-radius:10px;background:white;padding:7px 10px}button:hover{border-color:#9c6ba6}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #a01960;outline-offset:3px}input[type=text],select{width:100%}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.minor{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:8px}input[type=range]{width:100%;margin:1px 0;accent-color:#b51761;cursor:pointer}.screen{height:clamp(185px,24vw,310px);border-radius:15px;background:#1a1122;position:relative;overflow:hidden;isolation:isolate;color:#fff;--anchor:70%;--alpha:.65;display:grid;place-items:center}.screen:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at var(--anchor) 32%,#ed409a 0%,#6e297e 35%,transparent 68%);opacity:var(--alpha);z-index:-1}.screen[data-light=cool]:before{background:radial-gradient(ellipse at var(--anchor) 32%,#e632aa 0%,#4238b5 39%,transparent 68%)}.screen[data-light=detail]:before{background:radial-gradient(ellipse at var(--anchor) 32%,#ffe6d8 0%,#923a87 28%,transparent 65%)}.screen[data-place=right]{--anchor:27%}.screen[data-place=bottom]{--anchor:65%}.screen[data-vol="0"]{--alpha:.17}.screen[data-vol="2"]{--alpha:.9}.screen[data-mode=none]{background:#f5eafa;color:var(--ink);--alpha:0}.screen[data-mode=archive]{background:#291e36;--alpha:.14}.screen small{position:absolute;top:11px;left:12px;background:#210d2d;color:white;padding:4px 8px;border-radius:20px}.space{position:absolute;left:6%;top:39%;width:32%;height:28%;border:1px dashed currentColor;opacity:.72;border-radius:8px;display:grid;place-items:center;font-size:12px;text-align:center;padding:5px}.screen[data-place=right] .space{left:auto;right:6%}.screen[data-place=bottom] .space{left:6%;top:auto;bottom:7%;width:88%;height:21%}.motif{position:absolute;left:48%;top:22%;width:43%;height:62%;display:grid;align-content:center;justify-items:center;gap:9px;text-align:center}.screen[data-place=right] .motif{left:9%}.screen[data-place=bottom] .motif{left:29%;top:16%;height:52%}.screen[data-place=center] .motif{left:24%;width:52%}.screen[data-place=center] .space,.screen[data-mode=none] .motif{display:none}.screen[data-mode=none] .space{left:12%;width:76%;top:31%;height:40%}.motif span{background:#f8d9f0;color:var(--ink);border-radius:20px;padding:5px 13px;font-size:clamp(12px,1.35vw,18px);font-weight:800;max-width:100%;overflow-wrap:anywhere;line-height:1.16}.motif span:first-child{transform:rotate(-8deg)}.motif span:last-child{transform:rotate(8deg);background:#ff77a9}.screen[data-vol="0"] .motif{transform:scale(.82)}.screen[data-vol="2"] .motif{transform:scale(1.13)}.screen[data-place=center][data-mode=none] .space{display:grid}.result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:15px 0 8px}.result-head h2{margin:0}textarea{display:block;width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#faf6fa;padding:12px;font:13px/1.55 ui-monospace,monospace}.copy{background:var(--pink);border-color:transparent;font-weight:850}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.status{font-size:13px;color:var(--muted)}.hint{color:var(--muted);font-size:13px;margin:6px 0 0}.idea{padding:10px;border-radius:10px;background:#f8eff8;margin:0 0 14px;min-height:43px}.idea p{margin:0}.off,[hidden]{display:none!important}details{margin-top:14px}summary{cursor:pointer;font-weight:750}details .row{margin-top:8px}footer{margin-top:19px;color:var(--muted);font-size:12px;display:flex;gap:13px;flex-wrap:wrap}@media(max-width:850px){.workspace{grid-template-columns:1fr}.screen{height:245px}}@media(max-width:480px){main{padding:0 13px 22px}.panel{padding:15px}.row{grid-template-columns:1fr}.intro{padding-top:25px}header{min-height:55px}header a{display:none}}
 </style>
 </head>
 <body><main>
@@ -19,10 +19,11 @@
 <div id="object-controls">
 <fieldset><legend>Предметная пара</legend><div class="row"><label>Предмет темы<select id="themeObject"></select></label><label>Предмет квиза<select id="quizObject"></select></label></div><p class="hint">Тема даёт первую подсказку. Предмет квиза привязывает кадр к игре.</p></fieldset>
 <div class="idea"><p id="idea"></p></div>
+<fieldset id="studio-controls"><legend>Постановка и свет</legend><div class="row"><label>Постановка<select id="staging"><option value="auto">По типу слайда</option><option value="float">В воздухе</option><option value="table">На столе</option></select></label><label>Свет<select id="light"><option value="warm">Персик → фуксия → фиолетовый</option><option value="cool">Фиолетовый → маджента → синий</option><option value="detail">Белый ключевой + цветной контровой</option></select></label></div></fieldset>
 <fieldset><label class="label" id="sceneLabel" for="scene">Своя ситуация</label><input id="scene" type="text" placeholder="Например, карандаш застрял в кубике льда"></fieldset>
 </div>
 <fieldset id="volume-field"><label class="label" for="volume">Громкость · <output id="volName" for="volume"></output></label><input type="range" id="volume" min="0" max="2" step="1"><div class="minor"><span>Тихо</span><span>Нормально</span><span>Громко</span></div><p class="hint" id="volHint"></p></fieldset>
-<details><summary>Кадрирование</summary><div class="row"><label>Место под текст<select id="place"><option value="left">Слева</option><option value="right">Справа</option><option value="bottom">Внизу</option><option value="center">Без резерва</option></select></label><label>Формат<select id="ratio"><option>16:9</option><option>4:3</option><option>1:1</option><option>4:5</option><option>9:16</option><option>3:2</option><option>2:3</option></select></label></div></details>
+<details><summary>Кадрирование</summary><div class="row"><label>Место под текст<select id="place"><option value="left">Слева</option><option value="right">Справа</option><option value="bottom">Внизу</option><option value="center">Без резерва</option></select></label><label>Формат<select id="ratio"><option>16:9</option><option>4:3</option><option>1:1</option><option>4:5</option><option>3:4</option><option>9:16</option><option>3:2</option><option>2:3</option></select></label></div></details>
 </section>
 <section class="panel" aria-labelledby="outputTitle">
 <div class="screen" id="screen" role="img"><small>Схема кадра</small><div class="space" id="space"></div><div class="motif" id="motif"></div></div>
@@ -46,7 +47,7 @@ const roles = {
  everyday: ['Бытовая ситуация',1,'left','flash','Возьми знакомое действие, в котором предметы естественно встречаются.']
 };
 const themes = {
- general:['Про всё',['настольный глобус','кубик Рубика','настольные часы']],
+ general:['Про всё',['настольный глобус','кубик Рубика','настольные часы','винтажный латунный мегафон','латунный каркасный глобус']],
  cinema:['Кино',['кинохлопушка','ведёрко попкорна','катушка киноплёнки']],
  music:['Музыка',['виниловая пластинка','кассетный плеер','проводные наушники']],
  games:['Игры и фэндомы',['игровой контроллер','волшебная палочка','игральный кубик']],
@@ -54,15 +55,15 @@ const themes = {
  science:['Наука и логика',['магнит-подкова','лупа','призма']],
  nostalgia:['90-е и 00-е',['раскладной телефон','видеокассета VHS','компакт-диск']],
  partner:['Партнёр',['коробка продукта партнёра','плеер','предмет продукта партнёра']],
- everyday:['Повседневность',['бумажный стакан кофе','кубик льда','связка ключей']]
+ everyday:['Повседневность',['бумажный стакан кофе','кубик льда','связка ключей','винтажная настольная лампа','ноутбук с пустым светящимся экраном','белая офисная кружка','красный степлер']]
 };
-const quiz = ['кубок','микрофон','бланк ответов','карандаш','бокал','кусок пиццы','кнопка ответа','баббл-реплика'];
-const modes = {flash:'Предметы на вспышке',glass:'Стекло · B2B',archive:'Фото из архива',none:'Без картинки'};
+const quiz = ['кубок','микрофон','бланк ответов','карандаш','бокал','кусок пиццы','кнопка ответа','баббл-реплика','стопка бланков','бокал со льдом','поднос с начос','пинта пива'];
+const modes = {flash:'Предметная съёмка',glass:'Стекло · B2B',archive:'Фото из архива',none:'Без картинки'};
 const models = {mj:'Midjourney',nano:'Nano Banana',gpt:'ChatGPT Image'};
 const volumes = [
  ['Тихо','Компактная пара, мягкий контраст, много воздуха.','Компактная предметная пара занимает небольшую часть кадра. Сдержанный контраст, спокойный ракурс, без обрезки ключевых предметов.'],
  ['Нормально','Предметная сцена, заметный цвет и масштаб.','Средний план. Предметы крупные и узнаваемые, заметный цветовой акцент и ясное взаимодействие.'],
- ['Громко','Крупный план, активный свет, выход за край.','Плотный крупный план, активный контрастный свет, смелая диагональ и частичный выход за край на стороне предметов. Ключевое взаимодействие читается.']
+ ['Громко','Крупный план, заметная разница в масштабе и ярче контровой свет.','Плотный крупный план, активный контрастный свет, смелая диагональ и частичный выход за край на стороне предметов. Ключевое взаимодействие читается.']
 ];
 const placement = {
  left:'Правая часть кадра для действия, слева оставь около 40% спокойного поля под текст.',
@@ -71,36 +72,19 @@ const placement = {
  center:'Центральная композиция с фокусом на взаимодействии предметов.'
 };
 const $ = id => document.getElementById(id);
-const initial = {role:'title',theme:'general',mode:'flash',model:'gpt',volume:2,place:'left',ratio:'16:9',first:0,second:0,variant:0,scene:''};
+const initial = {role:'title',theme:'general',mode:'flash',model:'gpt',volume:2,place:'left',ratio:'16:9',first:0,second:0,scene:'',staging:'auto',light:'warm'};
 let state = {...initial};
 try { state = {...initial,...JSON.parse(localStorage.getItem('please-generator-v1') || '{}')}; } catch {}
 const allowedModes = () => ['flash',...(['corporate','package'].includes(state.role)?['glass']:[]),'archive','none'];
 function chooseRole(role) {
  const defaults = roles[role];
- Object.assign(state,{role,volume:defaults[1],place:defaults[2],mode:defaults[3],variant:0,first:0,second:{project:1,everyday:3,divider:2}[role] ?? 0});
+ Object.assign(state,{role,volume:defaults[1],place:defaults[2],mode:defaults[3],first:0,second:{project:1,everyday:3,divider:2}[role] ?? 0});
  if (role==='project') state.theme='partner';
  if (role==='everyday') state.theme='everyday';
  if (['title','corporate','package','metrics','case','divider'].includes(role)) state.theme='general';
 }
-function sceneIdea(first,second,index,role) {
- const pairs = {
-  'кинохлопушка|бокал':['Удар хлопушки подбрасывает блик в бокале.','Хлопушка даёт отмашку тосту за игровым столом.'],
-  'волшебная палочка|бокал':['Палочка приподнимает бокал над столом.','Кончик палочки касается ножки бокала.'],
-  'настольный глобус|кубок':['Кубок стоит на столе, а наклонённый глобус отражается в его полированном боку.','Кубок и глобус сблизились так, что ручка кубка визуально продолжает дугу подставки глобуса.']
- };
- const variants = pairs[first+'|'+second] || (first==='кубик льда' && second==='карандаш' ? ['Карандаш застрял в прозрачном кубике льда, а на столе остался мокрый след.','Кубик льда тает у кончика карандаша на барной стойке.'] : role==='everyday' ? [
-  'На столе после игры остались два предмета: '+first+' и '+second+'. Один из них придерживает загнувшийся край салфетки.',
-  'Момент между раундами: '+first+' и '+second+' только что подвинули, чтобы освободить место на столе.',
-  'В перерыве рука тянется за предметом «'+first+'». Рядом лежит или стоит «'+second+'», у края стола.'
- ] : [
-  'Один предмет ловит на себе тень второго: '+first+' и '+second+'. По тени можно догадаться о связи двух тем.',
-  'Предметы встречаются в одной точке: '+first+' и '+second+'. Их контуры визуально продолжают друг друга.',
-  'Физический контакт между предметами «'+first+'» и «'+second+'» в момент, когда один чуть сдвигает второй.'
- ]);
- return variants[index % variants.length];
-}
 const englishThemes = {
- general:['General knowledge','a desktop globe','a Rubik’s cube','a desk clock'],
+ general:['General knowledge','a desktop globe','a Rubik’s cube','a desk clock','a vintage brass megaphone','a delicate wireframe globe made of thin brass rings'],
  cinema:['Cinema','a film clapperboard','a popcorn bucket','a reel of film'],
  music:['Music','a vinyl record','a cassette player','a pair of wired headphones'],
  games:['Games and fandoms','a game controller','a magic wand','a die'],
@@ -108,38 +92,34 @@ const englishThemes = {
  science:['Science and logic','a horseshoe magnet','a magnifying glass','a prism'],
  nostalgia:['The 1990s and 2000s','a flip phone','a VHS cassette','a compact disc'],
  partner:['Brand partnership','the partner brand’s product box','a media player','an object associated with the partner’s product'],
- everyday:['Everyday life','a paper coffee cup','an ice cube','a set of keys']
+ everyday:['Everyday life','a paper coffee cup','an ice cube','a set of keys','a vintage table lamp with a dim warm bulb','an open laptop with a blank softly glowing screen','a white ceramic office mug','a red stapler']
 };
-const englishQuiz = ['a trophy','a microphone','a quiz answer sheet','a pencil','a stemmed glass','a slice of pizza','a quiz buzzer','a speech bubble'];
+const englishQuiz = ['a polished golden trophy cup','a microphone','a quiz answer sheet','a pencil','a stemmed glass','a slice of pizza','a quiz buzzer','a speech bubble','a neat stack of white quiz answer sheets','an old-fashioned cocktail glass with one large ice cube','a wooden bar tray of nachos','a tall pint glass of golden beer with foam'];
 const englishVolume = [
- 'Keep the pair compact with plenty of breathing room. Use restrained contrast and a calm camera angle. Keep both objects fully visible.',
- 'Medium shot. Make both objects prominent and recognizable, with a clear interaction and a distinct color accent.',
- 'Tight close-up with high-contrast lighting and a bold diagonal. Let part of the arrangement extend out of frame while keeping the main interaction legible.'
+ 'Use a compact composition with generous breathing room, gentle tonal contrast and both objects fully in frame.',
+ 'Use a medium product shot with a clear hero object, a smaller supporting object and distinct silhouettes.',
+ 'Use a bold close product shot, a stronger difference in scale and depth, and a brighter colored edge. Keep both objects recognizable.'
 ];
+const studioLight = {
+ warm:'Soft studio light grades from warm peach-orange on the left through hot pink to violet on the right, with matching colored rim light defining the edges.',
+ cool:'Soft studio light grades from deep violet on the left through magenta to cool electric blue on the right, with matching colored rim light defining the edges.',
+ detail:'Soft white key light from the upper left and a peach-orange, hot pink and violet gradient rim light. Medium-format product photography, 100 mm lens at f/8, crisp material microtexture and subtle natural shadows.'
+};
+function stagingFor(s) {
+ return s.staging === 'auto' ? (['title','divider','project'].includes(s.role) ? 'float' : 'table') : s.staging;
+}
+function studioArrangement(s, first, second) {
+ if (s.scene.trim()) return 'Feature '+first+' and '+second+'. Scene: '+s.scene.trim().replace(/[.?!]+$/, '')+'.';
+ const level = ['at a similar depth','at slightly different heights and depths','at distinctly different heights and depths'][s.volume];
+ if (stagingFor(s) === 'float') return 'A still life of two objects floating in mid-air: '+first+' and '+second+', suspended '+level+'. Leave a clean visible gap between their silhouettes.';
+ return 'An editorial tabletop still life featuring '+first+' and '+second+'. Place them '+level+' on a matte studio surface with believable cast shadows and a clear visual gap.';
+}
 const englishPlacement = {
  left:'Place the action on the right and leave the left 40% calm and clear for slide text.',
  right:'Place the action on the left and leave the right 40% calm and clear for slide text.',
  bottom:'Keep the action above center and leave the bottom quarter calm and clear for slide text.',
  center:'Use a centered composition focused on the interaction between the objects.'
 };
-function englishScene(s, first, second) {
- const pair = {
-  'cinema:0:4':['A sharp clap sends a glint across the glass.','The clapperboard cues a toast at the quiz table.'],
-  'games:1:4':['The wand lifts the glass just above the table.','The tip of the wand touches the stem of the glass.'],
-  'general:0:0':['The tilted globe is reflected in the polished side of the trophy.','The curve of the trophy handle continues the arc of the globe stand.'],
-  'everyday:1:3':['The pencil is trapped inside a clear ice cube, leaving a wet mark on the table.','The ice cube melts against the tip of the pencil on the bar counter.']
- }[[s.theme,s.first,s.second].join(':')];
- const options = pair || (s.role === 'everyday' ? [
-  'After the quiz, one object holds down the curled corner of a napkin.',
-  'Between rounds, the two objects have just been nudged aside to make room on the table.',
-  'During the break, a hand reaches for '+first+' while '+second+' rests near the edge of the table.'
- ] : [
-  'One object catches the shadow of the other, suggesting a connection between their worlds.',
-  'The two silhouettes meet at a single point and visually extend one another.',
-  'Capture the moment one object makes contact and slightly nudges the other.'
- ]);
- return options[s.variant % options.length];
-}
 const needsEnglish = s => ['flash','glass'].includes(s.mode) && /\p{Script=Cyrillic}/u.test(s.scene);
 function buildPrompt(s) {
  const framing=placement[s.place];
@@ -154,14 +134,14 @@ function buildPrompt(s) {
  if (needsEnglish(s)) return '';
  const [theme,...objects] = englishThemes[s.theme];
  const first = objects[s.first], second = englishQuiz[s.second];
- const customScene = s.scene.trim();
- const subject = 'Two recognizable objects: '+first+' and '+second+'. '+(customScene ? 'Scene: '+customScene.replace(/[.?!]+$/, '')+'.' : englishScene(s,first,second));
- const lighting = s.mode==='glass'
-  ? 'Render the objects in tinted transparent glass, with legible silhouettes and controlled highlights against a dark plum backdrop.'
-  : 'A photorealistic still life against a near-black backdrop, shot with direct flash. Subtle film grain and tangible materials. '+(s.volume===2?'Add a colored gradient light on the side with the objects.':'Use a restrained plum tint in the shadows.');
- const clean = 'Keep the image free of lettering, logos, stickers and abstract decorations. Use a single visual focal point and keep the object silhouettes distinct.';
+ const subject = studioArrangement(s,first,second);
+ const material = s.mode==='glass'
+  ? 'Tinted transparent glass with physically accurate refraction, readable silhouettes and controlled specular highlights.'
+  : 'Real, tactile materials with physically plausible reflections and fine surface detail.';
+ const lighting = 'Editorial still-life photography against a deep black studio backdrop. '+studioLight[s.light]+' '+material+' Subtle film grain.';
+ const clean = 'Plain, unbranded objects and an image free of lettering, typography and watermarks.';
  const composition = englishVolume[s.volume]+' '+englishPlacement[s.place];
- if(s.model==='mj') return [subject,lighting,composition,clean].join(' ')+' --ar '+s.ratio;
+ if(s.model==='mj') return [subject,composition,lighting,clean].join(' ')+' --ar '+s.ratio+' --raw --v 7';
  if(s.model==='nano') return 'SUBJECT\n'+subject+'\n\nFRAMING\n'+composition+' Aspect ratio: '+s.ratio+'.\n\nSTYLE\n'+lighting+'\n\nNEGATIVE\n'+clean;
  return 'Create one image for a presentation on '+theme.toLowerCase()+'. Aspect ratio: '+s.ratio+'.\n\n'+subject+'\n\n'+lighting+'\n\n'+composition+' '+clean;
 }
@@ -189,9 +169,8 @@ function selectOptions(id,items,selected) {
 function render() {
  const role=roles[state.role], theme=themes[state.theme], first=theme[1][state.first], second=quiz[state.second];
  const generated=['flash','glass'].includes(state.mode);
- const idea=sceneIdea(first,second,state.variant,state.role);
  buttons('roles',Object.fromEntries(Object.entries(roles).map(([k,v])=>[k,v[0]])),state.role,chooseRole);
- buttons('themes',Object.fromEntries(Object.entries(themes).map(([k,v])=>[k,v[0]])),state.theme,key=>{state.theme=key;state.first=0;state.variant=0;});
+ buttons('themes',Object.fromEntries(Object.entries(themes).map(([k,v])=>[k,v[0]])),state.theme,key=>{state.theme=key;state.first=0;});
  buttons('modes',Object.fromEntries(allowedModes().map(key=>[key,modes[key]])),state.mode,key=>{state.mode=key;if(key==='glass')state.volume=1;});
  buttons('models',models,state.model,key=>{state.model=key;});
  selectOptions('themeObject',theme[1],state.first);selectOptions('quizObject',quiz,state.second);
@@ -200,17 +179,19 @@ function render() {
  $('scene').placeholder=generated?'A pencil is trapped inside an ice cube':'Например, реакция команды на объявление результатов';
  for(const id of ['themeObject','quizObject','idea']) $(id).closest(id==='idea'?'.idea':'fieldset').hidden=!generated;
  $('models').hidden=!generated;$('shuffle').hidden=!generated;$('volume-field').hidden=state.mode==='none';
- for(const id of ['volume','place','ratio','scene']) if($(id).value!==String(state[id])) $(id).value=state[id];
+ for(const id of ['volume','place','ratio','scene','staging','light']) if($(id).value!==String(state[id])) $(id).value=state[id];
  $('volName').textContent=volumes[state.volume][0];$('volHint').textContent=volumes[state.volume][1];
  $('volume').setAttribute('aria-valuetext',volumes[state.volume][0]);$('roleHint').textContent=role[4];
- $('idea').textContent=state.scene || idea;
+ $('idea').textContent=state.scene || (stagingFor(state)==='float'?'Парят отдельно, с просветом между силуэтами.':'Стоят на матовой поверхности, с видимыми тенями.');
+ $('studio-controls').hidden=!generated;
+ $('staging').disabled=Boolean(state.scene.trim());
  $('outputTitle').textContent=generated?'Промпт':state.mode==='archive'?'Бриф для поиска':'Решение для слайда';
  $('copy').textContent=generated?'Копировать промпт':state.mode==='archive'?'Копировать бриф':'Копировать решение';
  $('prompt').value=buildPrompt(state);
  $('copy').disabled=needsEnglish(state);
  $('scene').setAttribute('aria-invalid', String(needsEnglish(state)));
  $('status').textContent=needsEnglish(state)?'Введи свою ситуацию на английском или очисти поле.':'';
- Object.assign($('screen').dataset,{vol:state.volume,place:state.place,mode:state.mode});
+ Object.assign($('screen').dataset,{vol:state.volume,place:state.place,mode:state.mode,light:generated?state.light:""});
  $('space').textContent=state.mode==='none'?'Заголовок / ключевая цифра':'Поле под текст';
  const labels=generated?[first,second]:['Архивный кадр'];
  $('screen').setAttribute('aria-label','Схема кадра. '+(state.mode==='none'?'Заголовок или ключевая цифра.':labels.join(' + ')+'. '+framingLabel()));
@@ -218,13 +199,13 @@ function render() {
  try{localStorage.setItem('please-generator-v1',JSON.stringify(state));}catch{}
 }
 function framingLabel(){return {left:'Текст слева.',right:'Текст справа.',bottom:'Текст внизу.',center:'Без резерва под текст.'}[state.place];}
-for(const [id,key] of Object.entries({themeObject:'first',quizObject:'second',volume:'volume',place:'place',ratio:'ratio',scene:'scene'})){
+for(const [id,key] of Object.entries({themeObject:'first',quizObject:'second',volume:'volume',place:'place',ratio:'ratio',scene:'scene',staging:'staging',light:'light'})){
  $(id).addEventListener('input',event=>{state[key]=['first','second','volume'].includes(key)?Number(event.target.value):event.target.value;render();});
 }
 $('shuffle').addEventListener('click',()=>{
  state.first=(state.first+1)%themes[state.theme][1].length;
  state.second=(state.second+1)%quiz.length;
- state.variant++;state.scene='';render();
+ state.scene='';render();
 });
 $('copy').addEventListener('click',async ()=>{
  try{
