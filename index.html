@@ -99,7 +99,49 @@ function sceneIdea(first,second,index,role) {
  ]);
  return variants[index % variants.length];
 }
-function buildPrompt(s,first,second,idea) {
+const englishThemes = {
+ general:['General knowledge','a desktop globe','a Rubik’s cube','a desk clock'],
+ cinema:['Cinema','a film clapperboard','a popcorn bucket','a reel of film'],
+ music:['Music','a vinyl record','a cassette player','a pair of wired headphones'],
+ games:['Games and fandoms','a game controller','a magic wand','a die'],
+ sport:['Sports','a tennis ball','a referee whistle','a stopwatch'],
+ science:['Science and logic','a horseshoe magnet','a magnifying glass','a prism'],
+ nostalgia:['The 1990s and 2000s','a flip phone','a VHS cassette','a compact disc'],
+ partner:['Brand partnership','the partner brand’s product box','a media player','an object associated with the partner’s product'],
+ everyday:['Everyday life','a paper coffee cup','an ice cube','a set of keys']
+};
+const englishQuiz = ['a trophy','a microphone','a quiz answer sheet','a pencil','a stemmed glass','a slice of pizza','a quiz buzzer','a speech bubble'];
+const englishVolume = [
+ 'Keep the pair compact with plenty of breathing room. Use restrained contrast and a calm camera angle. Keep both objects fully visible.',
+ 'Medium shot. Make both objects prominent and recognizable, with a clear interaction and a distinct color accent.',
+ 'Tight close-up with high-contrast lighting and a bold diagonal. Let part of the arrangement extend out of frame while keeping the main interaction legible.'
+];
+const englishPlacement = {
+ left:'Place the action on the right and leave the left 40% calm and clear for slide text.',
+ right:'Place the action on the left and leave the right 40% calm and clear for slide text.',
+ bottom:'Keep the action above center and leave the bottom quarter calm and clear for slide text.',
+ center:'Use a centered composition focused on the interaction between the objects.'
+};
+function englishScene(s, first, second) {
+ const pair = {
+  'cinema:0:4':['A sharp clap sends a glint across the glass.','The clapperboard cues a toast at the quiz table.'],
+  'games:1:4':['The wand lifts the glass just above the table.','The tip of the wand touches the stem of the glass.'],
+  'general:0:0':['The tilted globe is reflected in the polished side of the trophy.','The curve of the trophy handle continues the arc of the globe stand.'],
+  'everyday:1:3':['The pencil is trapped inside a clear ice cube, leaving a wet mark on the table.','The ice cube melts against the tip of the pencil on the bar counter.']
+ }[[s.theme,s.first,s.second].join(':')];
+ const options = pair || (s.role === 'everyday' ? [
+  'After the quiz, one object holds down the curled corner of a napkin.',
+  'Between rounds, the two objects have just been nudged aside to make room on the table.',
+  'During the break, a hand reaches for '+first+' while '+second+' rests near the edge of the table.'
+ ] : [
+  'One object catches the shadow of the other, suggesting a connection between their worlds.',
+  'The two silhouettes meet at a single point and visually extend one another.',
+  'Capture the moment one object makes contact and slightly nudges the other.'
+ ]);
+ return options[s.variant % options.length];
+}
+const needsEnglish = s => ['flash','glass'].includes(s.mode) && /\p{Script=Cyrillic}/u.test(s.scene);
+function buildPrompt(s) {
  const framing=placement[s.place];
  if(s.mode==='none') return 'Оставь слайд без изображения. Сделай заголовок или ключевую цифру главным акцентом и сохрани свободное поле вокруг текста.';
  if(s.mode==='archive') return [
@@ -109,14 +151,19 @@ function buildPrompt(s,first,second,idea) {
   ['Небольшой кадр с одним читаемым действием.','Крупная фотография с ясным центром внимания.','Полнокадровый снимок или плотное кадрирование с заметной эмоцией.'][s.volume],
   'Кадрирование '+s.ratio+'. '+framing
  ].join('\n\n');
- const subject = 'Два узнаваемых предмета: '+first+' и '+second+'. '+(s.scene?'Ситуация: '+s.scene+'.':idea);
+ if (needsEnglish(s)) return '';
+ const [theme,...objects] = englishThemes[s.theme];
+ const first = objects[s.first], second = englishQuiz[s.second];
+ const customScene = s.scene.trim();
+ const subject = 'Two recognizable objects: '+first+' and '+second+'. '+(customScene ? 'Scene: '+customScene.replace(/[.?!]+$/, '')+'.' : englishScene(s,first,second));
  const lighting = s.mode==='glass'
-  ? 'Предметы из прозрачного оттеночного стекла с читаемыми силуэтами и собранными бликами, на тёмном сливовом фоне.'
-  : 'Фотореалистичный предметный кадр на почти чёрном фоне. Прямая вспышка, лёгкое плёночное зерно, выразительные реальные материалы. '+(s.volume===2?'Цветной градиентный свет на стороне предметов.':'Сдержанный сливовый акцент в тенях.');
- const clean='Чистый кадр без надписей, логотипов, наклеек и абстрактного декора. Сохрани читаемые силуэты и единый визуальный акцент.';
- if(s.model==='mj') return [subject,lighting,volumes[s.volume][2],framing,clean].join(' ')+' --ar '+s.ratio;
- if(s.model==='nano') return 'ПРОДУКТ\n'+subject+'\n\nРАКУРС\n'+volumes[s.volume][2]+' '+framing+' Формат '+s.ratio+'.\n\nСТИЛЬ\n'+lighting+'\n\nNEGATIVE\n'+clean;
- return 'Создай одно изображение для презентации на тему «'+themes[s.theme][0]+'», формат '+s.ratio+'.\n\n'+subject+'\n\n'+lighting+' '+volumes[s.volume][2]+'\n\n'+framing+' '+clean;
+  ? 'Render the objects in tinted transparent glass, with legible silhouettes and controlled highlights against a dark plum backdrop.'
+  : 'A photorealistic still life against a near-black backdrop, shot with direct flash. Subtle film grain and tangible materials. '+(s.volume===2?'Add a colored gradient light on the side with the objects.':'Use a restrained plum tint in the shadows.');
+ const clean = 'Keep the image free of lettering, logos, stickers and abstract decorations. Use a single visual focal point and keep the object silhouettes distinct.';
+ const composition = englishVolume[s.volume]+' '+englishPlacement[s.place];
+ if(s.model==='mj') return [subject,lighting,composition,clean].join(' ')+' --ar '+s.ratio;
+ if(s.model==='nano') return 'SUBJECT\n'+subject+'\n\nFRAMING\n'+composition+' Aspect ratio: '+s.ratio+'.\n\nSTYLE\n'+lighting+'\n\nNEGATIVE\n'+clean;
+ return 'Create one image for a presentation on '+theme.toLowerCase()+'. Aspect ratio: '+s.ratio+'.\n\n'+subject+'\n\n'+lighting+'\n\n'+composition+' '+clean;
 }
 function buttons(id, options, active, onPress) {
  const group=$(id);
@@ -149,8 +196,8 @@ function render() {
  buttons('models',models,state.model,key=>{state.model=key;});
  selectOptions('themeObject',theme[1],state.first);selectOptions('quizObject',quiz,state.second);
  $('object-controls').hidden=state.mode==='none';
- $('sceneLabel').textContent=generated?'Своя ситуация':'Какой кадр нужен';
- $('scene').placeholder=generated?'Например, карандаш застрял в кубике льда':'Например, реакция команды на объявление результатов';
+ $('sceneLabel').textContent=generated?'Своя ситуация на английском':'Какой кадр нужен';
+ $('scene').placeholder=generated?'A pencil is trapped inside an ice cube':'Например, реакция команды на объявление результатов';
  for(const id of ['themeObject','quizObject','idea']) $(id).closest(id==='idea'?'.idea':'fieldset').hidden=!generated;
  $('models').hidden=!generated;$('shuffle').hidden=!generated;$('volume-field').hidden=state.mode==='none';
  for(const id of ['volume','place','ratio','scene']) if($(id).value!==String(state[id])) $(id).value=state[id];
@@ -159,7 +206,10 @@ function render() {
  $('idea').textContent=state.scene || idea;
  $('outputTitle').textContent=generated?'Промпт':state.mode==='archive'?'Бриф для поиска':'Решение для слайда';
  $('copy').textContent=generated?'Копировать промпт':state.mode==='archive'?'Копировать бриф':'Копировать решение';
- $('prompt').value=buildPrompt(state,first,second,idea);$('status').textContent='';
+ $('prompt').value=buildPrompt(state);
+ $('copy').disabled=needsEnglish(state);
+ $('scene').setAttribute('aria-invalid', String(needsEnglish(state)));
+ $('status').textContent=needsEnglish(state)?'Введи свою ситуацию на английском или очисти поле.':'';
  Object.assign($('screen').dataset,{vol:state.volume,place:state.place,mode:state.mode});
  $('space').textContent=state.mode==='none'?'Заголовок / ключевая цифра':'Поле под текст';
  const labels=generated?[first,second]:['Архивный кадр'];
