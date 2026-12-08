@@ -23,7 +23,9 @@
 <fieldset id="studio-controls"><legend>Постановка и свет</legend><div class="row"><label>Постановка<select id="staging"><option value="auto">По типу слайда</option><option value="float">В воздухе</option><option value="table">На столе</option></select></label><label>Свет<select id="light"><option value="warm">Персик → фуксия → фиолетовый</option><option value="cool">Фиолетовый → маджента → синий</option><option value="detail">Белый ключевой + цветной контровой</option></select></label></div></fieldset>
 <fieldset><label class="label" id="sceneLabel" for="scene">Своя ситуация</label><input id="scene" type="text" placeholder="Например, карандаш застрял в кубике льда"></fieldset>
 </div>
+<fieldset id="campaign-scenes" hidden><legend>Сцена</legend><div class="chips" id="campaignScenes"></div></fieldset>
 <fieldset id="mini-scenes" hidden><legend>Момент игры</legend><div class="chips" id="miniScenes"></div><p class="hint" id="miniHint"></p></fieldset>
+<p class="hint" id="volumeRecommendation" aria-live="polite"></p>
 <fieldset id="volume-field"><label class="label" for="volume">Громкость · <output id="volName" for="volume"></output></label><input type="range" id="volume" min="0" max="2" step="1"><div class="minor"><span>Тихо</span><span>Нормально</span><span>Громко</span></div><p class="hint" id="volHint"></p></fieldset>
 <details><summary>Кадрирование</summary><div class="row"><label>Место под текст<select id="place"><option value="left">Слева</option><option value="right">Справа</option><option value="bottom">Внизу</option><option value="center">Без резерва</option></select></label><label>Формат<select id="ratio"><option>16:9</option><option>4:3</option><option>1:1</option><option>4:5</option><option>3:4</option><option>9:16</option><option>3:2</option><option>2:3</option></select></label></div></details>
 </section>
@@ -35,15 +37,16 @@
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая идея</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.2.0 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.3.0 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
- title: ['Титул',2,'left','flash','Крупный образ, который задаёт тон всей презентации.'],
+ title: ['Титул',2,'left','campaign','Крупный образ, который задаёт тон всей презентации.'],
  divider: ['Отсечка',1,'left','flash','Одна читаемая метафора для перехода к новому разделу.'],
  corporate: ['Корпоратив',2,'bottom','flash','Передай ощущение совместной игры через один узнаваемый момент.'],
  package: ['Пакет',1,'left','glass','Текст пакета и цена ведут. Стекло подходит для B2B.'],
  project: ['Спецпроект',1,'left','flash','Свяжи предмет партнёра или проекта с предметом квиза.'],
+ infographic: ['Инфографика',0,'left','none','Данные на первом плане. Иллюстрация допустима как небольшой второстепенный акцент.'],
  metrics: ['Метрики',0,'left','none','Цифры ведут. Архивный кадр можно добавить, если он подтверждает контекст.'],
  case: ['Кейс',0,'left','archive','Для доказательства выбирай настоящие кадры и материалы проекта.'],
  everyday: ['Бытовая ситуация',1,'left','flash','Возьми знакомое действие, в котором предметы естественно встречаются.']
@@ -60,7 +63,7 @@ const themes = {
  everyday:['Повседневность',['бумажный стакан кофе','кубик льда','связка ключей','винтажная настольная лампа','ноутбук с пустым светящимся экраном','белая офисная кружка','красный степлер']]
 };
 const quiz = ['кубок','микрофон','бланк ответов','карандаш','бокал','кусок пиццы','кнопка ответа','баббл-реплика','стопка бланков','бокал со льдом','поднос с начос','пинта пива'];
-const modes = {flash:'Предметная съёмка',glass:'Стекло · B2B',mini:'Миниатюра · команда',archive:'Фото из архива',none:'Без картинки'};
+const modes = {flash:'Предметная съёмка',glass:'Стекло · B2B',campaign:'Кампейн',mini:'Миниатюра · команда',archive:'Фото из архива',none:'Без картинки'};
 const models = {mj:'Midjourney',nano:'Nano Banana',gpt:'ChatGPT Image'};
 const volumes = [
  ['Тихо','Компактная пара, мягкий контраст, много воздуха.','Компактная предметная пара занимает небольшую часть кадра. Сдержанный контраст, спокойный ракурс, без обрезки ключевых предметов.'],
@@ -74,16 +77,16 @@ const placement = {
  center:'Центральная композиция с фокусом на взаимодействии предметов.'
 };
 const $ = id => document.getElementById(id);
-const initial = {role:'title',theme:'general',mode:'flash',model:'gpt',volume:2,place:'left',ratio:'16:9',first:0,second:0,scene:'',staging:'auto',light:'warm',miniScene:'answer'};
+const initial = {role:'title',theme:'general',mode:'campaign',campaignScene:'trophy',model:'gpt',volume:2,place:'left',ratio:'16:9',first:0,second:0,scene:'',staging:'auto',light:'warm',miniScene:'answer'};
 let state = {...initial};
 try { state = {...initial,...JSON.parse(localStorage.getItem('please-generator-v1') || '{}')}; } catch {}
-const allowedModes = () => ['flash',...(['corporate','package'].includes(state.role)?['glass']:[]),'mini','archive','none'];
+const allowedModes = () => ['flash',...(['corporate','package'].includes(state.role)?['glass']:[]),'campaign','mini','archive','none'];
 function chooseRole(role) {
  const defaults = roles[role];
  Object.assign(state,{role,volume:defaults[1],place:defaults[2],mode:defaults[3],first:0,second:{project:1,everyday:3,divider:2}[role] ?? 0});
  if (role==='project') state.theme='partner';
  if (role==='everyday') state.theme='everyday';
- if (['title','corporate','package','metrics','case','divider'].includes(role)) state.theme='general';
+ if (['title','corporate','package','infographic','metrics','case','divider'].includes(role)) state.theme='general';
 }
 const englishThemes = {
  general:['General knowledge','a desktop globe','a Rubik’s cube','a desk clock','a vintage brass megaphone','a delicate wireframe globe made of thin brass rings'],
@@ -155,14 +158,35 @@ const miniMaterials = 'Show a photographed physical scale model: five realistica
 const miniClean = 'The only tabletop props are one blank answer sheet, one graphite pencil and two drinking glasses. No text, letters, logos, signage, interface, decorative graphics or borders.';
 function buildMiniPrompt(s) {
  const subject = "Five miniature adult friends at a live Quiz, Please! bar trivia night. " + miniScenes[s.miniScene].action;
- const camera = 'Full-bleed ' + s.ratio + ' image, photographed from a slightly elevated three-quarter angle. ' + miniVolumes[s.volume].direction + ' ' + miniFraming[s.place];
+ const camera = 'Full-bleed ' + s.ratio + ' image, photographed from a slightly elevated three-quarter angle. ' + miniVolumes[s.volume].direction + ' ' + miniFraming[s.place] + dataPriority(s);
  if(s.model==='mj') return [subject,camera,miniMaterials,miniClean].join(' ')+' --ar '+s.ratio+' --raw --v 7';
  if(s.model==='nano') return 'SUBJECT\n'+subject+'\n\nCAMERA\n'+camera+'\n\nSTYLE\n'+miniMaterials+'\n\nNEGATIVE\n'+miniClean;
  return [subject,camera,miniMaterials,miniClean].join('\n\n');
 }
+const campaignScenes = {
+ trophy: ['Поймать кубок','Two hands with short pink nails and deep purple hoodie sleeves catch a golden trophy cup in mid-air. A white marble chess knight and a yellow pencil fly close to the hands. Freeze the split second of contact.', '35mm analog editorial flash photography, harsh direct on-camera flash, wide-angle perspective, deep pure black backdrop, saturated purple and pink accents, slight film grain.'],
+ victory: ['Победа за столом','Five friends of varied ages and appearances laugh and cheer with raised arms around a small bar table at a quiz night. Their casual clothes are deep purple, hot pink and black. A gold trophy, white marble chess knight, vintage chrome microphone, crumpled answer sheet and yellow pencil float above the table.', 'Candid 35mm analog party photography, low angle with a wide-angle fisheye lens, harsh direct on-camera flash, dark background, saturated color, slight film grain.'],
+ debate: ['Спор предметов','A cassette tape, a dinosaur figurine, a classical statue, a cat, a pizza slice, a vintage television and a beer glass sit around a round table like a quiz team arguing over an answer. Give each a tiny microphone. Suggest the argument through placement, angles and visual rhythm.', 'Deadpan surreal humor, premium editorial advertising, a dark setting with vivid magenta accents.'],
+ orbit: ['Стол как вселенная','An overhead view of friends around a round quiz table. Pizza, drinks, answer sheets, microphones, books, cameras, cassette tapes, planets and cultural objects orbit the table like a solar system. The table is the center of the shared experience.', 'Clean contemporary advertising illustration, graphic editorial composition with legible orbital paths and one vivid magenta accent at the table.']
+};
+const dataSlide = s => ['infographic','metrics'].includes(s.role);
+function buildCampaignPrompt(s) {
+ const [,subject,style] = campaignScenes[s.campaignScene];
+ const scale = ['Keep the scene compact with generous breathing room and restrained peripheral contrast.','Give the central action a clear focal point and keep secondary details organized.','Make the central action large and immediate, with bold scale and a few sharply readable secondary details.'][s.volume];
+ const framing = 'Full-bleed '+s.ratio+' image. '+scale+' '+englishPlacement[s.place]+dataPriority(s);
+ const clean = 'Image only. No text, letters, logos, labels or watermarks.';
+ if (s.model==='mj') return [subject,framing,style,clean].join(' ')+' --ar '+s.ratio+' --raw --v 7'+(['debate','orbit'].includes(s.campaignScene)?' --seed 3244856129':'');
+ if (s.model==='nano') return ['SUBJECT\n'+subject,'FRAMING\n'+framing,'STYLE\n'+style,'NEGATIVE\n'+clean].join('\n\n');
+ return [subject,framing,style,clean].join('\n\n');
+}
+function dataPriority(s) {
+ return dataSlide(s) ? ' Keep the artwork secondary: confine it to a small, low-contrast accent and keep the data area clean for a chart and labels added later.' : '';
+}
 function buildPrompt(s) {
+ if(s.mode==='campaign') return buildCampaignPrompt(s);
  if(s.mode==='mini') return buildMiniPrompt(s);
  const framing=placement[s.place];
+ if(s.mode==='none' && dataSlide(s)) return 'Поставь график, схему или ключевые цифры на первый план. Дай данным максимум площади, используй спокойный однородный фон и оставь место для подписей.';
  if(s.mode==='none') return 'Оставь слайд без изображения. Сделай заголовок или ключевую цифру главным акцентом и сохрани свободное поле вокруг текста.';
  if(s.mode==='archive') return [
   'Ищи реальный кадр из архива проекта или игры «Квиз, плиз!».',
@@ -180,7 +204,7 @@ function buildPrompt(s) {
   : 'Real, tactile materials with physically plausible reflections and fine surface detail.';
  const lighting = 'Editorial still-life photography against a deep black studio backdrop. '+studioLight[s.light]+' '+material+' Subtle film grain.';
  const clean = 'Plain, unbranded objects and an image free of lettering, typography and watermarks.';
- const composition = englishVolume[s.volume]+' '+englishPlacement[s.place];
+ const composition = englishVolume[s.volume]+' '+englishPlacement[s.place]+dataPriority(s);
  if(s.model==='mj') return [subject,composition,lighting,clean].join(' ')+' --ar '+s.ratio+' --raw --v 7';
  if(s.model==='nano') return 'SUBJECT\n'+subject+'\n\nFRAMING\n'+composition+' Aspect ratio: '+s.ratio+'.\n\nSTYLE\n'+lighting+'\n\nNEGATIVE\n'+clean;
  return 'Create one image for a presentation on '+theme.toLowerCase()+'. Aspect ratio: '+s.ratio+'.\n\n'+subject+'\n\n'+lighting+'\n\n'+composition+' '+clean;
@@ -210,27 +234,33 @@ function render() {
  const role=roles[state.role], theme=themes[state.theme], first=theme[1][state.first], second=quiz[state.second];
  const mini=state.mode==='mini';
  const objects=['flash','glass'].includes(state.mode);
- const generated=objects || mini;
+ const campaign=state.mode==='campaign';
+ const generated=objects || mini || campaign;
  buttons('roles',Object.fromEntries(Object.entries(roles).map(([k,v])=>[k,v[0]])),state.role,chooseRole);
  buttons('themes',Object.fromEntries(Object.entries(themes).map(([k,v])=>[k,v[0]])),state.theme,key=>{state.theme=key;state.first=0;});
  buttons('modes',Object.fromEntries(allowedModes().map(key=>[key,modes[key]])),state.mode,key=>{
   if(key===state.mode) return;
   state.mode=key;
-  if(key==='glass') state.volume=1;
+  if(key==='glass' && !dataSlide(state) && state.role!=='title') state.volume=1;
  });
  buttons('miniScenes',Object.fromEntries(Object.entries(miniScenes).map(([key,scene])=>[key,scene.label])),state.miniScene,key=>{state.miniScene=key;});
- $('theme-field').hidden=mini;
+ $('theme-field').hidden=mini || campaign;
+ $('campaign-scenes').hidden=!campaign;
+ buttons('campaignScenes',Object.fromEntries(Object.entries(campaignScenes).map(([key,scene])=>[key,scene[0]])),state.campaignScene,key=>{state.campaignScene=key;});
  $('mini-scenes').hidden=!mini;
  $('miniHint').textContent=miniScenes[state.miniScene].hint;
  buttons('models',models,state.model,key=>{state.model=key;});
  selectOptions('themeObject',theme[1],state.first);selectOptions('quizObject',quiz,state.second);
- $('object-controls').hidden=mini || state.mode==='none';
+ $('object-controls').hidden=mini || campaign || state.mode==='none';
  $('sceneLabel').textContent=generated?'Своя ситуация на английском':'Какой кадр нужен';
  $('scene').placeholder=generated?'A pencil is trapped inside an ice cube':'Например, реакция команды на объявление результатов';
  for(const id of ['themeObject','quizObject','idea']) $(id).closest(id==='idea'?'.idea':'fieldset').hidden=!objects;
  $('models').hidden=!generated;$('shuffle').hidden=!objects;$('volume-field').hidden=state.mode==='none';
  for(const id of ['volume','place','ratio','scene','staging','light']) if($(id).value!==String(state[id])) $(id).value=state[id];
- $('volName').textContent=volumes[state.volume][0];$('volHint').textContent=mini?miniVolumes[state.volume].hint:volumes[state.volume][1];
+ $('volumeRecommendation').textContent=state.role==='title'
+  ? (state.volume===0?'Для титула тихая подача слишком сдержанная. Рекомендуем «Громко», чтобы задать тон презентации.':'Для титула рекомендуем «Громко». Сцена задаёт тон презентации.')
+  : dataSlide(state)?'Рекомендуем «Тихо». График и цифры — главный акцент.':'';
+ $('volName').textContent=volumes[state.volume][0];$('volHint').textContent=campaign?['Компактная сцена, больше воздуха.','Ясный главный объект и собранная композиция.','Крупное действие и выразительные детали.'][state.volume]:mini?miniVolumes[state.volume].hint:volumes[state.volume][1];
  $('volume').setAttribute('aria-valuetext',volumes[state.volume][0]);$('roleHint').textContent=mini?'Момент из игры в виде физической миниатюры.':role[4];
  $('idea').textContent=state.scene || (stagingFor(state)==='float'?'Парят отдельно, с просветом между силуэтами.':'Стоят на матовой поверхности, с видимыми тенями.');
  $('studio-controls').hidden=!objects;
@@ -242,8 +272,8 @@ function render() {
  $('scene').setAttribute('aria-invalid', String(needsEnglish(state)));
  $('status').textContent=needsEnglish(state)?'Введи свою ситуацию на английском или очисти поле.':'';
  Object.assign($('screen').dataset,{vol:state.volume,place:state.place,mode:state.mode,light:objects?state.light:""});
- $('space').textContent=state.mode==='none'?'Заголовок / ключевая цифра':'Поле под текст';
- const labels=mini?[miniScenes[state.miniScene].label]:objects?[first,second]:['Архивный кадр'];
+ $('space').textContent=state.mode==='none'?(dataSlide(state)?'График / ключевые цифры':'Заголовок / ключевая цифра'):(dataSlide(state)?'Поле под инфографику':'Поле под текст');
+ const labels=campaign?[campaignScenes[state.campaignScene][0]]:mini?[miniScenes[state.miniScene].label]:objects?[first,second]:['Архивный кадр'];
  $('screen').setAttribute('aria-label','Схема кадра. '+(state.mode==='none'?'Заголовок или ключевая цифра.':labels.join(' + ')+'. '+framingLabel()));
  $('motif').replaceChildren(...labels.map(label=>{const span=document.createElement('span');span.textContent=label;return span;}));
  try{localStorage.setItem('please-generator-v1',JSON.stringify(state));}catch{}
