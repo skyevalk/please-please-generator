@@ -37,7 +37,7 @@
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая идея</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.3.0 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.3.1 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
@@ -164,10 +164,10 @@ function buildMiniPrompt(s) {
  return [subject,camera,miniMaterials,miniClean].join('\n\n');
 }
 const campaignScenes = {
- trophy: ['Поймать кубок','Two hands with short pink nails and deep purple hoodie sleeves catch a golden trophy cup in mid-air. A white marble chess knight and a yellow pencil fly close to the hands. Freeze the split second of contact.', '35mm analog editorial flash photography, harsh direct on-camera flash, wide-angle perspective, deep pure black backdrop, saturated purple and pink accents, slight film grain.'],
- victory: ['Победа за столом','Five friends of varied ages and appearances laugh and cheer with raised arms around a small bar table at a quiz night. Their casual clothes are deep purple, hot pink and black. A gold trophy, white marble chess knight, vintage chrome microphone, crumpled answer sheet and yellow pencil float above the table.', 'Candid 35mm analog party photography, low angle with a wide-angle fisheye lens, harsh direct on-camera flash, dark background, saturated color, slight film grain.'],
+ trophy: ['Кубок после игры','A large polished gold quiz trophy stands upright on a matte deep-plum bar table. A single yellow pencil lies diagonally on a slightly creased blank answer sheet beside the trophy. The trophy is the clear hero, with visible space between the cup and the paper. An object-only editorial still life.', '35mm editorial still-life photography, crisp neutral flash on the gold, natural reflections, a near-black backdrop, subtle film grain. Keep magenta as a small accent on the far edge of the tabletop.'],
+ victory: ['Победа за столом','Five adult friends at a bar quiz turn toward each other and laugh just after hearing the winning answer. Show them seated, framed from the shoulders up across the table, with all hands below the frame. The top of a gold trophy is visible at the bottom of the shot.', 'Candid 35mm editorial photography, eye-level 50mm lens, one neutral white flash illuminating all faces evenly, authentic individual skin tones, subtle film grain. Deep plum and hot pink appear only on clothing and background props.'],
  debate: ['Спор предметов','A cassette tape, a dinosaur figurine, a classical statue, a cat, a pizza slice, a vintage television and a beer glass sit around a round table like a quiz team arguing over an answer. Give each a tiny microphone. Suggest the argument through placement, angles and visual rhythm.', 'Deadpan surreal humor, premium editorial advertising, a dark setting with vivid magenta accents.'],
- orbit: ['Стол как вселенная','An overhead view of friends around a round quiz table. Pizza, drinks, answer sheets, microphones, books, cameras, cassette tapes, planets and cultural objects orbit the table like a solar system. The table is the center of the shared experience.', 'Clean contemporary advertising illustration, graphic editorial composition with legible orbital paths and one vivid magenta accent at the table.']
+ orbit: ['Стол как вселенная','From directly above, a round quiz table with a blank answer sheet and a yellow pencil sits at the center like a sun. Arrange a pizza slice, a glass, a cassette tape, a microphone, and a book in clearly spaced orbital paths around the table. An object-only composition, with each item easy to recognize.', 'Clean contemporary advertising illustration, graphic editorial composition with legible orbital paths and one vivid magenta accent at the table.']
 };
 const dataSlide = s => ['infographic','metrics'].includes(s.role);
 function buildCampaignPrompt(s) {
