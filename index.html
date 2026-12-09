@@ -16,7 +16,8 @@
 <section class="panel" aria-labelledby="setup"><h2 id="setup">Собери кадр</h2>
 <fieldset><legend>Тип слайда</legend><div class="chips" id="roles"></div></fieldset>
 <fieldset id="theme-field"><legend>Тема</legend><div class="chips" id="themes"></div></fieldset>
-<fieldset><legend>Тип изображения</legend><div class="chips" id="modes"></div></fieldset>
+<fieldset><legend>Тип изображения</legend><div class="chips" id="modes"></div><p class="hint" id="imageAdvice"></p></fieldset>
+<fieldset id="composition-controls" hidden><legend>Приём композиции</legend><div class="chips" id="compositions"></div><p class="hint" id="compositionHint"></p><label id="join-control"><input id="join" type="checkbox"> Склеить два предмета по общему контуру</label></fieldset>
 <div id="object-controls">
 <fieldset><legend>Предметная пара</legend><div class="row"><label>Предмет темы<select id="themeObject"></select></label><label>Предмет квиза<select id="quizObject"></select></label></div><p class="hint">Тема даёт первую подсказку. Предмет квиза привязывает кадр к игре.</p></fieldset>
 <div class="idea"><p id="idea"></p></div>
@@ -38,7 +39,7 @@
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая идея</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.4.0 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.5.0 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
@@ -48,6 +49,10 @@ const roles = {
  package: ['Пакет',1,'left','glass','Текст пакета и цена ведут. Стекло подходит для B2B.'],
  project: ['Спецпроект',1,'left','flash','Свяжи предмет партнёра или проекта с предметом квиза.'],
  infographic: ['Инфографика',0,'left','none','Данные на первом плане. Иллюстрация допустима как небольшой второстепенный акцент.'],
+ short: ['Короткий тезис',1,'left','none','Начни с типографики. Добавь один предмет, если он проясняет мысль.'],
+ text: ['Текст / пояснение',0,'left','none','Дай тексту место. Если нужен визуал, оставь один небольшой предмет.'],
+ comparison: ['Сравнение пакетов',0,'left','none','Цена, состав и различия ведут. Предметы допустимы только как небольшие акценты.'],
+ thematic: ['Тематический',1,'left','flash','Созвездие показывает связи. Архипелаг помогает разложить самостоятельные темы.'],
  metrics: ['Метрики',0,'left','none','Цифры ведут. Архивный кадр можно добавить, если он подтверждает контекст.'],
  case: ['Кейс',0,'left','archive','Для доказательства выбирай настоящие кадры и материалы проекта.'],
  everyday: ['Бытовая ситуация',1,'left','flash','Возьми знакомое действие, в котором предметы естественно встречаются.']
@@ -64,7 +69,7 @@ const themes = {
  everyday:['Повседневность',['бумажный стакан кофе','кубик льда','связка ключей','винтажная настольная лампа','ноутбук с пустым светящимся экраном','белая офисная кружка','красный степлер']]
 };
 const quiz = ['кубок','микрофон','бланк ответов','карандаш','бокал','кусок пиццы','кнопка ответа','баббл-реплика','стопка бланков','бокал со льдом','поднос с начос','пинта пива'];
-const modes = {flash:'Предметная съёмка',glass:'Стекло · B2B',hybrid:'Невозможная связь',campaign:'Кампейн',mini:'Миниатюра · команда',archive:'Фото из архива',none:'Без картинки'};
+const modes = {flash:'Предметная съёмка',glass:'Стекло · B2B',campaign:'Кампейн',mini:'Миниатюра · команда',archive:'Фото из архива',none:'Без картинки'};
 const models = {mj:'Midjourney',nano:'Nano Banana',gpt:'ChatGPT Image'};
 const volumes = [
  ['Тихо','Компактная пара, мягкий контраст, много воздуха.','Компактная предметная пара занимает небольшую часть кадра. Сдержанный контраст, спокойный ракурс, без обрезки ключевых предметов.'],
@@ -78,13 +83,18 @@ const placement = {
  center:'Центральная композиция с фокусом на взаимодействии предметов.'
 };
 const $ = id => document.getElementById(id);
-const initial = {role:'title',theme:'general',mode:'campaign',campaignScene:'trophy',hybridPair:'record',hybridBrief:'',model:'gpt',volume:2,place:'left',ratio:'16:9',first:0,second:0,scene:'',staging:'auto',light:'warm',miniScene:'answer'};
+const initial = {role:'title',theme:'general',mode:'campaign',campaignScene:'trophy',composition:'collider',join:false,hybridPair:'record',hybridBrief:'',model:'gpt',volume:2,place:'left',ratio:'16:9',first:0,second:0,scene:'',staging:'auto',light:'warm',miniScene:'answer'};
 let state = {...initial};
 try { state = {...initial,...JSON.parse(localStorage.getItem('please-generator-v1') || '{}')}; } catch {}
-const allowedModes = () => ['flash',...(['corporate','package'].includes(state.role)?['glass']:[]),'hybrid','campaign','mini','archive','none'];
+const compositions = {"still":["Простая постановка","Спокойный акцент на одном предмете или паре.",""],"constellation":["Созвездие","Показать связь тем или маршрут между идеями.","Join the focal objects with one thin route and sparse markers."],"collider":["Коллайдер","Передать встречу двух тем на титуле или акцентном слайде.","Bring the objects toward one point along a bold diagonal. Keep one oversized hero and at most two supporting objects."],"archipelago":["Архипелаг","Показать отдельные темы, форматы или направления.","Arrange the objects in distinct islands with clear gaps and a shared rhythm of scale or color."],"impossible":["Невозможная связь","Выразить одну идею через один предмет с неожиданным стыком.","Keep the fused object isolated and its material join fully visible."]};
+const compositionForRole={title:'collider',divider:'impossible',project:'impossible',thematic:'constellation'};
+const objectMode=s=>['flash','glass'].includes(s.mode);
+const usesJoin=s=>objectMode(s) && (s.join || s.composition==='impossible');
+if(state.mode==='hybrid') Object.assign(state,{mode:'flash',composition:'impossible'});
+const allowedModes = () => ['flash',...(['corporate','package'].includes(state.role)?['glass']:[]),'campaign','mini','archive','none'];
 function chooseRole(role) {
  const defaults = roles[role];
- Object.assign(state,{role,volume:defaults[1],place:defaults[2],mode:defaults[3],first:0,second:{project:1,everyday:3,divider:2}[role] ?? 0});
+ Object.assign(state,{role,composition:compositionForRole[role] || 'still',join:false,volume:defaults[1],place:defaults[2],mode:defaults[3],first:0,second:{project:1,everyday:3,divider:2}[role] ?? 0});
  if (role==='project') state.theme='partner';
  if (role==='everyday') state.theme='everyday';
  if (['title','corporate','package','infographic','metrics','case','divider'].includes(role)) state.theme='general';
@@ -126,7 +136,7 @@ const englishPlacement = {
  bottom:'Keep the action above center and leave the bottom quarter calm and clear for slide text.',
  center:'Use a centered composition focused on the interaction between the objects.'
 };
-const needsEnglish = s => ['flash','glass'].includes(s.mode) && /\p{Script=Cyrillic}/u.test(s.scene);
+const needsEnglish = s => objectMode(s) && !usesJoin(s) && /\p{Script=Cyrillic}/u.test(s.scene);
 const miniScenes = {
  answer: {
   label: 'Нашли ответ',
@@ -190,21 +200,28 @@ const hybridPairs = {
  custom:['Своя пара','']
 };
 function hybridIssue(s) {
- if(s.mode!=='hybrid' || s.hybridPair!=='custom') return '';
+ if(!usesJoin(s) || s.hybridPair!=='custom') return '';
  return !s.hybridBrief.trim() || /\p{Script=Cyrillic}/u.test(s.hybridBrief) ? 'Опиши оба предмета и форму стыка на английском.' : '';
 }
 function buildHybridPrompt(s) {
  if(hybridIssue(s)) return '';
  const subject=(s.hybridPair==='custom'?s.hybridBrief.trim().replace(/[.?!]+$/,'')+'.':hybridPairs[s.hybridPair][1])+' A single physically joined object with one continuous silhouette and distinct natural materials.';
- const framing='Full-bleed '+s.ratio+' image. '+['Keep the object small and fully visible, with generous white space.','Give the object a clear focal point and keep the join fully visible.','Make the single object oversized, with a bold crop on the action side and a clearly visible material join.'][s.volume]+' '+englishPlacement[s.place]+dataPriority(s);
- const style='Restrained surrealism, realistic commercial object photography, seamless clean white studio background, soft neutral light, subtle contact shadow, crisp material detail.';
- const clean='Show only the fused object. Keep the surrounding area clear of props, fragments, lettering and logos.';
+ const directions={
+  still:'Place the joined object alone.',
+  constellation:'Make the joined object anchor a thin route leading to one separate blank quiz answer card.',
+  collider:'Make the joined object the oversized hero. One separate yellow quiz pencil converges toward its edge on a strong diagonal. Keep the impact point readable.',
+  archipelago:'The joined object forms one island. An answer card and pencil form a second, with ample clear space between islands.',
+  impossible:compositions.impossible[2]
+ };
+ const framing='Full-bleed '+s.ratio+' image. '+['Keep the object small and fully visible, with generous white space.','Give the object a clear focal point and keep the join fully visible.','Make the single object oversized, with a bold crop on the action side and a clearly visible material join.'][s.volume]+' '+englishPlacement[s.place]+dataPriority(s)+' '+directions[s.composition];
+ const style=(s.mode==='glass'?'Tinted-glass reinterpretation with physically accurate refraction and recognizable material cues. ':'')+'Restrained surrealism, realistic commercial object photography, seamless clean white studio background, soft neutral light, subtle contact shadow, crisp material detail.';
+ const clean='Keep the surrounding area clear of decorative fragments, lettering and logos.';
  if(s.model==='mj') return [subject,framing,style,clean].join(' ')+' --ar '+s.ratio+' --raw';
  if(s.model==='nano') return ['SUBJECT\n'+subject,'FRAMING\n'+framing,'STYLE\n'+style,'NEGATIVE\n'+clean].join('\n\n');
  return [subject,framing,style,clean].join('\n\n');
 }
 function buildPrompt(s) {
- if(s.mode==='hybrid') return buildHybridPrompt(s);
+ if(usesJoin(s)) return buildHybridPrompt(s);
  if(s.mode==='campaign') return buildCampaignPrompt(s);
  if(s.mode==='mini') return buildMiniPrompt(s);
  const framing=placement[s.place];
@@ -220,13 +237,13 @@ function buildPrompt(s) {
  if (needsEnglish(s)) return '';
  const [theme,...objects] = englishThemes[s.theme];
  const first = objects[s.first], second = englishQuiz[s.second];
- const subject = studioArrangement(s,first,second);
+ const subject = s.composition==='still' || s.scene.trim() ? studioArrangement(s,first,second) : 'Editorial still life featuring '+first+' and '+second+'.';
  const material = s.mode==='glass'
   ? 'Tinted transparent glass with physically accurate refraction, readable silhouettes and controlled specular highlights.'
   : 'Real, tactile materials with physically plausible reflections and fine surface detail.';
  const lighting = 'Editorial still-life photography against a deep black studio backdrop. '+studioLight[s.light]+' '+material+' Subtle film grain.';
  const clean = 'Plain, unbranded objects and an image free of lettering, typography and watermarks.';
- const composition = englishVolume[s.volume]+' '+englishPlacement[s.place]+dataPriority(s);
+ const composition = [englishVolume[s.volume],compositions[s.composition][2],englishPlacement[s.place]+dataPriority(s)].filter(Boolean).join(' ');
  if(s.model==='mj') return [subject,composition,lighting,clean].join(' ')+' --ar '+s.ratio+' --raw --v 7';
  if(s.model==='nano') return 'SUBJECT\n'+subject+'\n\nFRAMING\n'+composition+' Aspect ratio: '+s.ratio+'.\n\nSTYLE\n'+lighting+'\n\nNEGATIVE\n'+clean;
  return 'Create one image for a presentation on '+theme.toLowerCase()+'. Aspect ratio: '+s.ratio+'.\n\n'+subject+'\n\n'+lighting+'\n\n'+composition+' '+clean;
@@ -257,8 +274,8 @@ function render() {
  const mini=state.mode==='mini';
  const objects=['flash','glass'].includes(state.mode);
  const campaign=state.mode==='campaign';
- const hybrid=state.mode==='hybrid';
- const generated=objects || mini || campaign || hybrid;
+ const hybrid=usesJoin(state);
+ const generated=objects || mini || campaign;
  buttons('roles',Object.fromEntries(Object.entries(roles).map(([k,v])=>[k,v[0]])),state.role,chooseRole);
  buttons('themes',Object.fromEntries(Object.entries(themes).map(([k,v])=>[k,v[0]])),state.theme,key=>{state.theme=key;state.first=0;});
  buttons('modes',Object.fromEntries(allowedModes().map(key=>[key,modes[key]])),state.mode,key=>{
@@ -268,6 +285,22 @@ function render() {
  });
  buttons('miniScenes',Object.fromEntries(Object.entries(miniScenes).map(([key,scene])=>[key,scene.label])),state.miniScene,key=>{state.miniScene=key;});
  $('theme-field').hidden=mini || campaign || hybrid;
+ $('imageAdvice').textContent=({
+  title:'Кампейн — готовая обложка. Предметная съёмка → Коллайдер — для крупного предметного кадра.',
+  divider:'Предметная съёмка → Невозможная связь — один образ для перехода к новой теме.',
+  package:'Предметная съёмка или стекло для одного пакета. Для сравнения пакетов — спокойная постановка или без картинки.',
+  project:'Предметная съёмка → Невозможная связь для пары «партнёр + квиз». Архипелаг — для нескольких форматов.',
+  metrics:'Без картинки, если главное — цифры. Архивное фото добавляй, когда оно объясняет контекст.',
+  infographic:'Без картинки, если главное — данные. Предметная съёмка уместна как тихий акцент.',
+  case:'Фото из архива — реальное событие и результат.',
+  corporate:'Кампейн — эмоция игры. Миниатюра — эпизод за столом. Архивное фото — реальное событие.',
+  everyday:'Предметная съёмка → Простая постановка — для узнаваемого бытового действия.'
+ })[state.role] || role[4];
+ $('composition-controls').hidden=!objects;
+ $('compositionHint').textContent=compositions[state.composition][1];
+ $('join-control').hidden=state.composition==='impossible';
+ $('join').checked=state.join;
+ buttons('compositions',Object.fromEntries(Object.entries(compositions).map(([key,v])=>[key,v[0]])),state.composition,key=>{state.composition=key;});
  $('hybrid-pairs').hidden=!hybrid;
  $('hybrid-custom').hidden=state.hybridPair!=='custom';
  buttons('hybridPairs',Object.fromEntries(Object.entries(hybridPairs).map(([key,pair])=>[key,pair[0]])),state.hybridPair,key=>{state.hybridPair=key;});
@@ -281,7 +314,7 @@ function render() {
  $('sceneLabel').textContent=generated?'Своя ситуация на английском':'Какой кадр нужен';
  $('scene').placeholder=generated?'A pencil is trapped inside an ice cube':'Например, реакция команды на объявление результатов';
  for(const id of ['themeObject','quizObject','idea']) $(id).closest(id==='idea'?'.idea':'fieldset').hidden=!objects;
- $('models').hidden=!generated;$('shuffle').hidden=!objects;$('volume-field').hidden=state.mode==='none';
+ $('models').hidden=!generated;$('shuffle').hidden=!objects || hybrid;$('volume-field').hidden=state.mode==='none';
  for(const id of ['volume','place','ratio','scene','staging','light','hybridBrief']) if($(id).value!==String(state[id])) $(id).value=state[id];
  $('volumeRecommendation').textContent=state.role==='title'
   ? (state.volume===0?'Для титула тихая подача слишком сдержанная. Рекомендуем «Громко», чтобы задать тон презентации.':'Для титула рекомендуем «Громко». Сцена задаёт тон презентации.')
@@ -297,7 +330,7 @@ function render() {
  $('copy').disabled=needsEnglish(state) || Boolean(hybridIssue(state));
  $('scene').setAttribute('aria-invalid', String(needsEnglish(state)));
  $('status').textContent=needsEnglish(state)?'Введи свою ситуацию на английском или очисти поле.':hybridIssue(state);
- Object.assign($('screen').dataset,{vol:state.volume,place:state.place,mode:state.mode,light:objects?state.light:""});
+ Object.assign($('screen').dataset,{vol:state.volume,place:state.place,mode:hybrid?'hybrid':state.mode,light:objects?state.light:""});
  $('space').textContent=state.mode==='none'?(dataSlide(state)?'График / ключевые цифры':'Заголовок / ключевая цифра'):(dataSlide(state)?'Поле под инфографику':'Поле под текст');
  const labels=hybrid?[hybridPairs[state.hybridPair][0]]:campaign?[campaignScenes[state.campaignScene][0]]:mini?[miniScenes[state.miniScene].label]:objects?[first,second]:['Архивный кадр'];
  $('screen').setAttribute('aria-label','Схема кадра. '+(state.mode==='none'?'Заголовок или ключевая цифра.':labels.join(' + ')+'. '+framingLabel()));
@@ -308,6 +341,7 @@ function framingLabel(){return {left:'Текст слева.',right:'Текст 
 for(const [id,key] of Object.entries({themeObject:'first',quizObject:'second',volume:'volume',place:'place',ratio:'ratio',scene:'scene',staging:'staging',light:'light',hybridBrief:'hybridBrief'})){
  $(id).addEventListener('input',event=>{state[key]=['first','second','volume'].includes(key)?Number(event.target.value):event.target.value;render();});
 }
+$('join').addEventListener('change',event=>{state.join=event.target.checked;render();});
 $('shuffle').addEventListener('click',()=>{
  state.first=(state.first+1)%themes[state.theme][1].length;
  state.second=(state.second+1)%quiz.length;
