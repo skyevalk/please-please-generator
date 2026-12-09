@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Please Please Generator</title>
 <style>
-:root{color-scheme:light;--ink:#290b37;--paper:#f8f2f8;--line:#e6d9e8;--pink:#ff3b82;--muted:#6d5773;--plum:#240b32}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:0 32px 38px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:73px;gap:12px}.brand{font-weight:850;font-size:19px;letter-spacing:-.06em}.brand b{color:#bb1258}a{color:inherit;text-underline-offset:3px}.intro{padding:33px 0 25px}h1{font-size:clamp(34px,6.8vw,91px);line-height:.98;letter-spacing:-.075em;margin:0 0 15px;font-weight:890}.intro p{margin:0;color:var(--muted);font-size:16px}.workspace{display:grid;grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:22px;min-width:0}h2{font-size:23px;letter-spacing:-.04em;margin:0 0 15px}fieldset{padding:0;border:0;margin:0 0 15px;min-width:0}legend,.label{font-weight:750;display:block;margin-bottom:7px}.chips{display:flex;flex-wrap:wrap;gap:6px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button,select,input[type=text]{min-height:38px;border:1px solid var(--line);border-radius:10px;background:white;padding:7px 10px}button:hover{border-color:#9c6ba6}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #a01960;outline-offset:3px}input[type=text],select{width:100%}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.minor{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:8px}input[type=range]{width:100%;margin:1px 0;accent-color:#b51761;cursor:pointer}.screen{height:clamp(185px,24vw,310px);border-radius:15px;background:#1a1122;position:relative;overflow:hidden;isolation:isolate;color:#fff;--anchor:70%;--alpha:.65;display:grid;place-items:center}.screen:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at var(--anchor) 32%,#ed409a 0%,#6e297e 35%,transparent 68%);opacity:var(--alpha);z-index:-1}.screen[data-light=cool]:before{background:radial-gradient(ellipse at var(--anchor) 32%,#e632aa 0%,#4238b5 39%,transparent 68%)}.screen[data-light=detail]:before{background:radial-gradient(ellipse at var(--anchor) 32%,#ffe6d8 0%,#923a87 28%,transparent 65%)}.screen[data-place=right]{--anchor:27%}.screen[data-place=bottom]{--anchor:65%}.screen[data-vol="0"]{--alpha:.17}.screen[data-vol="2"]{--alpha:.9}.screen[data-mode=none]{background:#f5eafa;color:var(--ink);--alpha:0}.screen[data-mode=archive]{background:#291e36;--alpha:.14}.screen small{position:absolute;top:11px;left:12px;background:#210d2d;color:white;padding:4px 8px;border-radius:20px}.space{position:absolute;left:6%;top:39%;width:32%;height:28%;border:1px dashed currentColor;opacity:.72;border-radius:8px;display:grid;place-items:center;font-size:12px;text-align:center;padding:5px}.screen[data-place=right] .space{left:auto;right:6%}.screen[data-place=bottom] .space{left:6%;top:auto;bottom:7%;width:88%;height:21%}.motif{position:absolute;left:48%;top:22%;width:43%;height:62%;display:grid;align-content:center;justify-items:center;gap:9px;text-align:center}.screen[data-place=right] .motif{left:9%}.screen[data-place=bottom] .motif{left:29%;top:16%;height:52%}.screen[data-place=center] .motif{left:24%;width:52%}.screen[data-place=center] .space,.screen[data-mode=none] .motif{display:none}.screen[data-mode=none] .space{left:12%;width:76%;top:31%;height:40%}.motif span{background:#f8d9f0;color:var(--ink);border-radius:20px;padding:5px 13px;font-size:clamp(12px,1.35vw,18px);font-weight:800;max-width:100%;overflow-wrap:anywhere;line-height:1.16}.motif span:first-child{transform:rotate(-8deg)}.motif span:last-child{transform:rotate(8deg);background:#ff77a9}.screen[data-vol="0"] .motif{transform:scale(.82)}.screen[data-vol="2"] .motif{transform:scale(1.13)}.screen[data-place=center][data-mode=none] .space{display:grid}.result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:15px 0 8px}.result-head h2{margin:0}textarea{display:block;width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#faf6fa;padding:12px;font:13px/1.55 ui-monospace,monospace}.copy{background:var(--pink);border-color:transparent;font-weight:850}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.status{font-size:13px;color:var(--muted)}.hint{color:var(--muted);font-size:13px;margin:6px 0 0}.idea{padding:10px;border-radius:10px;background:#f8eff8;margin:0 0 14px;min-height:43px}.idea p{margin:0}.off,[hidden]{display:none!important}details{margin-top:14px}summary{cursor:pointer;font-weight:750}details .row{margin-top:8px}footer{margin-top:19px;color:var(--muted);font-size:12px;display:flex;gap:13px;flex-wrap:wrap}@media(max-width:850px){.workspace{grid-template-columns:1fr}.screen{height:245px}}@media(max-width:480px){main{padding:0 13px 22px}.panel{padding:15px}.row{grid-template-columns:1fr}.intro{padding-top:25px}header{min-height:55px}header a{display:none}}
+:root{color-scheme:light;--ink:#290b37;--paper:#f8f2f8;--line:#e6d9e8;--pink:#ff3b82;--muted:#6d5773;--plum:#240b32}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:0 32px 38px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:73px;gap:12px}.brand{font-weight:850;font-size:19px;letter-spacing:-.06em}.brand b{color:#bb1258}a{color:inherit;text-underline-offset:3px}.intro{padding:33px 0 25px}h1{font-size:clamp(34px,6.8vw,91px);line-height:.98;letter-spacing:-.075em;margin:0 0 15px;font-weight:890}.intro p{margin:0;color:var(--muted);font-size:16px}.workspace{display:grid;grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:22px;min-width:0}h2{font-size:23px;letter-spacing:-.04em;margin:0 0 15px}fieldset{padding:0;border:0;margin:0 0 15px;min-width:0}legend,.label{font-weight:750;display:block;margin-bottom:7px}.chips{display:flex;flex-wrap:wrap;gap:6px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button,select,input[type=text]{min-height:38px;border:1px solid var(--line);border-radius:10px;background:white;padding:7px 10px}button:hover{border-color:#9c6ba6}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #a01960;outline-offset:3px}input[type=text],select{width:100%}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.minor{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:8px}input[type=range]{width:100%;margin:1px 0;accent-color:#b51761;cursor:pointer}.screen{height:clamp(185px,24vw,310px);border-radius:15px;background:#1a1122;position:relative;overflow:hidden;isolation:isolate;color:#fff;--anchor:70%;--alpha:.65;display:grid;place-items:center}.screen:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at var(--anchor) 32%,#ed409a 0%,#6e297e 35%,transparent 68%);opacity:var(--alpha);z-index:-1}.screen[data-light=cool]:before{background:radial-gradient(ellipse at var(--anchor) 32%,#e632aa 0%,#4238b5 39%,transparent 68%)}.screen[data-light=detail]:before{background:radial-gradient(ellipse at var(--anchor) 32%,#ffe6d8 0%,#923a87 28%,transparent 65%)}.screen[data-mode=hybrid]{background:#faf9f7;color:var(--ink);--alpha:0}.screen[data-place=right]{--anchor:27%}.screen[data-place=bottom]{--anchor:65%}.screen[data-vol="0"]{--alpha:.17}.screen[data-vol="2"]{--alpha:.9}.screen[data-mode=none]{background:#f5eafa;color:var(--ink);--alpha:0}.screen[data-mode=archive]{background:#291e36;--alpha:.14}.screen small{position:absolute;top:11px;left:12px;background:#210d2d;color:white;padding:4px 8px;border-radius:20px}.space{position:absolute;left:6%;top:39%;width:32%;height:28%;border:1px dashed currentColor;opacity:.72;border-radius:8px;display:grid;place-items:center;font-size:12px;text-align:center;padding:5px}.screen[data-place=right] .space{left:auto;right:6%}.screen[data-place=bottom] .space{left:6%;top:auto;bottom:7%;width:88%;height:21%}.motif{position:absolute;left:48%;top:22%;width:43%;height:62%;display:grid;align-content:center;justify-items:center;gap:9px;text-align:center}.screen[data-place=right] .motif{left:9%}.screen[data-place=bottom] .motif{left:29%;top:16%;height:52%}.screen[data-place=center] .motif{left:24%;width:52%}.screen[data-place=center] .space,.screen[data-mode=none] .motif{display:none}.screen[data-mode=none] .space{left:12%;width:76%;top:31%;height:40%}.motif span{background:#f8d9f0;color:var(--ink);border-radius:20px;padding:5px 13px;font-size:clamp(12px,1.35vw,18px);font-weight:800;max-width:100%;overflow-wrap:anywhere;line-height:1.16}.motif span:first-child{transform:rotate(-8deg)}.motif span:last-child{transform:rotate(8deg);background:#ff77a9}.screen[data-vol="0"] .motif{transform:scale(.82)}.screen[data-vol="2"] .motif{transform:scale(1.13)}.screen[data-place=center][data-mode=none] .space{display:grid}.result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:15px 0 8px}.result-head h2{margin:0}textarea{display:block;width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#faf6fa;padding:12px;font:13px/1.55 ui-monospace,monospace}.copy{background:var(--pink);border-color:transparent;font-weight:850}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.status{font-size:13px;color:var(--muted)}.hint{color:var(--muted);font-size:13px;margin:6px 0 0}.idea{padding:10px;border-radius:10px;background:#f8eff8;margin:0 0 14px;min-height:43px}.idea p{margin:0}.off,[hidden]{display:none!important}details{margin-top:14px}summary{cursor:pointer;font-weight:750}details .row{margin-top:8px}footer{margin-top:19px;color:var(--muted);font-size:12px;display:flex;gap:13px;flex-wrap:wrap}@media(max-width:850px){.workspace{grid-template-columns:1fr}.screen{height:245px}}@media(max-width:480px){main{padding:0 13px 22px}.panel{padding:15px}.row{grid-template-columns:1fr}.intro{padding-top:25px}header{min-height:55px}header a{display:none}}
 .screen[data-mode=mini]{background:#340e2c}.screen[data-mode=mini]:before{background:radial-gradient(ellipse at var(--anchor) 42%,#9f446f 0%,#66234e 38%,transparent 66%)}
 </style>
 </head>
@@ -23,6 +23,7 @@
 <fieldset id="studio-controls"><legend>Постановка и свет</legend><div class="row"><label>Постановка<select id="staging"><option value="auto">По типу слайда</option><option value="float">В воздухе</option><option value="table">На столе</option></select></label><label>Свет<select id="light"><option value="warm">Персик → фуксия → фиолетовый</option><option value="cool">Фиолетовый → маджента → синий</option><option value="detail">Белый ключевой + цветной контровой</option></select></label></div></fieldset>
 <fieldset><label class="label" id="sceneLabel" for="scene">Своя ситуация</label><input id="scene" type="text" placeholder="Например, карандаш застрял в кубике льда"></fieldset>
 </div>
+<fieldset id="hybrid-pairs" hidden><legend>Пара предметов</legend><div class="chips" id="hybridPairs"></div><label id="hybrid-custom" hidden>Предметы и общий контур на английском<input type="text" id="hybridBrief" placeholder="A film reel and a lemon slice share one circular outline"></label><p class="hint">Два узнаваемых материала и один общий силуэт.</p></fieldset>
 <fieldset id="campaign-scenes" hidden><legend>Сцена</legend><div class="chips" id="campaignScenes"></div></fieldset>
 <fieldset id="mini-scenes" hidden><legend>Момент игры</legend><div class="chips" id="miniScenes"></div><p class="hint" id="miniHint"></p></fieldset>
 <p class="hint" id="volumeRecommendation" aria-live="polite"></p>
@@ -37,7 +38,7 @@
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая идея</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.3.1 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.4.0 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
@@ -63,7 +64,7 @@ const themes = {
  everyday:['Повседневность',['бумажный стакан кофе','кубик льда','связка ключей','винтажная настольная лампа','ноутбук с пустым светящимся экраном','белая офисная кружка','красный степлер']]
 };
 const quiz = ['кубок','микрофон','бланк ответов','карандаш','бокал','кусок пиццы','кнопка ответа','баббл-реплика','стопка бланков','бокал со льдом','поднос с начос','пинта пива'];
-const modes = {flash:'Предметная съёмка',glass:'Стекло · B2B',campaign:'Кампейн',mini:'Миниатюра · команда',archive:'Фото из архива',none:'Без картинки'};
+const modes = {flash:'Предметная съёмка',glass:'Стекло · B2B',hybrid:'Невозможная связь',campaign:'Кампейн',mini:'Миниатюра · команда',archive:'Фото из архива',none:'Без картинки'};
 const models = {mj:'Midjourney',nano:'Nano Banana',gpt:'ChatGPT Image'};
 const volumes = [
  ['Тихо','Компактная пара, мягкий контраст, много воздуха.','Компактная предметная пара занимает небольшую часть кадра. Сдержанный контраст, спокойный ракурс, без обрезки ключевых предметов.'],
@@ -77,10 +78,10 @@ const placement = {
  center:'Центральная композиция с фокусом на взаимодействии предметов.'
 };
 const $ = id => document.getElementById(id);
-const initial = {role:'title',theme:'general',mode:'campaign',campaignScene:'trophy',model:'gpt',volume:2,place:'left',ratio:'16:9',first:0,second:0,scene:'',staging:'auto',light:'warm',miniScene:'answer'};
+const initial = {role:'title',theme:'general',mode:'campaign',campaignScene:'trophy',hybridPair:'record',hybridBrief:'',model:'gpt',volume:2,place:'left',ratio:'16:9',first:0,second:0,scene:'',staging:'auto',light:'warm',miniScene:'answer'};
 let state = {...initial};
 try { state = {...initial,...JSON.parse(localStorage.getItem('please-generator-v1') || '{}')}; } catch {}
-const allowedModes = () => ['flash',...(['corporate','package'].includes(state.role)?['glass']:[]),'campaign','mini','archive','none'];
+const allowedModes = () => ['flash',...(['corporate','package'].includes(state.role)?['glass']:[]),'hybrid','campaign','mini','archive','none'];
 function chooseRole(role) {
  const defaults = roles[role];
  Object.assign(state,{role,volume:defaults[1],place:defaults[2],mode:defaults[3],first:0,second:{project:1,everyday:3,divider:2}[role] ?? 0});
@@ -182,7 +183,28 @@ function buildCampaignPrompt(s) {
 function dataPriority(s) {
  return dataSlide(s) ? ' Keep the artwork secondary: confine it to a small, low-contrast accent and keep the data area clean for a chart and labels added later.' : '';
 }
+const hybridPairs = {
+ record:['Винил × пицца','A black vinyl record and a pepperoni pizza share the same circular outline. Replace one sector of the record with pizza of the same radius. The black grooves and baked crust meet along one clean seam.'],
+ reel:['Кинобобина × лимон','A brushed-aluminum film reel and a cross-section of a lemon form a single flat circular disc. One sector of the metal reel turns into translucent lemon pulp, with the rind continuing the outer edge.'],
+ button:['Кнопка × мандарин','A magenta quiz buzzer with a domed cap. One sector of the cap is made of real mandarin flesh, and the juicy segments follow the same dome as the remaining smooth plastic.'],
+ custom:['Своя пара','']
+};
+function hybridIssue(s) {
+ if(s.mode!=='hybrid' || s.hybridPair!=='custom') return '';
+ return !s.hybridBrief.trim() || /\p{Script=Cyrillic}/u.test(s.hybridBrief) ? 'Опиши оба предмета и форму стыка на английском.' : '';
+}
+function buildHybridPrompt(s) {
+ if(hybridIssue(s)) return '';
+ const subject=(s.hybridPair==='custom'?s.hybridBrief.trim().replace(/[.?!]+$/,'')+'.':hybridPairs[s.hybridPair][1])+' A single physically joined object with one continuous silhouette and distinct natural materials.';
+ const framing='Full-bleed '+s.ratio+' image. '+['Keep the object small and fully visible, with generous white space.','Give the object a clear focal point and keep the join fully visible.','Make the single object oversized, with a bold crop on the action side and a clearly visible material join.'][s.volume]+' '+englishPlacement[s.place]+dataPriority(s);
+ const style='Restrained surrealism, realistic commercial object photography, seamless clean white studio background, soft neutral light, subtle contact shadow, crisp material detail.';
+ const clean='Show only the fused object. Keep the surrounding area clear of props, fragments, lettering and logos.';
+ if(s.model==='mj') return [subject,framing,style,clean].join(' ')+' --ar '+s.ratio+' --raw';
+ if(s.model==='nano') return ['SUBJECT\n'+subject,'FRAMING\n'+framing,'STYLE\n'+style,'NEGATIVE\n'+clean].join('\n\n');
+ return [subject,framing,style,clean].join('\n\n');
+}
 function buildPrompt(s) {
+ if(s.mode==='hybrid') return buildHybridPrompt(s);
  if(s.mode==='campaign') return buildCampaignPrompt(s);
  if(s.mode==='mini') return buildMiniPrompt(s);
  const framing=placement[s.place];
@@ -235,7 +257,8 @@ function render() {
  const mini=state.mode==='mini';
  const objects=['flash','glass'].includes(state.mode);
  const campaign=state.mode==='campaign';
- const generated=objects || mini || campaign;
+ const hybrid=state.mode==='hybrid';
+ const generated=objects || mini || campaign || hybrid;
  buttons('roles',Object.fromEntries(Object.entries(roles).map(([k,v])=>[k,v[0]])),state.role,chooseRole);
  buttons('themes',Object.fromEntries(Object.entries(themes).map(([k,v])=>[k,v[0]])),state.theme,key=>{state.theme=key;state.first=0;});
  buttons('modes',Object.fromEntries(allowedModes().map(key=>[key,modes[key]])),state.mode,key=>{
@@ -244,23 +267,26 @@ function render() {
   if(key==='glass' && !dataSlide(state) && state.role!=='title') state.volume=1;
  });
  buttons('miniScenes',Object.fromEntries(Object.entries(miniScenes).map(([key,scene])=>[key,scene.label])),state.miniScene,key=>{state.miniScene=key;});
- $('theme-field').hidden=mini || campaign;
+ $('theme-field').hidden=mini || campaign || hybrid;
+ $('hybrid-pairs').hidden=!hybrid;
+ $('hybrid-custom').hidden=state.hybridPair!=='custom';
+ buttons('hybridPairs',Object.fromEntries(Object.entries(hybridPairs).map(([key,pair])=>[key,pair[0]])),state.hybridPair,key=>{state.hybridPair=key;});
  $('campaign-scenes').hidden=!campaign;
  buttons('campaignScenes',Object.fromEntries(Object.entries(campaignScenes).map(([key,scene])=>[key,scene[0]])),state.campaignScene,key=>{state.campaignScene=key;});
  $('mini-scenes').hidden=!mini;
  $('miniHint').textContent=miniScenes[state.miniScene].hint;
  buttons('models',models,state.model,key=>{state.model=key;});
  selectOptions('themeObject',theme[1],state.first);selectOptions('quizObject',quiz,state.second);
- $('object-controls').hidden=mini || campaign || state.mode==='none';
+ $('object-controls').hidden=mini || campaign || hybrid || state.mode==='none';
  $('sceneLabel').textContent=generated?'Своя ситуация на английском':'Какой кадр нужен';
  $('scene').placeholder=generated?'A pencil is trapped inside an ice cube':'Например, реакция команды на объявление результатов';
  for(const id of ['themeObject','quizObject','idea']) $(id).closest(id==='idea'?'.idea':'fieldset').hidden=!objects;
  $('models').hidden=!generated;$('shuffle').hidden=!objects;$('volume-field').hidden=state.mode==='none';
- for(const id of ['volume','place','ratio','scene','staging','light']) if($(id).value!==String(state[id])) $(id).value=state[id];
+ for(const id of ['volume','place','ratio','scene','staging','light','hybridBrief']) if($(id).value!==String(state[id])) $(id).value=state[id];
  $('volumeRecommendation').textContent=state.role==='title'
   ? (state.volume===0?'Для титула тихая подача слишком сдержанная. Рекомендуем «Громко», чтобы задать тон презентации.':'Для титула рекомендуем «Громко». Сцена задаёт тон презентации.')
   : dataSlide(state)?'Рекомендуем «Тихо». График и цифры — главный акцент.':'';
- $('volName').textContent=volumes[state.volume][0];$('volHint').textContent=campaign?['Компактная сцена, больше воздуха.','Ясный главный объект и собранная композиция.','Крупное действие и выразительные детали.'][state.volume]:mini?miniVolumes[state.volume].hint:volumes[state.volume][1];
+ $('volName').textContent=volumes[state.volume][0];$('volHint').textContent=hybrid?['Небольшой объект целиком.','Стык хорошо читается.','Крупный объект и смелый кроп.'][state.volume]:campaign?['Компактная сцена, больше воздуха.','Ясный главный объект и собранная композиция.','Крупное действие и выразительные детали.'][state.volume]:mini?miniVolumes[state.volume].hint:volumes[state.volume][1];
  $('volume').setAttribute('aria-valuetext',volumes[state.volume][0]);$('roleHint').textContent=mini?'Момент из игры в виде физической миниатюры.':role[4];
  $('idea').textContent=state.scene || (stagingFor(state)==='float'?'Парят отдельно, с просветом между силуэтами.':'Стоят на матовой поверхности, с видимыми тенями.');
  $('studio-controls').hidden=!objects;
@@ -268,18 +294,18 @@ function render() {
  $('outputTitle').textContent=generated?'Промпт':state.mode==='archive'?'Бриф для поиска':'Решение для слайда';
  $('copy').textContent=generated?'Копировать промпт':state.mode==='archive'?'Копировать бриф':'Копировать решение';
  $('prompt').value=buildPrompt(state);
- $('copy').disabled=needsEnglish(state);
+ $('copy').disabled=needsEnglish(state) || Boolean(hybridIssue(state));
  $('scene').setAttribute('aria-invalid', String(needsEnglish(state)));
- $('status').textContent=needsEnglish(state)?'Введи свою ситуацию на английском или очисти поле.':'';
+ $('status').textContent=needsEnglish(state)?'Введи свою ситуацию на английском или очисти поле.':hybridIssue(state);
  Object.assign($('screen').dataset,{vol:state.volume,place:state.place,mode:state.mode,light:objects?state.light:""});
  $('space').textContent=state.mode==='none'?(dataSlide(state)?'График / ключевые цифры':'Заголовок / ключевая цифра'):(dataSlide(state)?'Поле под инфографику':'Поле под текст');
- const labels=campaign?[campaignScenes[state.campaignScene][0]]:mini?[miniScenes[state.miniScene].label]:objects?[first,second]:['Архивный кадр'];
+ const labels=hybrid?[hybridPairs[state.hybridPair][0]]:campaign?[campaignScenes[state.campaignScene][0]]:mini?[miniScenes[state.miniScene].label]:objects?[first,second]:['Архивный кадр'];
  $('screen').setAttribute('aria-label','Схема кадра. '+(state.mode==='none'?'Заголовок или ключевая цифра.':labels.join(' + ')+'. '+framingLabel()));
  $('motif').replaceChildren(...labels.map(label=>{const span=document.createElement('span');span.textContent=label;return span;}));
  try{localStorage.setItem('please-generator-v1',JSON.stringify(state));}catch{}
 }
 function framingLabel(){return {left:'Текст слева.',right:'Текст справа.',bottom:'Текст внизу.',center:'Без резерва под текст.'}[state.place];}
-for(const [id,key] of Object.entries({themeObject:'first',quizObject:'second',volume:'volume',place:'place',ratio:'ratio',scene:'scene',staging:'staging',light:'light'})){
+for(const [id,key] of Object.entries({themeObject:'first',quizObject:'second',volume:'volume',place:'place',ratio:'ratio',scene:'scene',staging:'staging',light:'light',hybridBrief:'hybridBrief'})){
  $(id).addEventListener('input',event=>{state[key]=['first','second','volume'].includes(key)?Number(event.target.value):event.target.value;render();});
 }
 $('shuffle').addEventListener('click',()=>{
