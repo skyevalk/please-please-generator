@@ -47,7 +47,7 @@ input[type=checkbox]{accent-color:#b51761}
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.6.0 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.6.1 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
@@ -368,7 +368,7 @@ function render() {
  const currentScene=state.mode==='archive'?state.archiveBrief:state.scene;
  if($('scene').value!==currentScene) $('scene').value=currentScene;
  $('volumeRecommendation').textContent=state.role==='title'
-  ? (state.volume===0?'Для титула тихая подача слишком сдержанная. Рекомендуем «Громко», чтобы задать тон презентации.':'Для титула рекомендуем «Громко». Сцена задаёт тон презентации.')
+  ? (state.volume===0?'Для титула выбирай «Нормально» или «Громко». Тихий вариант не предусмотрен в шаблоне.':'Нормально — для спокойного делового титула, громко — для эмоционального открытия.')
   : dataSlide(state)?'Громкость зафиксирована на «Тихо». График и цифры — главный акцент.':'';
  $('volName').textContent=volumes[state.volume][0];$('volHint').textContent=state.mode==='archive'?['Небольшое фото.','Крупное фото.','Эмоциональный кадр.'][state.volume]:hybrid?['Небольшой объект целиком.','Стык хорошо читается.','Крупный объект, контур целиком.'][state.volume]:campaign?['Компактная сцена, больше воздуха.','Ясный главный объект и собранная композиция.','Крупное действие и выразительные детали.'][state.volume]:mini?miniVolumes[state.volume].hint:volumes[state.volume][1];
  $('volume').setAttribute('aria-valuetext',volumes[state.volume][0]);$('roleHint').textContent=mini?'Момент из игры в виде физической миниатюры.':role[4];

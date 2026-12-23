@@ -2,7 +2,7 @@
 
 Конструктор визуалов и промптов для презентаций «Квиз, плиз!».
 
-[Открыть генератор](https://skyevalk.github.io/please-please-generator/) · [v0.6.0](CHANGELOG.md#v060) · [Гайд для команды](QP-Image-Guide.md).
+[Открыть генератор](https://skyevalk.github.io/please-please-generator/) · [v0.6.1](CHANGELOG.md#v061) · [Гайд для команды](QP-Image-Guide.md).
 
 Открой `index.html` в браузере. Для GitHub Pages положи файлы в корень репозитория и выбери **Settings → Pages → Deploy from a branch → main / (root)**.
 
