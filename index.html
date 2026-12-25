@@ -162,7 +162,7 @@ input[type=range]::-moz-range-thumb{background:#6542a5;box-shadow:0 1px 5px #290
 #screen[data-place=bottom] .motif:before{inset:3% -1%}
 #screen[data-mode=hybrid],#screen[data-mode=none]{color:var(--ink)}
 
-/* Presentation tokens · 0.9.8 */
+/* Presentation tokens · 0.9.9 */
 :root{--ink:#2e0449;--plum:#1c042c;--paper:#f5f2f6;--accent:#6542a5;--pressed:#cca9df;--night:#1b1420;--violet:#6542a5;--lilac:#cca9df;--mist:#faf4fe;--muted:#4b196c;--line:color-mix(in srgb,var(--ink) 16%,white);--pad:12px;--inner:calc(var(--radius) - var(--pad));--gutter:20px}
 
 .brand b{color:#e93358}
@@ -227,6 +227,34 @@ input[type=range]{background:transparent;-webkit-appearance:none;border:0}
 #screen[data-vol="2"] .motif:after{inset:5% -2%;opacity:1}
 #screen .motif:empty:after{display:none}
 @media(prefers-reduced-motion:reduce){#screen .motif:after{transition:none}}
+
+/* Consistent spacing for form groups */
+#actorField,#hybrid-custom{display:block;margin-top:20px;clear:both}
+:is(#advanced,#quick) label:has(>select),#hybrid-custom{font-size:14px;font-weight:600;line-height:20px;color:#51465c}
+label>select,#hybridBrief{display:block;margin-top:8px;font-weight:500}
+#advanced select,#quick select:not(#goal){background-color:#fcfbfe;border-color:#ccc4d5}
+#advanced select:enabled:hover,#quick select:enabled:hover{border-color:#917eab}
+#advanced select:disabled{opacity:1;color:#746e7d;background-color:#f5f4f7}
+#studio-controls .row,#advanced .row:has(#themeObject){grid-template-columns:minmax(0,1fr);gap:16px}
+#object-controls:not([hidden]){display:grid;gap:10px;min-width:0}
+#object-controls:has(>fieldset:only-child[hidden]),#object-controls:not(:has(>fieldset:not([hidden]))){display:none}
+.hint:not(:empty){background:#f6f5f9;color:#514b5d;border-radius:16px;padding:11px 14px 11px 38px;line-height:20px;margin:14px 0 0;text-wrap:pretty;overflow-wrap:anywhere}
+.hint:not(:empty):before{top:13px;left:13px;background:#e6e2ec;color:#6b6278;width:16px;height:16px;font-size:12px}
+#mjSettings .hint:not(:empty){background:#ffffff0d;padding:10px 14px}
+#other{margin-top:14px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;min-height:32px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;background-color:#f2eff7}
+details[open]>summary:after{background-size:12px 1.5px,0 0}
+#extraMJ summary:after{background-color:#ffffff17}
+details[open]>summary{margin-bottom:14px}
+input[type=range]{--track:linear-gradient(to right,#e9e5ee,#e9e5ee) right center/calc(100% - var(--level)) 100% no-repeat,linear-gradient(95deg,#efb9d5,#c39be0 47%,#8661bd)}
+input[type=range]::-webkit-slider-thumb{background:#583781}
+input[type=range]::-moz-range-thumb{background:#583781}
+#screen .motif span,#screen .motif span:last-child{background:#ff77b7;color:#250933;box-shadow:0 3px 9px #1c042c24}
+#screen .motif span:nth-child(2n){background:#c2a0ff}
+#screen .motif span:nth-child(3n){background:#ffba81}
+#screen .motif span:first-child{background:#ff469c;color:#21042f;font-weight:750}
 </style>
 </head>
 <body><main>
@@ -281,7 +309,7 @@ input[type=range]{background:transparent;-webkit-appearance:none;border:0}
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.8 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.9 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
@@ -848,6 +876,18 @@ function simple(){
  try{localStorage.setItem('qp-simple-v1',JSON.stringify(q))}catch{}
 }
 function render() {
+ renderFrame();
+ // Keep short Russian function words attached in UI copy only.
+ for(const box of document.querySelectorAll('.hint,.guide,summary,legend,.chips button,.motif span,.intro p')){
+  const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+   const node=walker.currentNode;
+   const joined=node.data.replace(/(^|[\s(«])((?:а|в|во|и|к|ко|на|над|не|о|об|от|по|с|со|у|за|из|для|до|без|под|при|или|но|через|про|перед|между)) (?=\S)/giu,'$1$2\u00a0');
+   if(joined!==node.data)node.data=joined;
+  }
+ }
+}
+function renderFrame() {
  if(dataSlide(state)) state.volume=0;
  const role=roles[state.role], theme=themes[state.theme], first=theme[1][state.first], second=quiz[state.second];
  const mini=state.mode==='mini';
