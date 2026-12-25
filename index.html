@@ -48,7 +48,7 @@ button{font-size:14px;font-weight:550}
 .guide{margin:17px 0 0;padding:0}
 .guide b{font-size:clamp(22px,2vw,29px);line-height:1.13;letter-spacing:-.04em;font-weight:630;margin-bottom:7px}
 #customBox{display:block;margin-top:12px}
-#quick .chips button{flex:1 0 auto;padding-inline:12px}
+#quick .chips button{padding-inline:12px}
 .hint:not(:empty){border-radius:18px;padding:11px 14px;margin-top:12px}
 .hint:not(:empty):before{content:'i';display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;font:700 12px Georgia;margin-right:8px;}
 .panel:last-child{padding:12px;}
@@ -68,7 +68,7 @@ button{font-size:14px;font-weight:550}
 
 .status:empty{display:none}.status:not(:empty){width:100%;text-align:center}
 @media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr)}.panel:last-child{position:static}.intro{align-items:start;flex-direction:column}}
-@media(max-width:540px){:root{--radius:26px}#quick fieldset,#advanced fieldset,#fine{padding:18px 16px}#paths{width:100%}#paths button{flex:1;padding-inline:8px}.chips button{font-size:13px;padding:8px 10px}#models button{flex:auto}#models{width:100%}.result-head,.actions,#extraMJ{margin:14px 4px}#prompt{font-size:16px}#quick .chips button{padding-inline:8px}#reserve{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:540px){:root{--radius:26px}#quick fieldset,#advanced fieldset,#fine{padding:18px 16px}#paths{width:100%}#paths button{flex:1;padding-inline:8px}.chips button{font-size:13px;padding:8px 10px}#models button{flex:auto}#models{width:100%}.result-head,.actions,#extraMJ{margin:14px 4px}#prompt{font-size:16px}#quick .chips button{padding-inline:8px}}
 
 /* 0.9.2 */
 :root{--radius:40px;}
@@ -162,7 +162,7 @@ input[type=range]::-moz-range-thumb{background:#6542a5;box-shadow:0 1px 5px #290
 #screen[data-place=bottom] .motif:before{inset:3% -1%}
 #screen[data-mode=hybrid],#screen[data-mode=none]{color:var(--ink)}
 
-/* Presentation tokens · 0.9.12 */
+/* Presentation tokens · 0.9.13 */
 :root{--ink:#2e0449;--plum:#1c042c;--paper:#f5f2f6;--accent:#6542a5;--pressed:#cca9df;--night:#1b1420;--violet:#6542a5;--lilac:#cca9df;--mist:#faf4fe;--muted:#4b196c;--line:color-mix(in srgb,var(--ink) 16%,white);--pad:12px;--inner:calc(var(--radius) - var(--pad));--gutter:20px}
 
 .brand b{color:#e93358}
@@ -245,7 +245,7 @@ label>select,#hybridBrief{display:block;margin-top:8px;font-weight:500}
 #other{margin-top:8px}
 #advanced fieldset,#quick fieldset:not(:first-child),#fine,#crop{padding:16px 20px;border-radius:30px}
 #advanced legend,#quick fieldset:not(:first-child) legend,.label{padding-bottom:8px;line-height:1.25}
-#advanced .chips button,#quick .chips button{font-size:13px;line-height:18px;min-height:36px;padding:8px 12px;max-width:100%;overflow-wrap:anywhere}
+#advanced .chips button,#quick .chips button{flex:0 0 auto;width:fit-content;min-width:42px;font-size:13px;line-height:18px;min-height:42px;padding:8px 12px;max-width:100%;overflow-wrap:anywhere}
 #advanced .chips{gap:6px}
 #advanced select,#quick select:not(#goal){min-height:42px;height:42px;font-size:15px;margin-top:5px;padding-inline:13px 36px;background-position:right 12px center}
 #actorField,#hybrid-custom{margin-top:14px}
@@ -257,7 +257,7 @@ label>select,#hybridBrief{display:block;margin-top:8px;font-weight:500}
 #advanced #methods button{padding-inline:10px}
 #advanced #other[open] summary{margin-bottom:10px}
 #advanced #other summary{font-size:14px}
-@media(pointer:coarse){#advanced .chips button,#quick .chips button{min-height:44px}}
+@media(pointer:coarse){#advanced .chips button,#quick .chips button,#advanced select,#quick select:not(#goal){min-height:44px}}
 @media(max-width:540px){#advanced fieldset,#quick fieldset:not(:first-child),#fine,#crop{padding:14px;border-radius:26px}}
 summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;min-height:32px}
 summary::-webkit-details-marker{display:none}
@@ -273,16 +273,10 @@ input[type=range]::-moz-range-thumb{background:#583781}
 #screen .motif span:nth-child(3n){background:#ffba81}
 #screen .motif span:first-child{background:#ff8ac2;color:#21042f;font-weight:750}
 
-#composition-controls{container-type:inline-size}
+
 #advanced #compositions{gap:5px}
-#advanced #compositions button{flex:1 0 auto;padding-inline:8px;letter-spacing:-.01em}
-@container (max-width:504px){
- #advanced #compositions:has(>:nth-child(5)) button{flex-basis:29%}
-}
-@container (max-width:365px){
- #advanced #compositions:has(>:nth-child(5)) button{flex-basis:46%}
-}
-#advanced #leads button,#advanced #amounts button{flex:1 0 auto}
+#advanced #compositions button{padding-inline:8px;letter-spacing:-.01em}
+
 #cast span:not(.lead){background:var(--mist)}
 
 /* Compact builder */
@@ -294,12 +288,10 @@ header{min-height:42px}
 #advanced fieldset{padding-block:13px}
 #advanced legend{padding-bottom:8px}
 #advanced :is(#roles,#themes,#methods){display:flex;flex-wrap:wrap;gap:5px}
-#advanced :is(#roles,#themes,#methods) button{flex:1 0 auto;letter-spacing:-.01em;padding-inline:8px}
+#advanced :is(#roles,#themes,#methods) button{letter-spacing:-.01em;padding-inline:8px}
 #advanced #roles button{padding-inline:7px}
 #advanced #compositions button{padding-inline:7px}
-@media(pointer:fine){
- #advanced .chips button{min-height:32px;padding-block:6px}
-}
+
 @media(max-width:850px){.intro{align-items:flex-start}}
 </style>
 </head>
@@ -355,7 +347,7 @@ header{min-height:42px}
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.12 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.13 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
