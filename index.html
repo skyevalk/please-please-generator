@@ -162,28 +162,27 @@ input[type=range]::-moz-range-thumb{background:#b51761;box-shadow:0 1px 5px #290
 #screen[data-place=bottom] .motif:before{inset:3% -1%}
 #screen[data-mode=hybrid],#screen[data-mode=none]{color:var(--ink)}
 
-/* Presentation tokens · 0.9.5 */
+/* Presentation tokens · 0.9.6 */
 :root{--ink:#2e0449;--plum:#1c042c;--paper:#f5f2f6;--pink:#e93358;--pressed:#d32d4a;--night:#1b1420;--violet:#6542a5;--lilac:#cca9df;--mist:#faf4fe;--muted:#4b196c;--line:color-mix(in srgb,var(--ink) 16%,white);--pad:12px;--inner:calc(var(--radius) - var(--pad));--gutter:20px}
 body{background:var(--paper)}
 .brand b{color:var(--pink)}
 h1{letter-spacing:-.052em}
 .workspace .panel{background:white;border:0;padding:var(--pad);border-radius:var(--radius)}
 #quick,#advanced{gap:10px}
-#quick fieldset,#advanced fieldset,#fine,#crop{background:var(--paper);border:0;border-radius:var(--inner);padding:19px var(--gutter);box-shadow:none}
-#quick fieldset:first-child{background:var(--mist);padding-bottom:0;overflow:hidden}
-#quick fieldset:first-child .guide{clear:both;margin:16px calc(-1 * var(--gutter)) 0 0;background:var(--ink);color:white;border-radius:var(--radius) 0 0 var(--radius);padding:18px 26px 19px 30px}
-#solution{color:white;letter-spacing:-.025em}
-#reason{color:var(--mist)}
-#customBox:not([hidden]){padding-bottom:18px}
-#quick fieldset:first-child:has(#customBox[hidden]){padding-bottom:16px}
+.workspace .panel:first-child{background:transparent;padding:0;border:0}
+#quick fieldset,#advanced fieldset,#fine,#crop{background:white;border:0;border-radius:var(--radius);padding:21px clamp(16px,2vw,24px);box-shadow:none}
+#quick fieldset:first-child{background:var(--mist)}
+#quick fieldset:first-child .guide{clear:both;margin:16px 0 0;background:transparent;color:var(--ink);padding:0}
+#solution{letter-spacing:-.025em}
+#reason{color:var(--muted)}
 #paths{border:0}
-#goal,select,input[type=text]{min-width:0;width:100%;height:48px;min-height:48px;border-radius:999px;background-color:white;border:0;padding:0 18px;font-size:16px;color:var(--ink)}
+#goal,select,input[type=text]{min-width:0;width:100%;height:48px;min-height:48px;border-radius:999px;background-color:white;border:1px solid var(--line);padding:0 18px;font-size:16px;color:var(--ink)}
 select,#goal{-webkit-appearance:none;appearance:none;display:block;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M4 7l5 5 5-5' fill='none' stroke='%232e0449' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 17px center;text-overflow:ellipsis}
 #mjSettings input{background-color:var(--paper)}
 .row>*{min-width:0}
 button{border-radius:999px}
 button[aria-pressed=true]{background:var(--ink);color:white}
-.hint:not(:empty){background:white;border-radius:20px;color:var(--muted);padding:11px 15px}
+.hint:not(:empty){background:var(--mist);border-radius:20px;color:var(--muted);padding:11px 15px}
 .hint:not(:empty):before,#volName,#powerName{background:var(--mist);color:var(--violet)}
 #screen{border:none;border-radius:var(--inner);background:var(--night)}
 #screen[data-mode=hybrid],#screen[data-mode=none]{background:var(--paper)}
@@ -196,9 +195,9 @@ button[aria-pressed=true]{background:var(--ink);color:white}
 input[type=range]{--track:linear-gradient(to right,var(--pink) var(--level),var(--line) var(--level))}
 input[type=range]::-webkit-slider-thumb{background:var(--pink)}
 input[type=range]::-moz-range-thumb{background:var(--pink)}
-@media(max-width:540px){:root{--pad:8px;--gutter:13px}#quick fieldset:first-child .guide{padding:16px 18px}#goal,select{padding-left:12px;padding-right:32px;background-position:right 10px center}}
+@media(max-width:540px){:root{--pad:8px;--gutter:13px}#goal,select{padding-left:12px;padding-right:32px;background-position:right 10px center}}
 input[type=range]{background:transparent;-webkit-appearance:none;border:0}
-#quick fieldset:first-child:has(#customBox[hidden]){padding-bottom:var(--inner)}
+
 </style>
 </head>
 <body><main>
@@ -253,7 +252,7 @@ input[type=range]{background:transparent;-webkit-appearance:none;border:0}
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.5 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.6 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
