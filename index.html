@@ -162,7 +162,7 @@ input[type=range]::-moz-range-thumb{background:#6542a5;box-shadow:0 1px 5px #290
 #screen[data-place=bottom] .motif:before{inset:3% -1%}
 #screen[data-mode=hybrid],#screen[data-mode=none]{color:var(--ink)}
 
-/* Presentation tokens · 0.9.9 */
+/* Presentation tokens · 0.9.10 */
 :root{--ink:#2e0449;--plum:#1c042c;--paper:#f5f2f6;--accent:#6542a5;--pressed:#cca9df;--night:#1b1420;--violet:#6542a5;--lilac:#cca9df;--mist:#faf4fe;--muted:#4b196c;--line:color-mix(in srgb,var(--ink) 16%,white);--pad:12px;--inner:calc(var(--radius) - var(--pad));--gutter:20px}
 
 .brand b{color:#e93358}
@@ -215,16 +215,16 @@ input[type=range]{background:transparent;-webkit-appearance:none;border:0}
 #screen .motif span:last-child{background:#ffb6d2}
 
 #screen .motif:after{
- content:"";position:absolute;pointer-events:none;z-index:-2;inset:18% 6%;
+ content:"";position:absolute;pointer-events:none;z-index:-2;inset:20% 8%;
  background:linear-gradient(112deg,#ffad69 5%,#f0359d 48%,#773cff 90%);
  border-radius:60% 40% 68% 32% / 65% 58% 42% 35%;
- transform:rotate(-12deg);filter:blur(4cqw);opacity:.74;
+ transform:rotate(-12deg);filter:blur(5cqw);opacity:.38;
  transition:opacity .35s,inset .35s
 }
 #screen[data-light=cool] .motif:after{background:linear-gradient(112deg,#924bff,#f040ce,#296aff)}
 #screen[data-light=detail] .motif:after{background:linear-gradient(112deg,#d99df5,#ff82b9,transparent)}
-#screen[data-vol="0"] .motif:after{inset:32% 15%;opacity:.43}
-#screen[data-vol="2"] .motif:after{inset:5% -2%;opacity:1}
+#screen[data-vol="0"] .motif:after{inset:32% 15%;opacity:.23}
+#screen[data-vol="2"] .motif:after{inset:10% 1%;opacity:.52}
 #screen .motif:empty:after{display:none}
 @media(prefers-reduced-motion:reduce){#screen .motif:after{transition:none}}
 
@@ -235,13 +235,30 @@ label>select,#hybridBrief{display:block;margin-top:8px;font-weight:500}
 #advanced select,#quick select:not(#goal){background-color:#fcfbfe;border-color:#ccc4d5}
 #advanced select:enabled:hover,#quick select:enabled:hover{border-color:#917eab}
 #advanced select:disabled{opacity:1;color:#746e7d;background-color:#f5f4f7}
-#studio-controls .row,#advanced .row:has(#themeObject){grid-template-columns:minmax(0,1fr);gap:16px}
+#studio-controls .row,#advanced .row:has(#themeObject){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:480px){#studio-controls .row,#advanced .row:has(#themeObject){grid-template-columns:1fr}}
 #object-controls:not([hidden]){display:grid;gap:10px;min-width:0}
 #object-controls:has(>fieldset:only-child[hidden]),#object-controls:not(:has(>fieldset:not([hidden]))){display:none}
-.hint:not(:empty){background:#f6f5f9;color:#514b5d;border-radius:16px;padding:11px 14px 11px 38px;line-height:20px;margin:14px 0 0;text-wrap:pretty;overflow-wrap:anywhere}
-.hint:not(:empty):before{top:13px;left:13px;background:#e6e2ec;color:#6b6278;width:16px;height:16px;font-size:12px}
+.hint:not(:empty){background:#faf4fe;color:var(--ink);border-radius:999px;padding:8px 18px 8px 38px;font-size:13px;line-height:18px;margin:10px 0 0;text-wrap:pretty;overflow-wrap:anywhere}
+.hint:not(:empty):before{top:calc(50% - 8px);left:15px;background:#ebdff3;color:#665271;width:16px;height:16px;font-size:12px}
 #mjSettings .hint:not(:empty){background:#ffffff0d;padding:10px 14px}
-#other{margin-top:14px}
+#other{margin-top:8px}
+#advanced fieldset,#quick fieldset:not(:first-child),#fine,#crop{padding:16px 20px;border-radius:30px}
+#advanced legend,#quick fieldset:not(:first-child) legend,.label{padding-bottom:8px;line-height:1.25}
+#advanced .chips button,#quick .chips button{font-size:13px;line-height:18px;min-height:36px;padding:8px 12px;max-width:100%;overflow-wrap:anywhere}
+#advanced .chips{gap:6px}
+#advanced select,#quick select:not(#goal){min-height:42px;height:42px;font-size:15px;margin-top:5px;padding-inline:13px 36px;background-position:right 12px center}
+#actorField,#hybrid-custom{margin-top:14px}
+#volume-field .label,#powerBox .label{padding-bottom:3px}
+#volume-field .minor,#powerBox .minor{font-size:12px}
+#advanced .hint:empty,#quick .hint:empty{display:none}
+#advanced .chips:is(#roles,#themes,#methods,#compositions,#concepts,#modes){display:block;text-wrap:balance;line-height:0;font-size:0;margin-inline:-3px;margin-block:-3px}
+#advanced .chips:is(#roles,#themes,#methods,#compositions,#concepts,#modes) button{display:inline-block;vertical-align:middle;margin:3px;max-width:calc(100% - 6px);text-wrap:wrap}
+#advanced #methods button{padding-inline:10px}
+#advanced #other[open] summary{margin-bottom:10px}
+#advanced #other summary{font-size:14px}
+@media(pointer:coarse){#advanced .chips button,#quick .chips button{min-height:44px}}
+@media(max-width:540px){#advanced fieldset,#quick fieldset:not(:first-child),#fine,#crop{padding:14px;border-radius:26px}}
 summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;min-height:32px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;background-color:#f2eff7}
@@ -251,10 +268,10 @@ details[open]>summary{margin-bottom:14px}
 input[type=range]{--track:linear-gradient(to right,#e9e5ee,#e9e5ee) right center/calc(100% - var(--level)) 100% no-repeat,linear-gradient(95deg,#efb9d5,#c39be0 47%,#8661bd)}
 input[type=range]::-webkit-slider-thumb{background:#583781}
 input[type=range]::-moz-range-thumb{background:#583781}
-#screen .motif span,#screen .motif span:last-child{background:#ff77b7;color:#250933;box-shadow:0 3px 9px #1c042c24}
+#screen .motif span,#screen .motif span:last-child{background:#ff77b7;color:#250933;box-shadow:0 2px 9px #1c042c45,0 0 0 1px #ffffff45}
 #screen .motif span:nth-child(2n){background:#c2a0ff}
 #screen .motif span:nth-child(3n){background:#ffba81}
-#screen .motif span:first-child{background:#ff469c;color:#21042f;font-weight:750}
+#screen .motif span:first-child{background:#ff8ac2;color:#21042f;font-weight:750}
 </style>
 </head>
 <body><main>
@@ -309,7 +326,7 @@ input[type=range]::-moz-range-thumb{background:#583781}
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.9 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.10 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
@@ -832,6 +849,12 @@ try{Object.assign(q,JSON.parse(localStorage.getItem('qp-simple-v1')||'{}'))}catc
 tasks.forEach((t,i)=>$('goal').add(new Option(t[0],i)));
 $('aspect').innerHTML=$('ratio').innerHTML;
 $('glow').innerHTML=$('light').innerHTML;
+for(const field of [$('light'),$('glow')]){
+ for(const opt of field.options){
+  opt.title=opt.textContent;
+  opt.textContent=({warm:'Тёплый',cool:'Холодный',detail:'Контровой'})[opt.value]||opt.title;
+ }
+}
 for(const [id,key] of Object.entries({goal:'goal',aspect:'ratio',glow:'light',brief:'brief'})){
  $(id).value=q[key];
  $(id).oninput=e=>{q[key]=e.target.value;if(id==='goal')q.volume=1;render()};
@@ -877,6 +900,10 @@ function simple(){
 }
 function render() {
  renderFrame();
+ for(const id of ['light','glow']){
+  const field=$(id);
+  field.title=field.selectedOptions[0]?.title||'';
+ }
  // Keep short Russian function words attached in UI copy only.
  for(const box of document.querySelectorAll('.hint,.guide,summary,legend,.chips button,.motif span,.intro p')){
   const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);
@@ -923,7 +950,7 @@ function renderFrame() {
  if($('styleCode').value!==state.styleCode) $('styleCode').value=state.styleCode;
  $('styleNote').textContent=!state.styleCode?'':/^\d+$/.test(state.styleCode)?'Стиль серии · '+state.styleCode:'Код не применён. Введи только цифры.';
  buttons('roles',Object.fromEntries(Object.entries(roles).map(([k,v])=>[k,v[0]])),state.role,chooseRole);
- buttons('themes',Object.fromEntries(Object.entries(themes).map(([k,v])=>[k,v[0]])),state.theme,key=>{state.theme=key;state.actor=0;state.first=0;state.hybridPair=pairKeys(key)[0];});
+ buttons('themes',Object.fromEntries(Object.keys(themes).filter(k=>k!=='quiz').flatMap(k=>k==='partner'?['partner','quiz']:[k]).map(k=>[k,themes[k][0]])),state.theme,key=>{state.theme=key;state.actor=0;state.first=0;state.hybridPair=pairKeys(key)[0];});
  buttons('modes',Object.fromEntries(allowedModes().map(key=>[key,modes[key]])),state.mode,key=>{
   if(key===state.mode) return;
   state.mode=key;
