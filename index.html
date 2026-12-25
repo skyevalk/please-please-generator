@@ -22,13 +22,60 @@ input[type=checkbox]{accent-color:#b51761}
 #motif[data-many="yes"] span{font-size:clamp(11px,1vw,15px);padding:4px 8px}
 #motif[data-many="yes"] span:last-child{transform:none;background:white;font-size:12px}
 #methods button:nth-child(n+4):after{content:' • тест';font-size:11px}#other,#other .chips,#thinking,#nextPair{margin-top:8px}#glassControl,#whiteControl{display:block;margin-bottom:10px}[hidden]{display:none!important}.hint:not(:empty),.guide{display:block;background:#f5eef9;color:#492552;border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.45;margin:10px 0 0}.guide{background:#ffedf4;color:#651737}.guide b{display:block;margin-bottom:4px}#quick fieldset,#advanced fieldset{background:#fcf9fc;padding:15px;border-radius:16px;border:1px solid var(--line);margin:14px 0}#quick legend,#advanced legend{float:left;width:100%;padding:0 0 8px}fieldset legend+*{clear:both}#quick select,#brief{width:100%}#quick .row{margin-top:12px}#extraMJ{margin:12px 0}#extraMJ summary{cursor:pointer}
+
+/* 0.9.1 */
+:root{--paper:#f0edf3;--ink:#221c28;--radius:34px}
+body{background:radial-gradient(ellipse at 9% 0%,#e6dffa,transparent 55%),linear-gradient(145deg,#f3f2f5,#f7eeec);min-height:100vh}
+header{border:0;min-height:60px}header a{font-size:13px}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:16px 0 24px}
+h1{font-size:clamp(32px,4.4vw,60px);font-weight:680;letter-spacing:-.065em;margin-bottom:8px}
+.intro p{font-size:15px}
+button,input[type=text],select{border-radius:24px;min-height:42px;padding:9px 15px;max-width:100%;border-color:#e3dee6}
+button{font-size:14px;font-weight:550}
+#paths{padding:5px;border-radius:32px;background:#ffffffa8;gap:2px}
+#paths button{padding-inline:20px}
+button[aria-pressed=false]{background:transparent}
+#paths button[aria-pressed=false]{border-color:transparent}
+.workspace{gap:14px;grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr)}
+.panel{border:none;border-radius:var(--radius)}
+.panel:first-child{background:transparent;padding:0}
+#setup{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#quick,#advanced{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#quick fieldset,#advanced fieldset,#fine{border:0;border-radius:var(--radius);background:#ffffffeb;margin:0;padding:21px 24px}
+#quick legend,#advanced legend,.label{font-size:20px;font-weight:620;letter-spacing:-.035em;margin:0;padding:0 0 12px}
+#quick fieldset:first-child{background:#ffb6d2}
+#goal{border:0;background:#ffffffdf;font-size:16px;min-height:48px}
+.guide{background:none;color:#351329;margin:17px 0 0;padding:0}
+.guide b{font-size:clamp(22px,2vw,29px);line-height:1.13;letter-spacing:-.04em;font-weight:630;margin-bottom:7px}
+#customBox{display:block;margin-top:12px}
+#quick .chips button{flex:1 0 auto;padding-inline:12px}
+.hint:not(:empty){border-radius:18px;padding:11px 14px;background:#f2eff8;color:#483959;margin-top:12px}
+.hint:not(:empty):before{content:'i';display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#dfd7f0;font:700 12px Georgia;margin-right:8px;color:#422961}
+.panel:last-child{background:#211c26;color:white;padding:12px;--muted:#e0d9e5}
+.screen{border-radius:calc(var(--radius) - 9px);height:clamp(190px,29vh,320px)}
+.result-head,#extraMJ,.actions{margin:18px 12px 12px}
+.result-head h2{font-size:24px;font-weight:580}
+.panel:last-child button[aria-pressed=false],#shuffle{background:#38333e;color:white;border:1px solid #554f5b}
+.panel:last-child button[aria-pressed=true]{color:#241729;background:white;border-color:white}
+.panel:last-child button:hover{border-color:#ffb6d2}
+.panel:last-child input{color:var(--ink)}
+.panel:last-child :focus-visible{outline-color:#ffb6d2}
+#extraMJ{font-size:14px;color:#ddd5e2}
+#mjSettings{padding:12px 0}
+#prompt{background:#302b35;color:#faf7fd;border:0;border-radius:22px;font:15px/1.53 system-ui;padding:18px;min-height:clamp(185px,24vh,285px)}
+#roleHint{margin-bottom:10px}
+#copy{flex:1;background:#ffb6d2;color:#281326;font-weight:700;font-size:16px;min-height:52px;border-radius:32px}
+#copy:hover{background:#ffd1e1}
+.status:empty{display:none}.status:not(:empty){width:100%;text-align:center}
+@media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr)}.panel:last-child{position:static}.intro{align-items:start;flex-direction:column}}
+@media(max-width:540px){:root{--radius:26px}#quick fieldset,#advanced fieldset,#fine{padding:18px 16px}#paths{width:100%}#paths button{flex:1;padding-inline:8px}.chips button{font-size:13px;padding:8px 10px}#models button{flex:auto}#models{width:100%}.result-head,.actions,#extraMJ{margin:14px 4px}#prompt{font-size:16px}#quick .chips button{padding-inline:8px}#reserve{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body><main>
 <header><div class="brand">please<b>!</b> please<b>!</b></div><a href="#sources">Корпоративный сайт</a></header>
-<section class="intro"><h1>Please Please Generator</h1><p>Конструктор визуалов для презентаций «Квиз, плиз!»</p></section>
+<section class="intro"><div><h1>Please Please Generator</h1><p>Конструктор визуалов для презентаций «Квиз, плиз!»</p></div><div class="chips" id="paths" aria-label="Режим"></div></section>
 <div class="workspace">
-<section class="panel" aria-labelledby="setup"><h2 id="setup">Задача слайда</h2><div class="chips" id="paths"></div>
+<section class="panel" aria-labelledby="setup"><h2 id="setup">Задача слайда</h2>
 <div id="quick">
 <fieldset><legend>Что показываем?</legend><select id="goal" aria-label="Задача слайда" aria-describedby="reason"></select><div class="guide" aria-live="polite"><b id="solution"></b><span id="reason"></span></div>
 <label id="customBox" hidden>Опиши кадр на английском<input type="text" id="brief" placeholder="A silver whistle resting on a vinyl record"></label></fieldset>
@@ -76,7 +123,7 @@ input[type=checkbox]{accent-color:#b51761}
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.0 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.1 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
