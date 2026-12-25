@@ -21,7 +21,7 @@ input[type=checkbox]{accent-color:#b51761}
 #ensemble button{font-size:13px}
 #motif[data-many="yes"] span{font-size:clamp(11px,1vw,15px);padding:4px 8px}
 #motif[data-many="yes"] span:last-child{transform:none;background:white;font-size:12px}
-</style>
+#methods button:nth-child(n+4):after{content:' • тест';font-size:11px}#other,#other .chips,#thinking,#nextPair{margin-top:8px}#glassControl,#whiteControl{display:block;margin-bottom:10px}</style>
 </head>
 <body><main>
 <header><div class="brand">please<b>!</b> please<b>!</b></div><a href="#sources">Корпоративный сайт</a></header>
@@ -30,18 +30,22 @@ input[type=checkbox]{accent-color:#b51761}
 <section class="panel" aria-labelledby="setup"><h2 id="setup">Собери кадр</h2>
 <fieldset><legend>Тип слайда</legend><div class="chips" id="roles"></div></fieldset>
 
-<fieldset><legend>Тип изображения</legend><div class="chips" id="modes"></div><p class="hint" id="imageAdvice"></p></fieldset>
+<fieldset id="theme-field"><legend>Тема</legend><div class="chips" id="themes"></div></fieldset>
+<fieldset><legend>Визуальный приём</legend><div class="chips" id="methods"></div><p class="hint" id="methodHint"></p>
+<details id="other"><summary>Готовые сцены и другие варианты</summary><div class="chips" id="modes"></div></details><p class="hint" id="imageAdvice"></p></fieldset>
 <p class="hint" id="volumeRecommendation" aria-live="polite"></p>
 <fieldset id="volume-field"><label class="label" for="volume">Громкость · <output id="volName" for="volume"></output></label><input type="range" id="volume" min="0" max="2" step="1"><div class="minor"><span>Тихо</span><span>Нормально</span><span>Громко</span></div><p class="hint" id="volHint"></p></fieldset>
-<fieldset id="composition-controls" hidden><legend>Приём композиции</legend><div class="chips" id="compositions"></div><p class="hint" id="compositionHint"></p><label id="join-control"><input id="join" type="checkbox"> Невозможная связь · объединить два предмета по форме</label></fieldset>
-<fieldset id="theme-field"><legend>Тема</legend><div class="chips" id="themes"></div></fieldset>
+<fieldset id="composition-controls" hidden><legend>Композиция</legend><div class="chips" id="compositions"></div><p class="hint" id="compositionHint"></p></fieldset>
+<fieldset id="conceptField" hidden><legend>Идея кадра</legend><div class="chips" id="concepts"></div><p id="conceptHint" class="hint"></p></fieldset>
+
 <div id="object-controls">
 <fieldset><legend>Основные предметы</legend><div class="row"><label>Предмет темы<select id="themeObject"></select></label><label>Предмет квиза<select id="quizObject"></select></label></div><p class="hint">На громком уровне окружение подбирается автоматически.</p></fieldset>
 <div class="idea"><p id="idea"></p></div>
 
 <fieldset><label class="label" id="sceneLabel" for="scene">Своя ситуация</label><input id="scene" type="text" placeholder="Например, карандаш застрял в кубике льда"></fieldset>
 </div>
-<fieldset id="hybrid-pairs" hidden><legend>Пара предметов</legend><div class="chips" id="hybridPairs"></div><label id="hybrid-custom" hidden>Предметы и общий контур на английском<input type="text" id="hybridBrief" placeholder="A film reel and a lemon slice share one circular outline"></label><p class="hint">Два узнаваемых материала и один общий силуэт.</p></fieldset>
+<fieldset id="hybrid-pairs" hidden><legend>Пары по теме</legend><div class="chips" id="hybridPairs"></div><label id="hybrid-custom" hidden>Предметы и общий контур на английском<input type="text" id="hybridBrief" placeholder="A film reel and a lemon slice share one circular outline"></label><p class="hint" id="joinTip"></p><button id="nextPair" type="button">Другая идея</button></fieldset>
+<label id="glassControl" hidden><input type="checkbox" id="glass"> Стекло · B2B</label>
 <label id="whiteControl" hidden><input type="checkbox" id="white"> Белая студия с мягким нейтральным светом</label>
 <fieldset id="studio-controls"><legend>Постановка и свет</legend><div class="row"><label>Постановка<select id="staging"><option value="auto">По типу слайда</option><option value="float">В воздухе</option><option value="table">На столе</option></select></label><label>Свет<select id="light"><option value="warm">Персик → фуксия → фиолетовый</option><option value="cool">Фиолетовый → маджента → синий</option><option value="detail">Белый ключевой + цветной контровой</option></select></label></div></fieldset>
 <fieldset id="campaign-scenes" hidden><legend>Сцена</legend><div class="chips" id="campaignScenes"></div></fieldset>
@@ -57,17 +61,17 @@ input[type=checkbox]{accent-color:#b51761}
 <section class="panel" aria-labelledby="outputTitle">
 <div class="screen" id="screen" role="img"><small>Схема кадра</small><div class="space" id="space"></div><div class="motif" id="motif"></div></div>
 <div class="result-head"><h2 id="outputTitle">Промпт</h2><div class="chips" id="models"></div></div>
-<div id="mjSettings" hidden><label><input id="thinking" type="checkbox"> Thinking · для сложной композиции</label><details><summary>Единый стиль серии</summary><label for="styleCode">Код стиля Midjourney</label><input id="styleCode" type="text" inputmode="numeric" placeholder="Число из Copy Style code"><p class="hint">Код сохраняется для следующих слайдов. Если у тебя картинка, добавь её в Styles в Midjourney.</p></details><p id="styleNote" class="hint"></p></div>
+<div id="mjSettings" hidden><b>Thinking</b><div class="chips" id="thinking"></div><p class="hint" id="thinkHint"></p><details><summary>Единый стиль серии</summary><label for="styleCode">Код стиля Midjourney</label><input id="styleCode" type="text" inputmode="numeric" placeholder="Число из Copy Style code"><p class="hint">Код сохраняется для следующих слайдов. Если у тебя картинка, добавь её в Styles в Midjourney.</p></details><p id="styleNote" class="hint"></p></div>
 <p class="hint" id="roleHint"></p>
 <textarea id="prompt" aria-labelledby="outputTitle" readonly></textarea>
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.7.0 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.8.0 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
- title: ['Титул',2,'left','campaign','Крупный образ, который задаёт тон всей презентации.'],
+ title: ['Титул',2,'left','flash','Крупный образ, который задаёт тон всей презентации.'],
  divider: ['Отсечка',1,'left','flash','Одна читаемая метафора для перехода к новому разделу.'],
  corporate: ['Корпоратив',2,'bottom','flash','Передай ощущение совместной игры через один узнаваемый момент.'],
  package: ['Пакет',1,'left','glass','Текст пакета и цена ведут. Стекло подходит для B2B.'],
@@ -76,7 +80,7 @@ const roles = {
  short: ['Короткий тезис',1,'left','none','Начни с типографики. Добавь один предмет, если он проясняет мысль.'],
  text: ['Текст / пояснение',0,'left','none','Дай тексту место. Если нужен визуал, оставь один небольшой предмет.'],
  comparison: ['Сравнение пакетов',0,'left','none','Цена, состав и различия ведут. Предметы допустимы только как небольшие акценты.'],
- thematic: ['Тематический',1,'left','flash','Созвездие показывает связи. Архипелаг помогает разложить самостоятельные темы.'],
+ thematic: ['Тематический',1,'left','flash','Созвездие показывает связи. Сетка помогает сравнить темы.'],
  metrics: ['Метрики',0,'left','none','Цифры ведут. Архивный кадр можно добавить, если он подтверждает контекст.'],
  case: ['Кейс',0,'left','archive','Для доказательства выбирай настоящие кадры и материалы проекта.'],
  everyday: ['Бытовая ситуация',1,'left','flash','Возьми знакомое действие, в котором предметы естественно встречаются.']
@@ -107,22 +111,51 @@ const placement = {
  center:'Центральная композиция с фокусом на взаимодействии предметов.'
 };
 const $ = id => document.getElementById(id);
-const initial = {seed:Math.floor(Math.random()*4294967296),density:'auto',lead:'auto',role:'title',theme:'general',mode:'campaign',campaignScene:'trophy',composition:'collider',join:false,hybridPair:'record',hybridBrief:'',model:'mj',styleCode:'',thinking:false,white:false,archiveBrief:'',volume:2,place:'left',ratio:'16:9',first:0,second:0,scene:'',staging:'auto',light:'warm',miniScene:'answer'};
+const initial = {seed:Math.floor(Math.random()*4294967296),density:'auto',lead:'auto',role:'title',theme:'general',mode:'flash',method:'near',concept:0,campaignScene:'trophy',composition:'orbit',hybridPair:'record',hybridBrief:'',model:'mj',styleCode:'',thinking:'auto',white:false,archiveBrief:'',volume:2,place:'left',ratio:'16:9',first:0,second:0,scene:'',staging:'auto',light:'warm',miniScene:'answer'};
 let state = {...initial};
-try { state = {...initial,...JSON.parse(localStorage.getItem('please-generator-v1') || '{}')}; } catch {}
-const compositions = {"still":["Простая постановка","Спокойный акцент на одном предмете или паре.",""],"constellation":["Созвездие","Показать связь тем или маршрут между идеями.","Connect their edges with one fine curved line, without extra markers."],"collider":["Коллайдер","Передать столкновение тем на титуле или акцентном слайде.","Bring the objects toward one point along a bold diagonal. Keep the main silhouette dominant."],"archipelago":["Архипелаг","Показать отдельные темы, форматы или направления.","Arrange the objects in distinct islands with clear gaps and one matching color accent and no connecting line."]};
-const compositionForRole={title:'collider',corporate:'collider',thematic:'constellation'};
+try {
+ const old=JSON.parse(localStorage.getItem('please-generator-v1')||'{}');
+ state={...initial,...old};
+ if(!old.method&&old.mode==='campaign'&&old.role==='title'&&old.campaignScene==='trophy')Object.assign(state,{mode:'flash',composition:'orbit'});
+} catch {}
+const methods={
+ near:['Неожиданное соседство','Знакомые предметы из разных миров встречаются в кадре.'],
+ link:['Невозможная связь','Объедини два предмета в один силуэт для отсечки или коллаборации.'],
+ scale:['Подмена масштаба','Покажи масштаб события через контраст гигантского предмета и миниатюрной игры.'],
+ alive:['Ожившие предметы','Эксперимент. Покажи спор команды через наклон предметов, без лиц и рук.'],
+ reveal:['Скрытый ответ','Эксперимент. Подсказка появляется в тени, отражении или внутри предмета.']
+};
+const compositions={
+ accent:['Акцент','Один силуэт на любой громкости.'],
+ group:['Группа','Предметы стоят рядом с просветами.'],
+ constellation:['Созвездие','Тонкая линия ведёт взгляд от одного предмета к другому.'],
+ collider:['Столкновение','Покажи момент контакта и его результат.'],
+ orbit:['Орбита','Предметы движутся по эллипсу вокруг доминанты.'],
+ grid:['Сетка','Равные интервалы и масштаб для обзора тем.']
+};
+const layouts={near:Object.keys(compositions),link:['accent','group','constellation','collider','orbit'],scale:['accent','group'],alive:['group','collider'],reveal:['accent']};
+const thinkingOn=s=>s.thinking==='on'||(s.thinking==='auto'&&s.volume>0);
+const compositionForRole={title:'orbit',corporate:'collider',thematic:'constellation',divider:'accent',short:'accent',text:'accent',metrics:'accent',infographic:'accent',comparison:'grid'};
 const objectMode=s=>['flash','glass'].includes(s.mode);
-const usesJoin=s=>objectMode(s) && s.join;
-if(state.mode==='hybrid'||state.composition==='impossible'){
+const usesJoin=s=>objectMode(s)&&s.method==='link';
+const isConcept=s=>objectMode(s)&&['scale','reveal'].includes(s.method);
+const freeScene=s=>objectMode(s)&&s.method==='near'&&!!s.scene.trim();
+if(state.mode==='hybrid'||state.composition==='impossible'||state.join){
  if(state.mode==='hybrid') state.mode='flash';
- Object.assign(state,{composition:'still',join:true,white:true});
+ Object.assign(state,{method:'link',composition:'accent'});
 }
 if(state.mode==='archive' && !state.archiveBrief){state.archiveBrief=state.scene;state.scene=''}
-const allowedModes = () => ['flash',...(['corporate','package'].includes(state.role)?['glass']:[]),'campaign','mini','archive','none'];
+delete state.join;
+if(state.composition==='still')state.composition='group';
+if(state.composition==='archipelago')state.composition='grid';
+if(!['auto','on','off'].includes(state.thinking))state.thinking='auto';
+if(!methods[state.method])state.method='near';
+if(!layouts[state.method].includes(state.composition))state.composition=layouts[state.method][0];
+if(state.mode==='glass'&&state.method!=='near')state.mode='flash';
+const allowedModes=()=>['campaign','mini','archive','none'];
 function chooseRole(role) {
  const defaults = roles[role];
- Object.assign(state,{role,lead:'auto',density:'auto',composition:compositionForRole[role] || 'still',join:role==='divider',scene:'',theme:'general',volume:defaults[1],place:defaults[2],mode:defaults[3],first:0,second:{project:1,corporate:11,everyday:3,divider:2}[role] ?? 0});
+ Object.assign(state,{role,lead:'auto',density:'auto',composition:compositionForRole[role] || 'group',method:role==='divider'?'link':'near',concept:0,hybridPair:'record',scene:'',theme:'general',volume:defaults[1],place:defaults[2],mode:defaults[3],first:0,second:{project:1,corporate:11,everyday:3,divider:2}[role] ?? 0});
  if (role==='project') state.theme='partner';
  if (role==='everyday') state.theme='everyday';
  if(role==='corporate') {state.theme='office';state.second=0;}
@@ -181,6 +214,14 @@ const props=[
 for(const [ru,en,tags] of props) for(const key of tags.split(' ')){
  themes[key][1].push(ru);englishThemes[key].push(en);
 }
+const extraTopics={
+ food:['Еда','Food',[['бургер','a cheeseburger'],['апельсин','a whole orange'],['пончик','a glazed doughnut'],['мороженое','an ice cream cone'],['банан','a ripe yellow banana']]],
+ art:['Искусство','Art',[['мраморный бюст','a classical marble bust'],['кисть','a wooden paintbrush'],['палитра','a painter’s palette'],['рама','a gilt picture frame']]],
+ quiz:['Квиз','Quiz night',[['шахматный конь','a black chess knight'],['секундомер','a stopwatch'],['настольный глобус','a desktop globe'],['кассета','a vintage orange audio cassette']]]
+};
+for(const [k,[ru,en,items]] of Object.entries(extraTopics)){
+ themes[k]=[ru,items.map(x=>x[0])];englishThemes[k]=[en,...items.map(x=>x[1])];
+}
 const quizProps=quiz.map((ru,i)=>[ru,englishQuiz[i]]);
 const themed=key=>themes[key][1].map((ru,i)=>[ru,englishThemes[key][i+1]]);
 const pop=[...themed('general'),themed('music')[0],themed('games')[0],themed('music')[2]];
@@ -191,12 +232,13 @@ const sceneLeads={
  victory:[['команда','the team'],quizProps[0]]
 };
 function hasCast(s){
- return s.volume===2 && !dataSlide(s) && (s.mode==='campaign'||(objectMode(s)&&(usesJoin(s)||!s.scene.trim())));
+ return s.volume===2&&!dataSlide(s)&&(s.mode==='campaign'||(objectMode(s)&&!isConcept(s)&&!freeScene(s)&&s.composition!=='accent'));
 }
 function leadItems(s){
  if(s.mode==='campaign')return sceneLeads[s.campaignScene];
  if(usesJoin(s))return [[hybridPairs[s.hybridPair][0],s.hybridPair==='custom'?s.hybridBrief:hybridPairs[s.hybridPair][1]]];
  const pair=[themed(s.theme)[s.first],quizProps[s.second]];
+ if(s.composition==='accent')return [pair[0]];
  return s.lead==='quiz'||(s.lead==='auto'&&s.composition==='collider'&&s.role!=='project')?pair.reverse():pair;
 }
 function family(en){
@@ -205,7 +247,7 @@ function family(en){
 function castFor(s){
  if(!hasCast(s))return [];
  const defaults=s.mode==='campaign'?{trophy:3,orbit:7,debate:4,victory:4}[s.campaignScene]:
-  ({still:3,constellation:4,collider:s.role==='corporate'?6:4,archipelago:4})[s.composition];
+  ({group:3,constellation:4,collider:s.role==='corporate'?6:4,orbit:6,grid:4})[s.composition];
  const count=s.density==='auto'?defaults:Number(s.density);
  const primary=leadItems(s),out=[];
  const used=new Set(primary.map(x=>family(x[1])));
@@ -221,7 +263,7 @@ function castFor(s){
    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
    const item=candidates.splice(Math.floor(seed/4294967296*candidates.length),1)[0];
    const id=family(item[1]);if(used.has(id))continue;
-   if(usesJoin(s)&&s.hybridPair==='custom'&&s.hybridBrief.toLowerCase().includes(item[1].split(' ').pop().toLowerCase()))continue;
+   if(usesJoin(s)&&primary[0][1].toLowerCase().includes(item[1].split(' ').pop().toLowerCase()))continue;
    used.add(id);out.push(item);n--;
   }
  }
@@ -232,19 +274,28 @@ function castFor(s){
  sample(pop,count);
  return out;
 }
-function loudObjects(s,joined){
- const main=leadItems(s),extra=castFor(s);
- const hero=joined||'The largest object is '+main[0][1]+'.';
- const supporting=main.slice(1).concat(extra).map(x=>x[1]);
- const items=' Show '+supporting.length+' supporting objects, one of each: '+supporting.join(', ')+'. ';
+function arrangement(s){
+ const parts=leadItems(s).concat(castFor(s)),main=parts[0][1];
+ const joined=usesJoin(s);
+ const hero=joined?main.replace(/[.?!]+$/,'')+'. Both objects form one seamless silhouette. Preserve the join and the two distinct textures.':'The focal object is '+main+'.';
+ const rest=parts.slice(1).map(x=>x[1]);
+ if(joined&&!rest.length&&s.composition!=='accent')rest.push('a blank quiz card');
+ if(s.composition==='accent')return hero+' Isolate this single subject with the full outline visible. '+stage(s);
+ const list=rest.join(', ');
+ if(s.method==='alive'){
+  const action=s.composition==='collider'?'The first two objects bump as they rush to answer. Freeze a slight recoil at the point of contact.':'Angle the first object toward the second as if proposing an answer. The second leans back skeptically.';
+  return 'Around a round magenta quiz table, these inanimate objects debate a quiz answer: '+[main,...rest].join(', ')+'. '+action+(rest.length>1?' The remaining objects turn toward the speaker.':'')+' Deadpan humor through posture alone. Preserve the original forms without eyes, mouths or limbs.';
+ }
+ if(s.composition==='grid')return 'An editorial contact sheet of '+parts.length+' separate objects: '+parts.map(x=>x[1]).join(', ')+'. One of each. Equal visual size, aligned rows and columns, even spacing, matching three-quarter angle. Keep every outline fully visible. No borders or dividers. '+stage(s);
  const layout={
-  still:'Arrange the supporting objects in a loose asymmetric fan around the hero, with distinct silhouettes and a clear foreground.',
-  collider:'Freeze a collision just before impact. The supporting objects converge on the hero from opposing diagonals at three depths. Keep the hero intact, with clean gaps and no fragments.',
-  constellation:'Use each object as a node in one legible constellation. Thin lines form a deliberate angular path between their edges. Keep all objects separate and the lines inside the occupied area.',
-  archipelago:'Arrange the objects in '+(supporting.length>=4?'three':'two')+' separate clusters with wide empty channels between them. Repeat one color across clusters. No connecting lines.'
+  group:'Arrange a compact asymmetric still life with measured gaps, a shared baseline and no connecting marks.',
+  collider:'Capture the first supporting object striking the edge of the focal object diagonally. A narrow hot-pink flash marks contact. Freeze the recoil, with intact surfaces and no debris.',
+  constellation:'Connect every object in sequence with one fine, high-contrast angular line. Use a small dot at each turn and keep the path within the subject area.',
+  orbit:'Place the supporting objects along a single tilted elliptical orbit around the hero. A fine orbital arc passes behind the hero and reappears in front.'
  }[s.composition];
- return hero+items+layout+' Keep the first supporting object prominent. All others are smaller but easy to recognize. No duplicates or tiny filler. '+stage(s);
+ return hero+' Include '+rest.length+' supporting '+(rest.length===1?'object':'objects')+', one of each: '+list+'. '+layout+' '+stage(s)+' Avoid duplicates and tiny filler.';
 }
+
 const englishVolume = [
  'Use a compact composition with generous breathing room, gentle tonal contrast and the subject fully in frame.',
  'Use a medium product shot with a readable silhouette and moderate depth.',
@@ -256,14 +307,9 @@ const studioLight = {
  detail:'Soft white key light from the upper left and a peach-orange, hot pink and violet gradient rim light. Medium-format product photography, 100 mm lens at f/8, crisp material microtexture and subtle natural shadows.'
 };
 function stagingFor(s) {
- return s.staging === 'auto' ? (s.composition==='collider' || ['title','divider','project'].includes(s.role) ? 'float' : 'table') : s.staging;
+ return s.staging==='auto'?(['collider','orbit','constellation'].includes(s.composition)||['title','divider','project'].includes(s.role)?'float':'table'):s.staging;
 }
-function studioArrangement(s, first, second) {
- if (s.scene.trim()) return s.scene.trim().replace(/[.?!]+$/,'')+'.';
- const level = (stagingFor(s)==='float'?['at a similar depth','at slightly different heights and depths','at distinctly different depths']:['side by side','at slightly different depths','on a diagonal at different depths'])[s.volume];
- if (stagingFor(s) === 'float') return 'A still life of two objects floating in mid-air: '+first+' and '+second+', suspended '+level+'. Leave a clean visible gap between their silhouettes.';
- return 'An editorial tabletop still life featuring '+first+' and '+second+'. Place them '+level+' on a matte studio surface with believable cast shadows and a clear visual gap.';
-}
+
 const englishPlacement = {
  left:'Place the action on the right and leave the left 40% calm and clear for slide text.',
  right:'Place the action on the left and leave the right 40% calm and clear for slide text.',
@@ -271,7 +317,7 @@ const englishPlacement = {
  center:'Center the composition with balanced margins.'
 };
 const invalidEnglish = value => !/[a-z]/i.test(value) || /[^\p{Script=Latin}\p{Number}\p{Punctuation}\p{Symbol}\s]|--[a-z]/iu.test(value);
-const needsEnglish = s => objectMode(s) && !usesJoin(s) && !!s.scene.trim() && invalidEnglish(s.scene);
+const needsEnglish=s=>freeScene(s)&&invalidEnglish(s.scene);
 const miniScenes = {
  answer: {
   label: 'Нашли ответ',
@@ -307,7 +353,6 @@ function buildMiniPrompt(s) {
  const camera = 'Full-bleed ' + s.ratio + ' image, photographed from a slightly elevated three-quarter angle. ' + miniVolumes[s.volume].direction + ' ' + miniFraming[s.place] + dataPriority(s);
  return formatPrompt(s,subject,camera,miniMaterials,miniClean);
 
-
 }
 const campaignScenes = {
  trophy: ['Кубок после игры','A large polished gold quiz trophy stands upright on a matte deep-plum bar table. A single yellow pencil lies diagonally on a slightly creased blank answer sheet beside the trophy. The trophy is the clear hero, with visible space between the cup and the paper. An object-only editorial still life.', '35mm editorial still-life photography, crisp neutral flash on the gold, natural reflections, a near-black backdrop, subtle film grain. Peach, hot pink and violet reflections trace the rim of the cup. No people or hands.'],
@@ -332,14 +377,13 @@ function buildCampaignPrompt(s) {
  const clean = 'Image only. No text, letters, logos, labels or watermarks.';
  return formatPrompt(s,subject,framing,style,clean);
 
-
 }
 function dataPriority(s) {
  return dataSlide(s) ? ' Keep all content inside a compact area covering at most one quarter of the image. Leave the remaining background uninterrupted.' : '';
 }
 function formatPrompt(s,subject,framing,style,clean){
  const parts=[subject,framing,style,clean];
- if(s.model==='mj') return parts.join(' ')+' --ar '+s.ratio+' --raw --v 9'+(s.styleCode && /^\d+$/.test(s.styleCode)?' --sref '+s.styleCode:'')+(s.thinking?' --thinking':'');
+ if(s.model==='mj') return parts.join(' ')+' --ar '+s.ratio+' --raw --v 9'+(s.styleCode && /^\d+$/.test(s.styleCode)?' --sref '+s.styleCode:'')+(thinkingOn(s)?' --thinking':'');
  if(s.model==='nano') return parts.map((p,i)=>['SUBJECT','FRAMING','STYLE','CONSTRAINTS'][i]+'\n'+p).join('\n\n');
  return 'Create one image. '+parts.join('\n\n');
 }
@@ -353,37 +397,91 @@ function stage(s){
 }
 const cleanObjects='Objects only. Blank unbranded surfaces. No people, hands, lettering, logos, watermarks or scattered debris.';
 const hybridPairs = {
- record:['Винил × пицца','A black vinyl record and a pepperoni pizza share the same circular outline. Replace one sector of the record with pizza of the same radius. The black grooves and baked crust meet along one clean seam.'],
- reel:['Кинобобина × лимон','A brushed-aluminum film reel and a cross-section of a lemon form a single flat circular disc. One sector of the metal reel turns into translucent lemon pulp, with the rind continuing the outer edge.'],
- button:['Кнопка × мандарин','A magenta quiz buzzer with a domed cap. One sector of the cap is made of real mandarin flesh, and the juicy segments follow the same dome as the remaining smooth plastic.'],
+ record:["Винил × пицца","A black vinyl record and a pepperoni pizza share the same circular outline. Replace one sector of the record with pizza of the same radius. The black grooves and baked crust meet along one clean seam.","music food nostalgia","Общий круг. Корочка продолжает край пластинки."],
+ reel:["Кинобобина × лимон","A brushed-aluminum film reel and a cross-section of a lemon form a single flat circular disc. One sector of the metal reel turns into translucent lemon pulp, with the rind continuing the outer edge.","cinema food","Дольки лимона повторяют секции катушки."],
+ button:["Кнопка × мандарин","A magenta quiz buzzer with a domed cap. One sector of the cap is made of real mandarin flesh, and the juicy segments follow the same dome as the remaining smooth plastic.","quiz food games","Дольки замещают сектор кнопки."],
+ cone:["Микрофон × мороженое","A chrome microphone handle ends in a scoop of vanilla ice cream. Its lower rim retains the metal grille pattern before it becomes frozen cream.","music food quiz","Шарик занимает место сетки."],
+ keys:["Хлопушка × рояль","The striped hinged bar of a black film clapperboard is a row of ivory and ebony piano keys. Keep the blank slate and hinge intact.","cinema music art","Полосы хлопушки становятся клавишами."],
+ tennis:["Теннисный мяч × планета","The white seam on a green felt tennis ball lifts off the surface and wraps around the same sphere as a thin Saturn ring.","sport science","Белый шов выходит на орбиту."],
+ orange:["Баскетбольный мяч × апельсин","One orange basketball has a panel of translucent citrus pulp bounded by black rubber seams. The pebbled leather turns into orange rind along its edge.","sport food","Кожура продолжает фактуру мяча."],
+ disco:["Глобус × диско-шар","A globe on a tilted brass axle has continents tiled in tiny mirrored disco squares and smooth blue oceans.","science music nostalgia","Континенты собраны из зеркальных плиток."],
+ bulb:["Лампочка × планета","A round light bulb with a threaded brass base has a globe for its glass envelope. Blue oceans and raised continents follow the bulb curvature.","science everyday","Планета удерживается цоколем."],
+ tie:["Галстук × карандаш","A striped silk necktie with a neat knot ends in a sharpened cedar pencil point. The silk stripes continue as wood grain down to the graphite tip.","office quiz","Кончик галстука заточен как карандаш."],
+ cup:["Кубок × офисная кружка","A single white ceramic office mug with a curved handle narrows into a polished gold trophy stem and plinth. One continuous rim, one vessel.","office everyday sport quiz","Кружка стоит на ножке кубка."],
+ choco:["Калькулятор × шоколад","A pocket calculator with a blank LCD has a keypad molded from individually raised squares of milk chocolate. A bite in one corner exposes the chocolate interior.","office food everyday","Шоколадные дольки заменяют клавиши."],
+ tape:["Кассета × шоколад","A segmented chocolate bar forms the rectangular housing of an audio cassette. Two real tape spools remain visible in its cutouts.","nostalgia music food","В плитке остаются две катушки."],
+ dice:["Кубик × лёд","One translucent ice cube is a gaming die. Black pips are frozen just beneath each face, with condensation on the rounded edges.","games everyday","Точки застыли в прозрачном льду."],
+ ufo:["Бургер × НЛО","A sesame burger forms the hull of a flying saucer. Its top bun rises into a glass cockpit dome and a chrome ring runs through the filling.","food games science","Булочки образуют корпус тарелки."],
+ wax:["Бюст × свеча","A classical marble bust becomes a candle near the crown. Veins of white stone continue into wax drips and a single lit wick emerges from the top.","art everyday","Мрамор стекает воском."],
+ donut:["Кнопка × пончик","A magenta quiz buzzer has a glazed ring doughnut as its spring-loaded cap, fitting precisely into a black circular base.","quiz food games","Глазурь покрывает нажимную часть."],
+ rocket:["Карандаш × ракета","A yellow pencil is a miniature rocket. The sharpened graphite tip is its nose cone and three tail fins grow from the metal eraser collar.","quiz science office","Грифель образует нос ракеты."],
+ chess:["Микрофон × шахматная фигура","A carved black chess pawn has a vintage chrome microphone grille in place of its spherical head. The narrow neck and flared chess base remain intact.","games music quiz","Сетка микрофона венчает шахматную фигуру."],
+ film:["Киноплёнка × шарф","A strip of photographic film becomes a knitted scarf halfway along its length. Sprocket holes continue into loops of yarn, ending in fringe.","cinema everyday","Перфорация переходит в петли вязки."],
+ vhs:["VHS × чемодан","A black VHS cassette forms a miniature hard-shell suitcase. A leather carry handle and brass latches fit the narrow edge above the two visible reels.","nostalgia cinema partner","Ручка и замки встроены в видеокассету."],
+ paint:["Кисть × факел","A wooden paintbrush becomes a ceremonial torch. Individual bristles taper into one sculpted amber flame above the ferrule.","art sport","Щетина превращается в пламя."],
+ frame:["Рама × телевизор","A vintage CRT television has a carved gilded museum frame fitted around its curved blank screen, with two tuning knobs set into the ornate edge.","art nostalgia cinema","Резная рама заменяет обод экрана."],
+ gift:["Подарочная коробка × кнопка","A satin-wrapped gift box has a large pressable magenta quiz buzzer set flush into its lid where the ribbons cross.","partner quiz office","Кнопка встроена в крышку вместо банта."],
+ tag:["Пропуск × кассета","A conference badge on a woven lanyard has a transparent audio cassette as its body. The clip attaches directly to the cassette shell above two visible reels.","partner office music","Кассета заменяет карточку бейджа."],
+ ticket:["Билет × клавиатура","A perforated admission ticket curls at one corner. Its opposite edge rises into a short row of black and white piano keys cut from the same paper.","partner cinema music","Перфорация отделяет клавиши."],
+
  custom:['Своя пара','']
 };
 function hybridIssue(s) {
  if(!usesJoin(s) || s.hybridPair!=='custom') return '';
  return invalidEnglish(s.hybridBrief) ? 'Опиши оба предмета и форму стыка на английском без параметров модели.' : '';
 }
-function buildHybridPrompt(s) {
- if(hybridIssue(s)) return '';
- const subject=(s.hybridPair==='custom'?s.hybridBrief.trim().replace(/[.?!]+$/,'')+'.':hybridPairs[s.hybridPair][1])+' A single physically joined object with one continuous silhouette and two distinct surface textures.';
- if(hasCast(s))return formatPrompt(s,loudObjects(s,subject+' Keep this joined silhouette dominant and the seam fully visible.'),'Full-bleed '+s.ratio+' image. '+englishPlacement[s.place],'Restrained surrealism. '+studio(s),cleanObjects);
- const directions={
-  still:'Place the joined object alone.',
-  constellation:'Make the joined object anchor a thin route leading to one separate blank quiz answer card.',
-  collider:'One separate yellow quiz pencil approaches the joined object diagonally, its tip just short of the outer edge.',
-  archipelago:'The joined object forms one island. An answer card and pencil form a second, with ample clear space between islands.',
-
- };
- const framing='Full-bleed '+s.ratio+' image. '+['Small, fully visible subject with gentle contrast.','Medium shot with the seam clearly visible.','Bold close-up with the seam and the outline fully visible.'][s.volume]+' '+englishPlacement[s.place]+dataPriority(s);
- return formatPrompt(s,subject+' '+directions[s.composition]+' '+stage(s),framing,'Restrained surrealism. '+studio(s),cleanObjects);
-
-
-
-
-
+function pairKeys(theme){
+ return Object.keys(hybridPairs).filter(k=>k!=='custom'&&(theme==='general'||hybridPairs[k][2].split(' ').includes(theme)));
 }
+function pickPair(s){
+ const keys=pairKeys(s.theme);
+ if(s.hybridPair!=='custom'&&!keys.includes(s.hybridPair))s.hybridPair=keys[0];
+}
+function setMethod(method){
+ if(state.method===method&&objectMode(state))return;
+ state.method=method;state.mode='flash';state.concept=0;state.lead='auto';
+ state.composition=method==='near'?(compositionForRole[state.role]||'group'):layouts[method][0];
+ if(method==='link')pickPair(state);
+}
+const ideas={
+ general:['Кубок','a golden trophy cup','в чаше кубка','inside the open bowl of a monumental golden trophy','Карандаш','a yellow pencil','ракета','a space rocket'],
+ office:['Бланки','a stack of answer sheets','на крыше башни из бланков','on the top sheet of a skyscraper-sized stack of answer sheets','Кружка','an office mug','кубок','a two-handled trophy'],
+ music:['Винил','a black vinyl record','на центральном лейбле пластинки','on the blank center label of a monumental vinyl record','Наушники','a pair of headphones','нота','a musical eighth note'],
+ cinema:['Катушка','a silver film reel','на плоской катушке киноплёнки','on a massive horizontal movie reel with visible perforated film','Попкорн','a popcorn bucket','кинокамера','a vintage movie camera'],
+ games:['Кубик','a six-sided die','на верхней грани кубика','on the top face of a giant gaming die','Пешка','a chess pawn','ферзь','a chess queen'],
+ sport:['Ракетка','a tennis racket','на струнах ракетки','on the taut strings of an immense horizontal tennis racket','Свисток','a referee whistle','кубок','a trophy cup'],
+ science:['Луна','a scale model of the Moon','в лунном кратере','in a crater on an enormous lunar globe','Лампочка','a light bulb','планета','a ringed planet'],
+ nostalgia:['Кассета','a vintage cassette tape','между катушками кассеты','between the two spools of a vast horizontal audio cassette','Кассета','a cassette tape','бумбокс','a portable boombox'],
+ partner:['Коробка','a blank product box','под крышкой упаковки','inside a monumental unbranded product box with the lid propped open','Подарок','a gift box','кнопка ответа','a quiz buzzer'],
+ everyday:['Чашка','a coffee cup','внутри фарфоровой чашки','inside an enormous empty porcelain coffee cup','Чайник','a teapot','слон','an elephant'],
+ art:['Палитра','a wooden palette','на палитре художника','on a huge wooden artist palette beside thick paint swatches','Кисть','a paintbrush','факел','a flaming torch'],
+ food:['Пицца','a pizza slice','на краю гигантского куска пиццы','on the broad crust of a gigantic pizza slice','Бургер','a burger','НЛО','a flying saucer'],
+ quiz:['Кнопка','a magenta quiz buzzer','на кнопке ответа','on the cap of a monumental magenta quiz buzzer','Карандаш','a pencil','микрофон','a vintage microphone']
+};
+function conceptData(s){
+ const [name,obj,where,location,a,b,c,d]=ideas[s.theme];
+ if(s.method==='scale'){
+  const table='A miniature quiz table with four tiny empty chairs, a blank answer sheet and a pencil';
+  return s.concept===0?[name,'Игра '+where+'.',table+' sits '+location+'.']:
+   [name,name+' размером со здание рядом с баром.','An enormous object, '+obj+', towers beside a tiny open-front quiz bar. Inside the bar, '+table.toLowerCase()+' is visible.'];
+ }
+ return [a+' → '+c,a+' → '+c+'. '+['Ответ виден только в тени.','Ответ появляется в зеркале.','Ответ спрятан внутри.'][s.concept],[
+  'One real object, '+b+', casts a single crisp shadow shaped precisely like '+d+' on a pale matte wall. A hard side light projects it toward the object side. The answer exists only as a flat dark silhouette.',
+  'One real object, '+b+', stands before a small angled mirror. In the mirror its reflection is replaced by '+d+'. Show the answer only inside the mirror, at the same angle and scale.',
+  'A precise cutaway in '+b+' reveals '+d+' in miniature inside the cavity. Keep the outer contour unmistakable. The answer is fully contained within the shell.'
+ ][s.concept]];
+}
+function conceptPrompt(s){
+ const scale=s.method==='scale';
+ const light=!scale&&s.concept===0?'Neutral directional key light, restrained hot pink accent on the real object, seamless pale background.':studio(s);
+ const subject=conceptData(s)[2]+(scale&&s.composition==='group'?' Place a tiny brass microphone and a red quiz buzzer beside the miniature table.':'')+(scale?' Photographed physical diorama, extreme scale contrast, elevated three-quarter view.':' One visual riddle, two instantly recognizable silhouettes.');
+ return formatPrompt(s,subject,'Full-bleed '+s.ratio+' image. '+['Compact composition, ample negative space.','Medium shot.','Bold close view with all details clearly readable.'][s.volume]+' '+englishPlacement[s.place]+dataPriority(s),light,cleanObjects);
+}
+
 function buildPrompt(s) {
  if(dataSlide(s)) s={...s,volume:0};
- if(usesJoin(s)) return buildHybridPrompt(s);
+ if(isConcept(s))return conceptPrompt(s);
+ if(hybridIssue(s))return '';
  if(s.mode==='campaign') return buildCampaignPrompt(s);
  if(s.mode==='mini') return buildMiniPrompt(s);
  const archiveFrame=placement[s.place];
@@ -397,26 +495,10 @@ function buildPrompt(s) {
   'Кадрирование '+s.ratio+'. '+archiveFrame
  ].join('\n\n');
  if (needsEnglish(s)) return '';
- const [theme,...objects] = englishThemes[s.theme];
- const first = objects[s.first], second = englishQuiz[s.second];
- let subject=studioArrangement(s,first,second);
- if(hasCast(s)) subject=loudObjects(s);
- else if(!s.scene.trim() && s.composition!=='still'){
-  subject=s.composition==='collider'
-   ? 'The dominant object is '+second+'. Only one other element, '+first+', approaches it on a diagonal. Freeze the instant before contact with a narrow gap. Keep both silhouettes intact, without fragments or duplicates.'
-   : 'Two distinct subjects, '+first+' and '+second+'. '+compositions[s.composition][2];
-  subject+=' '+stage(s);
- }
- const framing='Full-bleed '+s.ratio+' image. '+englishVolume[s.volume]+' '+englishPlacement[s.place]+dataPriority(s);
+ const subject=freeScene(s)?s.scene.trim().replace(/[.?!]+$/,'')+'.':arrangement(s);
+
+ const framing='Full-bleed '+s.ratio+' image. '+(s.composition==='grid'&&!freeScene(s)?['Small evenly spaced set with wide margins.','Balanced spacing and moderate scale.','Tight grid with bold edge highlights.'][s.volume]:englishVolume[s.volume])+' '+englishPlacement[s.place]+dataPriority(s);
  return formatPrompt(s,subject,framing,studio(s),cleanObjects);
-
-
-
-
-
-
-
-
 
 }
 function buttons(id, options, active, onPress) {
@@ -448,90 +530,111 @@ function render() {
  const campaign=state.mode==='campaign';
  const hybrid=usesJoin(state);
  const generated=objects || mini || campaign;
- const custom=objects && !hybrid && Boolean(state.scene.trim());
+ const custom=freeScene(state),concept=isConcept(state),alive=objects&&state.method==='alive';
+ if(hybrid)pickPair(state);
+ const single=objects&&state.composition==='accent';
+ buttons('methods',Object.fromEntries(Object.entries(methods).map(([k,v])=>[k,v[0]])),objects?state.method:'',setMethod);
+ $('methodHint').textContent=objects?methods[state.method][1]:'Выбрано — '+modes[state.mode]+'.';
+ $('other').querySelector('summary').textContent=objects?'Готовые сцены и другие варианты':'Выбрано · '+modes[state.mode];
+ $('conceptField').hidden=!concept;
+ if(concept){
+  buttons('concepts',state.method==='scale'?{inside:'Миниатюрная игра',outside:'Гигант рядом с баром'}:{shadow:'Тень',mirror:'Отражение',cut:'Разрез'},(state.method==='scale'?['inside','outside']:['shadow','mirror','cut'])[state.concept],k=>{state.concept=({inside:0,outside:1,shadow:0,mirror:1,cut:2})[k]});
+  $('conceptHint').textContent=conceptData(state)[1];
+ }
+ $('glassControl').hidden=!objects||!['corporate','package'].includes(state.role)||state.method!=='near';
+ $('glass').checked=state.mode==='glass';
  $('mjSettings').hidden=!generated || state.model!=='mj';
- $('thinking').checked=state.thinking;
+ buttons('thinking',{auto:'Авто',on:'Вкл',off:'Выкл'},state.thinking,k=>{state.thinking=k});
+ $('thinkHint').textContent=(thinkingOn(state)?'Включён':'Выключен')+(state.thinking==='auto'?' · автоматически от нормальной громкости.':' · ручной выбор для всех уровней.');
  $('whiteControl').hidden=!hybrid;
  $('white').checked=state.white;
- $('light').disabled=hybrid && state.white;
+ $('light').disabled=(hybrid && state.white)||(concept&&state.method==='reveal'&&state.concept===0);
  $('volume').disabled=dataSlide(state);
  $('crop').hidden=state.mode==='none';
  if($('styleCode').value!==state.styleCode) $('styleCode').value=state.styleCode;
  $('styleNote').textContent=!state.styleCode?'':/^\d+$/.test(state.styleCode)?'Стиль серии · '+state.styleCode:'Код не применён. Введи только цифры.';
  buttons('roles',Object.fromEntries(Object.entries(roles).map(([k,v])=>[k,v[0]])),state.role,chooseRole);
- buttons('themes',Object.fromEntries(Object.entries(themes).map(([k,v])=>[k,v[0]])),state.theme,key=>{state.theme=key;state.first=0;});
+ buttons('themes',Object.fromEntries(Object.entries(themes).map(([k,v])=>[k,v[0]])),state.theme,key=>{state.theme=key;state.first=0;state.hybridPair=pairKeys(key)[0];});
  buttons('modes',Object.fromEntries(allowedModes().map(key=>[key,modes[key]])),state.mode,key=>{
   if(key===state.mode) return;
   state.mode=key;
 
  });
  buttons('miniScenes',Object.fromEntries(Object.entries(miniScenes).map(([key,scene])=>[key,scene.label])),state.miniScene,key=>{state.miniScene=key;});
- $('theme-field').hidden=mini || ((campaign || hybrid) && !hasCast(state)) || custom || state.mode==='none';
+ $('theme-field').hidden=mini || (campaign&&!hasCast(state)) || custom || state.mode==='none';
  $('imageAdvice').textContent=({
-  title:'Кампейн — готовая обложка. Предметная съёмка → Коллайдер — для крупного предметного кадра.',
-  divider:'Для перехода между темами выбери простую постановку. Если предметы похожи по форме, объедини их в один силуэт.',
+  title:'Для обложки попробуй орбиту или подмену масштаба.',
+  divider:'Для перехода между разделами подойдёт один предмет с неожиданным стыком.',
   package:'Предметная съёмка или стекло для одного пакета. Для сравнения пакетов — спокойная постановка или без картинки.',
-  project:'Покажи продукт партнёра рядом с предметом квиза. Общая форма позволяет объединить их. Для нескольких направлений подойдёт архипелаг.',
+  project:'Свяжи продукт партнёра с квизом через общую форму или действие.',
   metrics:'Без картинки, если главное — цифры. Архивное фото добавляй, когда оно объясняет контекст.',
   infographic:'Без картинки, если главное — данные. Предметная съёмка уместна как тихий акцент.',
   case:'Фото из архива — реальное событие и результат.',
   corporate:'Для громкого корпоратива выбери два главных предмета. Генератор добавит офисные вещи, детали игры и неожиданные ассоциации.',
-  everyday:'Предметная съёмка → Простая постановка — для узнаваемого бытового действия.'
+  everyday:'Покажи знакомое действие через повседневные вещи.'
  })[state.role] || role[4];
- $('composition-controls').hidden=!objects || custom;
- $('compositionHint').textContent=compositions[state.composition][1];
+ $('composition-controls').hidden=!objects||custom||state.method==='reveal';
+ $('compositionHint').textContent=state.method==='scale'?'Акцент объединяет миниатюру и предмет. Группа добавляет вокруг них детали игры.':compositions[state.composition][1];
 
- $('join').checked=state.join;
- buttons('compositions',Object.fromEntries(Object.entries(compositions).map(([key,v])=>[key,v[0]])),state.composition,key=>{state.composition=key;});
+ buttons('compositions',Object.fromEntries(layouts[state.method].map(key=>[key,compositions[key][0]])),state.composition,key=>{state.composition=key;});
  $('hybrid-pairs').hidden=!hybrid;
  $('hybrid-custom').hidden=state.hybridPair!=='custom';
- buttons('hybridPairs',Object.fromEntries(Object.entries(hybridPairs).map(([key,pair])=>[key,pair[0]])),state.hybridPair,key=>{state.hybridPair=key;});
+ if(hybrid){
+ const keys=pairKeys(state.theme);
+ buttons('hybridPairs',Object.fromEntries([...keys,'custom'].map(k=>[k,hybridPairs[k][0]])),state.hybridPair,k=>{state.hybridPair=k});
+ $('joinTip').textContent=hybridPairs[state.hybridPair][3]||'Укажи оба предмета и опиши, как один переходит в другой.';
+ }
  $('campaign-scenes').hidden=!campaign;
  buttons('campaignScenes',Object.fromEntries(Object.entries(campaignScenes).map(([key,scene])=>[key,scene[0]])),state.campaignScene,key=>{state.campaignScene=key;});
  $('mini-scenes').hidden=!mini;
  $('miniHint').textContent=miniScenes[state.miniScene].hint;
  buttons('models',models,state.model,key=>{state.model=key;});
  selectOptions('themeObject',theme[1],state.first);selectOptions('quizObject',quiz,state.second);
- $('object-controls').hidden=mini || campaign || hybrid || state.mode==='none';
+ $('object-controls').hidden=mini || campaign || hybrid || concept || state.mode==='none';
+ $('scene').closest('fieldset').hidden=alive;
+ $('quizObject').closest('label').hidden=single;
+ $('themeObject').closest('fieldset').querySelector('legend').textContent=single?'Главный предмет':'Основные предметы';
+ $('themeObject').closest('fieldset').querySelector('p').textContent=single?'Акцент сохраняет один предмет на любой громкости.':'На громком уровне окружение подбирается автоматически.';
  $('sceneLabel').textContent=generated?'Своя сцена на английском вместо готовой пары':'Какой кадр нужен';
  $('scene').placeholder=generated?'A pencil is trapped inside an ice cube':'Например, реакция команды на объявление результатов';
  for(const id of ['themeObject','quizObject','idea']) $(id).closest(id==='idea'?'.idea':'fieldset').hidden=!objects || custom;
- $('models').hidden=!generated;$('shuffle').hidden=!objects || hybrid || custom;$('volume-field').hidden=state.mode==='none';
+ $('models').hidden=!generated;$('shuffle').hidden=!objects || hybrid || concept || custom;$('volume-field').hidden=state.mode==='none';
  for(const id of ['volume','place','ratio','staging','light','hybridBrief']) if($(id).value!==String(state[id])) $(id).value=state[id];
  const currentScene=state.mode==='archive'?state.archiveBrief:state.scene;
  if($('scene').value!==currentScene) $('scene').value=currentScene;
  $('volumeRecommendation').textContent=state.role==='title'
   ? (state.volume===0?'Для титула выбирай «Нормально» или «Громко». Тихий вариант не предусмотрен в шаблоне.':'Нормально — для спокойного делового титула, громко — для эмоционального открытия.')
   : dataSlide(state)?'Громкость зафиксирована на «Тихо». График и цифры — главный акцент.':'';
- $('volName').textContent=volumes[state.volume][0];$('volHint').textContent=state.mode==='archive'?['Небольшое фото.','Крупное фото.','Эмоциональный кадр.'][state.volume]:hybrid?['Небольшой объект целиком.','Стык хорошо читается.','Крупный объект, контур целиком.'][state.volume]:campaign?['Компактная сцена, больше воздуха.','Ясный главный объект и собранная композиция.','Крупное действие и выразительные детали.'][state.volume]:mini?miniVolumes[state.volume].hint:volumes[state.volume][1];
+ $('volName').textContent=volumes[state.volume][0];$('volHint').textContent=state.mode==='archive'?['Небольшое фото.','Крупное фото.','Эмоциональный кадр.'][state.volume]:campaign?['Компактная сцена, больше воздуха.','Ясный главный объект и собранная композиция.','Крупное действие и выразительные детали.'][state.volume]:mini?miniVolumes[state.volume].hint:volumes[state.volume][1];
  if(custom&&state.volume===2)$('volHint').textContent='Крупный план. Состав своей сцены ты задаёшь в описании.';
+ if(objects&&!hasCast(state)&&!custom)$('volHint').textContent=['Компактный кадр, много воздуха.','Средний план, ясный силуэт.','Крупный план, выразительные детали.'][state.volume];
  $('volume').setAttribute('aria-valuetext',volumes[state.volume][0]);$('roleHint').textContent=mini?'Момент из игры в виде физической миниатюры.':role[4];
- $('idea').textContent=({still:'Предметы с просветом между силуэтами.',collider:'Главный предмет — '+second+'. К нему по диагонали приближается '+first+'.',constellation:'Два предмета соединены тонкой линией.',archipelago:'Два отдельных острова с общим цветовым акцентом.'})[state.composition];
+ $('idea').textContent=alive?'Наклон и поворот передают характер предметов.':single?'В кадре только '+first+'.':first+' + '+second;
  $('ensemble').hidden=!hasCast(state);
  if(hasCast(state)){
   const main=leadItems(state),extra=castFor(state);
-  $('leadField').hidden=campaign||hybrid;
+  $('leadField').hidden=campaign||hybrid||state.composition==='grid'||alive;
   buttons('leads',{auto:'Авто',theme:'Предмет темы',quiz:'Предмет квиза'},state.lead,k=>{state.lead=k});
   buttons('amounts',{auto:'Авто',few:'+2',medium:'+4',many:'+6',max:'+8'},({2:'few',4:'medium',6:'many',8:'max'})[state.density]||'auto',k=>{state.density=({few:2,medium:4,many:6,max:8})[k]||'auto'});
   $('castHint').textContent='Основные элементы выделены. Тема «'+theme[0]+'». Добавлено предметов — '+extra.length+'.';
   $('cast').replaceChildren(...main.concat(extra).map(([label],i)=>{const chip=document.createElement('span');chip.textContent=label;if(i<main.length)chip.className='lead';return chip}));
   $('volHint').textContent='Громко · меняй окружение, сохраняя главные элементы.';
-  $('idea').textContent=({still:'Предметы веером вокруг доминанты.',collider:'Предметы сходятся к доминанте по диагоналям.',constellation:'Тонкие линии связывают предметы в созвездие.',archipelago:'Группы разделены свободным пространством.'})[state.composition];
+
  }
  $('studio-controls').hidden=!objects;
- $('staging').disabled=custom;
+ $('staging').disabled=custom||concept||alive;
  $('outputTitle').textContent=generated?'Промпт':state.mode==='archive'?'Бриф для поиска':'Решение для слайда';
  $('copy').textContent=generated?'Копировать промпт':state.mode==='archive'?'Копировать бриф':'Копировать решение';
  $('prompt').value=buildPrompt(state);
  $('copy').disabled=needsEnglish(state) || Boolean(hybridIssue(state));
  $('scene').setAttribute('aria-invalid', String(needsEnglish(state)));
  $('status').textContent=needsEnglish(state)?'Введи свою ситуацию на английском без параметров модели или очисти поле.':hybridIssue(state);
- Object.assign($('screen').dataset,{vol:state.volume,place:state.place,mode:hybrid && state.white?'hybrid':state.mode,light:objects?state.light:""});
+ Object.assign($('screen').dataset,{vol:state.volume,place:state.place,mode:(hybrid && state.white || concept && state.method==='reveal'&&state.concept===0)?'hybrid':state.mode,light:objects?state.light:""});
  $('space').textContent=state.mode==='none'?(dataSlide(state)?'График / ключевые цифры':'Заголовок / ключевая цифра'):(dataSlide(state)?'Поле под инфографику':'Поле под текст');
- const labels=custom?['Своя сцена']:hybrid?[hybridPairs[state.hybridPair][0],({constellation:'Бланк',collider:'Карандаш',archipelago:'Бланк и карандаш'})[state.composition]].filter(Boolean):campaign?[campaignScenes[state.campaignScene][0]]:mini?[miniScenes[state.miniScene].label]:objects?[first,second]:['Архивный кадр'];
+ const labels=custom?['Своя сцена']:concept?[conceptData(state)[0]]:hybrid?[hybridPairs[state.hybridPair][0],...(!single&&!hasCast(state)?['Карточка квиза']:[])]:campaign?[campaignScenes[state.campaignScene][0]]:mini?[miniScenes[state.miniScene].label]:objects?leadItems(state).map(x=>x[0]):['Архивный кадр'];
  $('motif').dataset.many=hasCast(state)?'yes':'no';
  if(hasCast(state))labels.splice(0,labels.length,...(campaign?[campaignScenes[state.campaignScene][0]]:leadItems(state).map(x=>x[0])),'+'+castFor(state).length+' в окружении');
- $('screen').setAttribute('aria-label','Схема кадра. '+(state.mode==='none'?'Заголовок или ключевая цифра.':labels.join(' + ')+'. '+framingLabel()));
+ $('screen').setAttribute('aria-label','Схема кадра. '+(state.mode==='none'?'Заголовок или ключевая цифра.':labels.join(', ')+'. '+framingLabel()));
  $('motif').replaceChildren(...labels.map(label=>{const span=document.createElement('span');span.textContent=label;return span;}));
  try{localStorage.setItem('please-generator-v1',JSON.stringify(state));}catch{}
 }
@@ -539,8 +642,11 @@ function framingLabel(){return {left:'Текст слева.',right:'Текст 
 for(const [id,key] of Object.entries({themeObject:'first',quizObject:'second',volume:'volume',place:'place',ratio:'ratio',scene:'scene',staging:'staging',light:'light',hybridBrief:'hybridBrief'})){
  $(id).addEventListener('input',event=>{state[key==='scene' && state.mode==='archive'?'archiveBrief':key]=['first','second','volume'].includes(key)?Number(event.target.value):event.target.value;render();});
 }
-$('join').addEventListener('change',event=>{state.join=event.target.checked;render();});
-for(const id of ['thinking','white']) $(id).addEventListener('change',()=>{state[id]=$(id).checked;render()});
+$('glass').addEventListener('change',()=>{state.mode=$('glass').checked?'glass':'flash';render()});
+$('nextPair').addEventListener('click',()=>{
+ const keys=pairKeys(state.theme);state.hybridPair=keys[(keys.indexOf(state.hybridPair)+1)%keys.length];render();
+});
+for(const id of ['white']) $(id).addEventListener('change',()=>{state[id]=$(id).checked;render()});
 $('styleCode').addEventListener('input',event=>{state.styleCode=event.target.value.trim().replace(/^--sref\s+/,'');render()});
 $('reroll').addEventListener('click',()=>{
  const before=castFor(state).map(x=>x[0]).sort().join('|');
