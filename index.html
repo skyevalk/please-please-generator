@@ -36,7 +36,7 @@ input[type=checkbox]{accent-color:#b51761}
 <p class="hint" id="volumeRecommendation" aria-live="polite"></p>
 <fieldset id="volume-field"><label class="label" for="volume">Громкость · <output id="volName" for="volume"></output></label><input type="range" id="volume" min="0" max="2" step="1"><div class="minor"><span>Тихо</span><span>Нормально</span><span>Громко</span></div><p class="hint" id="volHint"></p></fieldset>
 <fieldset id="composition-controls" hidden><legend>Композиция</legend><div class="chips" id="compositions"></div><p class="hint" id="compositionHint"></p></fieldset>
-<fieldset id="conceptField" hidden><legend>Идея кадра</legend><div class="chips" id="concepts"></div><p id="conceptHint" class="hint"></p></fieldset>
+<fieldset id="conceptField" hidden><legend>Идея кадра</legend><div class="chips" id="concepts"></div><label id="actorField" hidden>Главный предмет<select id="actor"></select></label><p id="conceptHint" class="hint"></p></fieldset>
 
 <div id="object-controls">
 <fieldset><legend>Основные предметы</legend><div class="row"><label>Предмет темы<select id="themeObject"></select></label><label>Предмет квиза<select id="quizObject"></select></label></div><p class="hint">На громком уровне окружение подбирается автоматически.</p></fieldset>
@@ -67,7 +67,7 @@ input[type=checkbox]{accent-color:#b51761}
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.8.0 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.8.1 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
@@ -111,7 +111,7 @@ const placement = {
  center:'Центральная композиция с фокусом на взаимодействии предметов.'
 };
 const $ = id => document.getElementById(id);
-const initial = {seed:Math.floor(Math.random()*4294967296),density:'auto',lead:'auto',role:'title',theme:'general',mode:'flash',method:'near',concept:0,campaignScene:'trophy',composition:'orbit',hybridPair:'record',hybridBrief:'',model:'mj',styleCode:'',thinking:'auto',white:false,archiveBrief:'',volume:2,place:'left',ratio:'16:9',first:0,second:0,scene:'',staging:'auto',light:'warm',miniScene:'answer'};
+const initial = {seed:Math.floor(Math.random()*4294967296),density:'auto',lead:'auto',role:'title',theme:'general',mode:'flash',method:'near',concept:0,actor:0,campaignScene:'trophy',composition:'orbit',hybridPair:'record',hybridBrief:'',model:'mj',styleCode:'',thinking:'auto',white:false,archiveBrief:'',volume:2,place:'left',ratio:'16:9',first:0,second:0,scene:'',staging:'auto',light:'warm',miniScene:'answer'};
 let state = {...initial};
 try {
  const old=JSON.parse(localStorage.getItem('please-generator-v1')||'{}');
@@ -121,7 +121,7 @@ try {
 const methods={
  near:['Неожиданное соседство','Знакомые предметы из разных миров встречаются в кадре.'],
  link:['Невозможная связь','Объедини два предмета в один силуэт для отсечки или коллаборации.'],
- scale:['Подмена масштаба','Покажи масштаб события через контраст гигантского предмета и миниатюрной игры.'],
+ scale:['Подмена масштаба','Один предмет меняет масштаб всей сцены. Игроки воспринимают абсурд совершенно серьёзно.'],
  alive:['Ожившие предметы','Эксперимент. Покажи спор команды через наклон предметов, без лиц и рук.'],
  reveal:['Скрытый ответ','Эксперимент. Подсказка появляется в тени, отражении или внутри предмета.']
 };
@@ -439,7 +439,7 @@ function pickPair(s){
 }
 function setMethod(method){
  if(state.method===method&&objectMode(state))return;
- state.method=method;state.mode='flash';state.concept=0;state.lead='auto';
+ state.method=method;state.mode='flash';state.concept=method==='scale'&&!dataSlide(state)?2:0;state.actor=0;state.lead='auto';
  state.composition=method==='near'?(compositionForRole[state.role]||'group'):layouts[method][0];
  if(method==='link')pickPair(state);
 }
@@ -458,9 +458,49 @@ const ideas={
  food:['Пицца','a pizza slice','на краю гигантского куска пиццы','on the broad crust of a gigantic pizza slice','Бургер','a burger','НЛО','a flying saucer'],
  quiz:['Кнопка','a magenta quiz buzzer','на кнопке ответа','on the cap of a monumental magenta quiz buzzer','Карандаш','a pencil','микрофон','a vintage microphone']
 };
+const actors={
+ general:[['Розовый фламинго','a glossy hot-pink inflatable flamingo'],['Шахматный конь','a polished black chess knight']],
+ office:[['Офисная кружка','a white ceramic office mug'],['Степлер','a red office stapler']],
+ music:[['Кассета','a bright orange cassette tape'],['Диско-шар','a mirrored disco ball']],
+ cinema:[['Попкорн','a striped tub of popcorn'],['Кинокамера','a vintage movie camera']],
+ games:[['Игральный кубик','a red gaming die'],['Шахматный конь','a polished black chess knight']],
+ sport:[['Теннисный мяч','a fuzzy tennis ball'],['Свисток','a silver referee whistle']],
+ science:[['Планета','a model of Saturn with rings'],['Микроскоп','a brass microscope']],
+ nostalgia:[['Кинескопный телевизор','a retro CRT television with a blank screen'],['Бумбокс','a portable boombox']],
+ partner:[['Подарочная коробка','a gold gift box with a pink ribbon'],['Мегафон','a brass megaphone']],
+ everyday:[['Резиновая утка','a yellow rubber duck'],['Чайник','a polished steel kettle']],
+ art:[['Тюбик краски','a tube of magenta paint'],['Кисть','a paintbrush with pink bristles']],
+ food:[['Бургер','a cheeseburger'],['Банан','a ripe yellow banana']],
+ quiz:[['Кнопка ответа','a glossy magenta quiz buzzer'],['Кубок','a golden trophy cup']]
+};
+function actorChoices(s){
+ const pool=[actors[s.theme][s.concept===3?1:0],...actors.general,actors.everyday[0],...actors[s.theme],...actors.quiz];
+ return [...new Map(pool.map(row=>[row[0],row])).values()];
+}
+const liveScale=s=>isConcept(s)&&s.method==='scale'&&s.concept>=2;
+const intensity={
+ link:['Show the whole outline with a subtle material transition.','Make both materials equally legible at their shared edge.','Magnify the seam with raking light and pronounced texture contrast. Keep both halves fully recognizable.'],
+ alive:['Subtle shifts in orientation give the objects a quiet, tentative attitude.','Clear opposing angles across the table suggest disagreement.','An intense argument expressed through dramatic opposing tilts and a low camera angle.'],
+ reveal:['Small, low-contrast clue with ample space around it.','Give the object and its clue equal visual weight.','Make the revealed silhouette strikingly large and crisp, with strong tonal separation. Keep the whole puzzle visible.'],
+ near:englishVolume
+};
+const volumeTips={
+ scale:['Вся сцена компактна. Разница в размерах заметна по столу.','Размер предмета сразу считывается рядом со столом.','Один предмет подавляет масштабом. Состав сцены тот же.'],
+ link:['Мягкий переход материалов.','Обе половины хорошо читаются.','Свет и фактура подчёркивают стык двух половин.'],
+ alive:['Едва заметный поворот.','Спор виден по наклону предметов.','Резкие наклоны и низкая точка съёмки усиливают спор.'],
+ reveal:['Деликатная подсказка.','Предмет и разгадка равны по весу.','Разгадка выделяется размером и контрастом.']
+};
 function conceptData(s){
  const [name,obj,where,location,a,b,c,d]=ideas[s.theme];
  if(s.method==='scale'){
+  if(liveScale(s)){
+   const [label,prop]=actorChoices(s)[s.actor]||actorChoices(s)[0],host=s.concept===3;
+   const size=['as tall as a seated adult','twice the height of a seated adult','three times as tall as the seated players and dominates the scene'][s.volume];
+   const story=host?'At a quiz night, '+prop+' occupies the host position behind a narrow lectern. A microphone points at the object. Four adult contestants at a round table face it in solemn silence, waiting for the next question.':
+   'At a round quiz table, '+prop+' occupies the fifth seat between four adult players. A tabletop microphone and a blank answer card are set out for it. The team pauses mid-discussion and looks to it for the deciding answer.';
+   return [label, label+(host?' ведёт квиз. Команда ждёт вопроса.':' играет в команде. Все ждут ответа.')+' Общий план с людьми.',
+    story+' The prop is '+size+'.'+(s.composition==='group'?' A pizza slice and two glasses of beer sit on the tabletop.':'')+' Everyone treats this as perfectly ordinary. Dry deadpan humor. The oversized prop retains its original physical form.'];
+  }
   const table='A miniature quiz table with four tiny empty chairs, a blank answer sheet and a pencil';
   return s.concept===0?[name,'Игра '+where+'.',table+' sits '+location+'.']:
    [name,name+' размером со здание рядом с баром.','An enormous object, '+obj+', towers beside a tiny open-front quiz bar. Inside the bar, '+table.toLowerCase()+' is visible.'];
@@ -473,9 +513,17 @@ function conceptData(s){
 }
 function conceptPrompt(s){
  const scale=s.method==='scale';
+  const frame='Full-bleed '+s.ratio+' image. '+englishPlacement[s.place]+dataPriority(s);
+  if(liveScale(s)){
+   const accent={warm:'peach and magenta',cool:'violet and electric blue',detail:'subtle pink'}[s.light];
+   return formatPrompt(s,conceptData(s)[2],frame+' Wide establishing shot at seated eye level, entire prop, people and table in frame. '+['Small grouping with generous empty space.','Balanced ensemble with clear silhouettes.','Fill the action area vertically with the oversized prop.'][s.volume],
+    'Contemporary advertising photography on a dark seamless set. Soft neutral white key light on the players, natural skin tones, distinct realistic faces. Restrict '+accent+' rim light to the prop. Fine film grain.',
+    'Hands casually out of sight below the tabletop. No close-ups, colored skin, extra people, added limbs, floating props, text, logos or watermarks.');
+  }
  const light=!scale&&s.concept===0?'Neutral directional key light, restrained hot pink accent on the real object, seamless pale background.':studio(s);
- const subject=conceptData(s)[2]+(scale&&s.composition==='group'?' Place a tiny brass microphone and a red quiz buzzer beside the miniature table.':'')+(scale?' Photographed physical diorama, extreme scale contrast, elevated three-quarter view.':' One visual riddle, two instantly recognizable silhouettes.');
- return formatPrompt(s,subject,'Full-bleed '+s.ratio+' image. '+['Compact composition, ample negative space.','Medium shot.','Bold close view with all details clearly readable.'][s.volume]+' '+englishPlacement[s.place]+dataPriority(s),light,cleanObjects);
+ const subject=conceptData(s)[2]+(scale&&s.composition==='group'?' Place a tiny brass microphone and a red quiz buzzer beside the miniature table.':'')+(scale?' Photographed physical diorama, elevated three-quarter view.':' One visual riddle, two instantly recognizable silhouettes.');
+ const emphasis=scale?['The quiz table spans half the width of the object. Generous margins.','The table spans one quarter of the object width. Both silhouettes are clear.','The monumental object fills the action area. The table spans just one tenth of its width, still sharply resolved.'][s.volume]:intensity.reveal[s.volume];
+ return formatPrompt(s,subject,frame+' '+emphasis,light,cleanObjects);
 }
 
 function buildPrompt(s) {
@@ -497,7 +545,7 @@ function buildPrompt(s) {
  if (needsEnglish(s)) return '';
  const subject=freeScene(s)?s.scene.trim().replace(/[.?!]+$/,'')+'.':arrangement(s);
 
- const framing='Full-bleed '+s.ratio+' image. '+(s.composition==='grid'&&!freeScene(s)?['Small evenly spaced set with wide margins.','Balanced spacing and moderate scale.','Tight grid with bold edge highlights.'][s.volume]:englishVolume[s.volume])+' '+englishPlacement[s.place]+dataPriority(s);
+ const framing='Full-bleed '+s.ratio+' image. '+(s.composition==='grid'&&!freeScene(s)?['Small evenly spaced set with wide margins.','Balanced spacing and moderate scale.','Tight grid with bold edge highlights.'][s.volume]:intensity[s.method][s.volume])+' '+englishPlacement[s.place]+dataPriority(s);
  return formatPrompt(s,subject,framing,studio(s),cleanObjects);
 
 }
@@ -538,7 +586,11 @@ function render() {
  $('other').querySelector('summary').textContent=objects?'Готовые сцены и другие варианты':'Выбрано · '+modes[state.mode];
  $('conceptField').hidden=!concept;
  if(concept){
-  buttons('concepts',state.method==='scale'?{inside:'Миниатюрная игра',outside:'Гигант рядом с баром'}:{shadow:'Тень',mirror:'Отражение',cut:'Разрез'},(state.method==='scale'?['inside','outside']:['shadow','mirror','cut'])[state.concept],k=>{state.concept=({inside:0,outside:1,shadow:0,mirror:1,cut:2})[k]});
+  const stories=state.method==='scale'?{player:'Гигант в команде',inside:'Миниатюрная игра',host:'Предмет-ведущий',outside:'Гигант рядом с баром'}:{shadow:'Тень',mirror:'Отражение',cut:'Разрез'};
+  const keys=state.method==='scale'?['inside','outside','player','host']:['shadow','mirror','cut'];
+  buttons('concepts',stories,keys[state.concept],k=>{state.concept=keys.indexOf(k);state.actor=0});
+  $('actorField').hidden=!liveScale(state);
+  if(liveScale(state))selectOptions('actor',actorChoices(state).map(x=>x[0]),state.actor);
   $('conceptHint').textContent=conceptData(state)[1];
  }
  $('glassControl').hidden=!objects||!['corporate','package'].includes(state.role)||state.method!=='near';
@@ -554,7 +606,7 @@ function render() {
  if($('styleCode').value!==state.styleCode) $('styleCode').value=state.styleCode;
  $('styleNote').textContent=!state.styleCode?'':/^\d+$/.test(state.styleCode)?'Стиль серии · '+state.styleCode:'Код не применён. Введи только цифры.';
  buttons('roles',Object.fromEntries(Object.entries(roles).map(([k,v])=>[k,v[0]])),state.role,chooseRole);
- buttons('themes',Object.fromEntries(Object.entries(themes).map(([k,v])=>[k,v[0]])),state.theme,key=>{state.theme=key;state.first=0;state.hybridPair=pairKeys(key)[0];});
+ buttons('themes',Object.fromEntries(Object.entries(themes).map(([k,v])=>[k,v[0]])),state.theme,key=>{state.theme=key;state.actor=0;state.first=0;state.hybridPair=pairKeys(key)[0];});
  buttons('modes',Object.fromEntries(allowedModes().map(key=>[key,modes[key]])),state.mode,key=>{
   if(key===state.mode) return;
   state.mode=key;
@@ -574,7 +626,9 @@ function render() {
   everyday:'Покажи знакомое действие через повседневные вещи.'
  })[state.role] || role[4];
  $('composition-controls').hidden=!objects||custom||state.method==='reveal';
- $('compositionHint').textContent=state.method==='scale'?'Акцент объединяет миниатюру и предмет. Группа добавляет вокруг них детали игры.':compositions[state.composition][1];
+ if(state.method==='scale'&&objects)$('imageAdvice').textContent='Размер стола помогает оценить масштаб предмета.';
+ if(liveScale(state))$('imageAdvice').textContent='Люди задают масштаб. Цветной свет остаётся на предмете.';
+ $('compositionHint').textContent=liveScale(state)?'Акцент — предмет и игроки. Группа добавляет пиццу и напитки на стол.':state.method==='scale'?'Акцент объединяет миниатюру и предмет. Группа добавляет детали игры.':compositions[state.composition][1];
 
  buttons('compositions',Object.fromEntries(layouts[state.method].map(key=>[key,compositions[key][0]])),state.composition,key=>{state.composition=key;});
  $('hybrid-pairs').hidden=!hybrid;
@@ -621,6 +675,8 @@ function render() {
   $('volHint').textContent='Громко · меняй окружение, сохраняя главные элементы.';
 
  }
+ if(objects&&volumeTips[state.method])$('volHint').textContent=volumeTips[state.method][state.volume];
+ if(liveScale(state))$('volHint').textContent=['Предмет ростом с сидящего игрока. Много воздуха.','Предмет вдвое выше сидящего игрока.','Предмет втрое выше игроков. Общий план и тот же состав команды.'][state.volume];
  $('studio-controls').hidden=!objects;
  $('staging').disabled=custom||concept||alive;
  $('outputTitle').textContent=generated?'Промпт':state.mode==='archive'?'Бриф для поиска':'Решение для слайда';
@@ -642,6 +698,7 @@ function framingLabel(){return {left:'Текст слева.',right:'Текст 
 for(const [id,key] of Object.entries({themeObject:'first',quizObject:'second',volume:'volume',place:'place',ratio:'ratio',scene:'scene',staging:'staging',light:'light',hybridBrief:'hybridBrief'})){
  $(id).addEventListener('input',event=>{state[key==='scene' && state.mode==='archive'?'archiveBrief':key]=['first','second','volume'].includes(key)?Number(event.target.value):event.target.value;render();});
 }
+$('actor').addEventListener('change',()=>{state.actor=Number($('actor').value);render()});
 $('glass').addEventListener('change',()=>{state.mode=$('glass').checked?'glass':'flash';render()});
 $('nextPair').addEventListener('click',()=>{
  const keys=pairKeys(state.theme);state.hybridPair=keys[(keys.indexOf(state.hybridPair)+1)%keys.length];render();
