@@ -162,7 +162,7 @@ input[type=range]::-moz-range-thumb{background:#6542a5;box-shadow:0 1px 5px #290
 #screen[data-place=bottom] .motif:before{inset:3% -1%}
 #screen[data-mode=hybrid],#screen[data-mode=none]{color:var(--ink)}
 
-/* Presentation tokens · 0.9.10 */
+/* Presentation tokens · 0.9.11 */
 :root{--ink:#2e0449;--plum:#1c042c;--paper:#f5f2f6;--accent:#6542a5;--pressed:#cca9df;--night:#1b1420;--violet:#6542a5;--lilac:#cca9df;--mist:#faf4fe;--muted:#4b196c;--line:color-mix(in srgb,var(--ink) 16%,white);--pad:12px;--inner:calc(var(--radius) - var(--pad));--gutter:20px}
 
 .brand b{color:#e93358}
@@ -252,8 +252,8 @@ label>select,#hybridBrief{display:block;margin-top:8px;font-weight:500}
 #volume-field .label,#powerBox .label{padding-bottom:3px}
 #volume-field .minor,#powerBox .minor{font-size:12px}
 #advanced .hint:empty,#quick .hint:empty{display:none}
-#advanced .chips:is(#roles,#themes,#methods,#compositions,#concepts,#modes){display:block;text-wrap:balance;line-height:0;font-size:0;margin-inline:-3px;margin-block:-3px}
-#advanced .chips:is(#roles,#themes,#methods,#compositions,#concepts,#modes) button{display:inline-block;vertical-align:middle;margin:3px;max-width:calc(100% - 6px);text-wrap:wrap}
+#advanced .chips:is(#roles,#themes,#methods,#concepts,#modes){display:block;text-wrap:balance;line-height:0;font-size:0;margin-inline:-3px;margin-block:-3px}
+#advanced .chips:is(#roles,#themes,#methods,#concepts,#modes) button{display:inline-block;vertical-align:middle;margin:3px;max-width:calc(100% - 6px);text-wrap:wrap}
 #advanced #methods button{padding-inline:10px}
 #advanced #other[open] summary{margin-bottom:10px}
 #advanced #other summary{font-size:14px}
@@ -272,6 +272,18 @@ input[type=range]::-moz-range-thumb{background:#583781}
 #screen .motif span:nth-child(2n){background:#c2a0ff}
 #screen .motif span:nth-child(3n){background:#ffba81}
 #screen .motif span:first-child{background:#ff8ac2;color:#21042f;font-weight:750}
+
+#composition-controls{container-type:inline-size}
+#advanced #compositions{gap:5px}
+#advanced #compositions button{flex:1 0 auto;padding-inline:8px;letter-spacing:-.01em}
+@container (max-width:504px){
+ #advanced #compositions:has(>:nth-child(5)) button{flex-basis:29%}
+}
+@container (max-width:365px){
+ #advanced #compositions:has(>:nth-child(5)) button{flex-basis:46%}
+}
+#advanced #leads button,#advanced #amounts button{flex:1 0 auto}
+#cast span:not(.lead){background:var(--mist)}
 </style>
 </head>
 <body><main>
@@ -313,7 +325,7 @@ input[type=range]::-moz-range-thumb{background:#583781}
 <fieldset id="ensemble" hidden><legend>Состав громкого кадра</legend>
 <div id="leadField"><b>Что крупнее</b><div class="chips" id="leads"></div></div>
 <b>Дополнительные предметы</b><div class="chips" id="amounts"></div>
-<p class="hint" id="castHint"></p><div id="cast" aria-live="polite"></div>
+<div id="cast" aria-live="polite"></div>
 <button type="button" id="reroll">Сменить окружение</button></fieldset>
 <details id="crop"><summary>Кадрирование</summary><div class="row"><label>Место под текст<select id="place"><option value="left">Слева</option><option value="right">Справа</option><option value="bottom">Внизу</option><option value="center">Без резерва</option></select></label><label>Формат<select id="ratio"><option>16:9</option><option>4:3</option><option>1:1</option><option>4:5</option><option>3:4</option><option>9:16</option><option>3:2</option><option>2:3</option></select></label></div></details></div>
 </section>
@@ -326,7 +338,7 @@ input[type=range]::-moz-range-thumb{background:#583781}
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.10 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.11 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
@@ -1000,7 +1012,7 @@ function renderFrame() {
   $('leadField').hidden=campaign||hybrid||state.composition==='grid'||alive;
   buttons('leads',{auto:'Авто',theme:'Предмет темы',quiz:'Предмет квиза'},state.lead,k=>{state.lead=k});
   buttons('amounts',{auto:'Авто',few:'+2',medium:'+4',many:'+6',max:'+8'},({2:'few',4:'medium',6:'many',8:'max'})[state.density]||'auto',k=>{state.density=({few:2,medium:4,many:6,max:8})[k]||'auto'});
-  $('castHint').textContent='Основные элементы выделены. Тема «'+theme[0]+'». Добавлено предметов — '+extra.length+'.';
+
   $('cast').replaceChildren(...main.concat(extra).map(([label],i)=>{const chip=document.createElement('span');chip.textContent=label;if(i<main.length)chip.className='lead';return chip}));
   $('volHint').textContent='Громко · меняй окружение, сохраняя главные элементы.';
 
