@@ -69,6 +69,41 @@ button[aria-pressed=false]{background:transparent}
 .status:empty{display:none}.status:not(:empty){width:100%;text-align:center}
 @media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr)}.panel:last-child{position:static}.intro{align-items:start;flex-direction:column}}
 @media(max-width:540px){:root{--radius:26px}#quick fieldset,#advanced fieldset,#fine{padding:18px 16px}#paths{width:100%}#paths button{flex:1;padding-inline:8px}.chips button{font-size:13px;padding:8px 10px}#models button{flex:auto}#models{width:100%}.result-head,.actions,#extraMJ{margin:14px 4px}#prompt{font-size:16px}#quick .chips button{padding-inline:8px}#reserve{display:grid;grid-template-columns:1fr 1fr}}
+
+/* 0.9.2 */
+:root{--radius:40px;--acid:#e1ff66}
+body{background:linear-gradient(112deg,#b2eedc,transparent 47% 65%,#ffd1bc),linear-gradient(25deg,#f9ebce,#ebdeff 55%,#c2c8ff);background-attachment:fixed}
+h1{font-weight:600;letter-spacing:-.072em}
+#quick fieldset,#advanced fieldset,#fine{background:#ffffffb8;box-shadow:inset 0 1px #ffffffba}
+#quick fieldset:first-child{background:linear-gradient(115deg,#ffbdd9,#ffabc9 60%,#ffc4ac)}
+#paths,#goal{background:#ffffffaa}
+.hint:not(:empty){background:#e8e5f7c9}
+#powerName,#volName{float:right;font-size:14px;letter-spacing:-.02em;background:var(--acid);padding:4px 12px;border-radius:22px}
+input[type=range]{appearance:none;height:34px;background:transparent;display:block;padding:0;--track:linear-gradient(to right,#202026 0 var(--level),transparent var(--level)),repeating-linear-gradient(110deg,#49395842 0 2px,transparent 2px 6px)}
+input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:14px;border-radius:14px}
+input[type=range]::-moz-range-track{background:var(--track);height:14px;border-radius:14px}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--acid);width:32px;height:32px;margin-top:-9px;border-radius:50%;border:8px solid #201e23;box-shadow:0 2px 6px #30223a40}
+input[type=range]::-moz-range-thumb{background:var(--acid);width:16px;height:16px;border-radius:50%;border:8px solid #201e23}
+input[type=range]:disabled{opacity:.5}
+.panel:last-child{background:#19191e;box-shadow:0 14px 40px #27234118}
+#screen{container-type:inline-size;background:#100e18}
+#screen[data-mode=hybrid],#screen[data-mode=none]{background:#faf9f7}
+#screen:before{display:none}
+#wave{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+#screen small{background:transparent;opacity:.72;font-size:12px}
+#space{border:0;padding:0;opacity:1;font-size:clamp(16px,5.1cqw,34px);line-height:1.04;font-weight:580;letter-spacing:-.055em;place-items:center start;text-align:left;text-wrap:balance;width:36%}
+#screen[data-place=bottom] #space,#screen[data-mode=none] #space{width:88%;left:6%;place-items:center;text-align:center}
+#screen[data-place=bottom] #space{font-size:clamp(15px,4cqw,23px)}
+#screen[data-place=bottom] .motif{top:12%;width:58%;left:21%}
+.motif{transition:transform .35s ease,left .35s ease;gap:5px}
+.motif span{font-size:clamp(12px,3cqw,18px);font-weight:620;letter-spacing:-.025em;border-radius:50px;padding:8px 14px;box-shadow:0 4px 15px #11021c30}
+.motif span:last-child{background:var(--acid)}
+.motif[data-many=yes] span{font-size:clamp(11px,2.4cqw,15px);padding:5px 10px}
+#copy{background:var(--acid)}#copy:hover{background:#eeffa8}
+#prompt{background:#28282e}
+@media(min-width:851px){.workspace>.panel:last-child{position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow:auto;scrollbar-width:thin}}
+@media(max-width:540px){:root{--radius:26px}}
+@media(prefers-reduced-motion:reduce){.motif{transition:none}}
 </style>
 </head>
 <body><main>
@@ -79,7 +114,7 @@ button[aria-pressed=false]{background:transparent}
 <div id="quick">
 <fieldset><legend>Что показываем?</legend><select id="goal" aria-label="Задача слайда" aria-describedby="reason"></select><div class="guide" aria-live="polite"><b id="solution"></b><span id="reason"></span></div>
 <label id="customBox" hidden>Опиши кадр на английском<input type="text" id="brief" placeholder="A silver whistle resting on a vinyl record"></label></fieldset>
-<fieldset id="powerBox"><legend>Громкость</legend><div class="chips" id="power"></div><p class="hint" id="powerTip"></p></fieldset>
+<fieldset id="powerBox"><label class="label" for="power">Громкость <output id="powerName" for="power"></output></label><input id="power" type="range" min="0" max="2" step="1" aria-describedby="powerTip"><div class="minor"><span>Тихо</span><span>Нормально</span><span>Громко</span></div><p class="hint" id="powerTip"></p></fieldset>
 <fieldset id="frameBox"><legend>Место под текст</legend><div class="chips" id="reserve"></div><p class="hint" id="reserveTip"></p></fieldset>
 <fieldset id="backBox"><legend>Фон</legend><div class="chips" id="back"></div><p class="hint" id="backTip"></p></fieldset>
 <details id="fine"><summary>Тонкая настройка</summary><div class="row"><label>Формат<select id="aspect"></select></label><label>Свет<select id="glow"></select></label></div></details></div>
@@ -90,7 +125,7 @@ button[aria-pressed=false]{background:transparent}
 <fieldset><legend>Визуальный приём</legend><div class="chips" id="methods"></div><p class="hint" id="methodHint"></p>
 <details id="other"><summary>Готовые сцены и другие варианты</summary><div class="chips" id="modes"></div></details><p class="hint" id="imageAdvice"></p></fieldset>
 
-<fieldset id="volume-field"><label class="label" for="volume">Громкость · <output id="volName" for="volume"></output></label><input type="range" id="volume" min="0" max="2" step="1"><div class="minor"><span>Тихо</span><span>Нормально</span><span>Громко</span></div><p class="hint" id="volumeRecommendation" aria-live="polite"></p><p class="hint" id="volHint"></p></fieldset>
+<fieldset id="volume-field"><label class="label" for="volume">Громкость <output id="volName" for="volume"></output></label><input type="range" id="volume" min="0" max="2" step="1"><div class="minor"><span>Тихо</span><span>Нормально</span><span>Громко</span></div><p class="hint" id="volumeRecommendation" aria-live="polite"></p><p class="hint" id="volHint"></p></fieldset>
 <fieldset id="composition-controls" hidden><legend>Композиция</legend><div class="chips" id="compositions"></div><p class="hint" id="compositionHint"></p></fieldset>
 <fieldset id="conceptField" hidden><legend>Идея кадра</legend><div class="chips" id="concepts"></div><label id="actorField" hidden>Главный предмет<select id="actor"></select></label><p id="conceptHint" class="hint"></p></fieldset>
 
@@ -115,7 +150,7 @@ button[aria-pressed=false]{background:transparent}
 <details id="crop"><summary>Кадрирование</summary><div class="row"><label>Место под текст<select id="place"><option value="left">Слева</option><option value="right">Справа</option><option value="bottom">Внизу</option><option value="center">Без резерва</option></select></label><label>Формат<select id="ratio"><option>16:9</option><option>4:3</option><option>1:1</option><option>4:5</option><option>3:4</option><option>9:16</option><option>3:2</option><option>2:3</option></select></label></div></details></div>
 </section>
 <section class="panel" aria-labelledby="outputTitle">
-<div class="screen" id="screen" role="img"><small>Схема кадра</small><div class="space" id="space"></div><div class="motif" id="motif"></div></div>
+<div class="screen" id="screen" role="img"><canvas id="wave" aria-hidden="true"></canvas><small>Композиция</small><div class="space" id="space"></div><div class="motif" id="motif"></div></div>
 <div class="result-head"><h2 id="outputTitle">Промпт</h2><div class="chips" id="models"></div></div>
 <details id="extraMJ"><summary>Настройки Midjourney</summary><div id="mjSettings" hidden><b>Thinking</b><div class="chips" id="thinking"></div><p class="hint" id="thinkHint"></p><details><summary>Единый стиль серии</summary><label for="styleCode">Код стиля Midjourney</label><input id="styleCode" type="text" inputmode="numeric" placeholder="Число из Copy Style code"><p class="hint">Код сохраняется для следующих слайдов. Если у тебя картинка, добавь её в Styles в Midjourney.</p></details><p id="styleNote" class="hint"></p></div></details>
 <p class="hint" id="roleHint"></p>
@@ -123,7 +158,7 @@ button[aria-pressed=false]{background:transparent}
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.1 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.2 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
@@ -650,6 +685,47 @@ for(const [id,key] of Object.entries({goal:'goal',aspect:'ratio',glow:'light',br
  $(id).value=q[key];
  $(id).oninput=e=>{q[key]=e.target.value;if(id==='goal')q.volume=1;render()};
 }
+$('power').oninput=e=>{q.volume=Number(e.target.value);render()};
+let lastWave='';
+function drawWave(){
+ const screen=$('screen'),canvas=$('wave'),{place,mode,light,vol}=screen.dataset;
+ const w=screen.clientWidth,h=screen.clientHeight,v=Number(vol);
+ if(!w||!h)return;
+ const d=Math.min(2,window.devicePixelRatio||1),key=[w,h,d,place,mode,light,v].join('/');
+ if(lastWave===key)return;
+ lastWave=key;
+ canvas.width=w*d;canvas.height=h*d;
+ const c=canvas.getContext('2d');
+ if(!c||mode==='none')return;
+ c.scale(d,d);
+ const white=mode==='hybrid',bottom=place==='bottom';
+ const x=w*({left:.706,right:.294,center:.5,bottom:.5}[place]||.5),y=h*(bottom?.38:.52);
+ const r=Math.min(w*(bottom?.35:place==='center'?.39:.286),h*(bottom?.36:.54))*[.64,.94,1.31][v];
+ const gradient=c.createLinearGradient(x-r,y-r*.45,x+r,y+r*.45);
+ const colors=white?['#ec4714','#cb1669','#753aba','#281171']:light==='cool'?['#795fff','#ff51c3','#646aff','#79fffa']:light==='detail'?['#ffa270','#fff6db','#ed95fe','#9271ff']:['#ffae53','#ff5979','#ff35d6','#8264ff'];
+ colors.forEach((color,i)=>gradient.addColorStop(i/3,color));
+ c.fillStyle=gradient;
+ const tau=Math.PI*2;
+ for(let j=0;j<52;j++){
+  const t=j*tau/52;
+  for(let i=0;i<164;i++){
+   const a=i*tau/164,b=t+2*a,ring=.74+.25*Math.cos(b)+.096*Math.sin(3*a+v*.45);
+   const u=ring*Math.cos(a),z=Math.sin(b);
+   const k=ring*Math.sin(a)*.69+.26*z+.135*Math.sin(2*a+.5);
+   const px=x+r*(u+.3*k),py=y+r*(k-.29*u);
+   const depth=.5+.5*Math.cos(b-.9);
+   c.globalAlpha=(.16+.8*depth)*[.64,.9,1][v];
+   c.beginPath();c.arc(px,py,Math.max(.45,r*(.003+.007*depth)),0,tau);c.fill();
+  }
+ }
+}
+new ResizeObserver(drawWave).observe($('screen'));
+function updateArt(){
+ for(const id of ['volume','power'])$(id).style.setProperty('--level',Number($(id).value)*50+'%');
+ const titles=['Мировой охват','Игра для команды','','Темы игр','Игра про вас','Угадай трек','Играем вместе','Наша победа','Спецпроекты','','Наши кейсы','Твой заголовок'];
+ if($('screen').dataset.mode!=='none')$('space').textContent=advanced?(dataSlide(state)?'200+ городов':'Твой заголовок'):titles[q.goal];
+ drawWave();
+}
 function simple(){
  const [,name,why,type,brief]=tasks[q.goal], photo=type==='photo',layout=type==='layout',gen=!photo&&!layout,custom=type==='custom';
  const subject=custom?q.brief.trim():type;
@@ -658,7 +734,9 @@ function simple(){
  $('customBox').hidden=!custom;
  for(const id of ['powerBox','backBox','fine'])$(id).hidden=!gen;
  $('frameBox').hidden=layout;
- buttons('power',volumes.map(v=>v[0]),String(q.volume),k=>q.volume=Number(k));
+ $('power').value=q.volume;
+ $('powerName').textContent=volumes[q.volume][0];
+ $('power').setAttribute('aria-valuetext',volumes[q.volume][0]);
  $('powerTip').textContent=['Небольшой акцент и мягкий контраст.','Средний план. Все предметы видны целиком.','Крупный план и яркие блики. Состав кадра сохраняется.'][q.volume];
  buttons('reserve',{left:'Слева',right:'Справа',bottom:'Снизу',center:'Без текста'},q.place,k=>q.place=k);
  const zone={left:'Оставь 40% слева под текст, сюжет справа.',right:'Оставь 40% справа под текст, сюжет слева.',bottom:'Оставь нижнюю четверть под текст.',center:'Сюжет по центру без поля под текст.'}[q.place];
@@ -810,6 +888,7 @@ function render() {
  $('roleHint').hidden=$('screen').hidden=false;
  $('extraMJ').hidden=$('mjSettings').hidden;
  if(!advanced)simple();
+ updateArt();
  try{localStorage.setItem('please-generator-v1',JSON.stringify(state));}catch{}
 }
 function framingLabel(){return {left:'Текст слева.',right:'Текст справа.',bottom:'Текст внизу.',center:'Без резерва под текст.'}[state.place];}
