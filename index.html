@@ -162,10 +162,10 @@ input[type=range]::-moz-range-thumb{background:#6542a5;box-shadow:0 1px 5px #290
 #screen[data-place=bottom] .motif:before{inset:3% -1%}
 #screen[data-mode=hybrid],#screen[data-mode=none]{color:var(--ink)}
 
-/* Presentation tokens · 0.9.7 */
+/* Presentation tokens · 0.9.8 */
 :root{--ink:#2e0449;--plum:#1c042c;--paper:#f5f2f6;--accent:#6542a5;--pressed:#cca9df;--night:#1b1420;--violet:#6542a5;--lilac:#cca9df;--mist:#faf4fe;--muted:#4b196c;--line:color-mix(in srgb,var(--ink) 16%,white);--pad:12px;--inner:calc(var(--radius) - var(--pad));--gutter:20px}
 
-.brand b{color:var(--accent)}
+.brand b{color:#e93358}
 h1{letter-spacing:-.052em}
 .workspace .panel{background:white;border:0;padding:var(--pad);border-radius:var(--radius)}
 #quick,#advanced{gap:10px}
@@ -182,8 +182,10 @@ select,#goal{-webkit-appearance:none;appearance:none;display:block;padding-right
 .row>*{min-width:0}
 button{border-radius:999px}
 button[aria-pressed=true]{background:var(--ink);color:white}
-.hint:not(:empty){background:#f2eff8;border-radius:20px;color:#483959;padding:11px 15px}
-.hint:not(:empty):before,#volName,#powerName{background:var(--mist);color:var(--violet)}
+.hint:not(:empty){position:relative;background:transparent;color:#483959;padding:2px 0 2px 26px}
+.hint:not(:empty):before{position:absolute;left:0;top:3px;background:var(--violet);color:white}
+.panel:last-child .hint:not(:empty){color:#e0d9e5}
+#volName,#powerName{background:var(--mist);color:var(--violet)}
 #screen{border:none;border-radius:var(--inner);background:var(--night)}
 #screen[data-mode=hybrid],#screen[data-mode=none]{background:var(--paper)}
 #screen .motif span{background:var(--lilac);color:var(--ink)}
@@ -211,6 +213,20 @@ input[type=range]{background:transparent;-webkit-appearance:none;border:0}
 #screen{box-shadow:inset 0 0 0 1px #ffffff38}
 #screen[data-mode=archive]{color:white}
 #screen .motif span:last-child{background:#ffb6d2}
+
+#screen .motif:after{
+ content:"";position:absolute;pointer-events:none;z-index:-2;inset:18% 6%;
+ background:linear-gradient(112deg,#ffad69 5%,#f0359d 48%,#773cff 90%);
+ border-radius:60% 40% 68% 32% / 65% 58% 42% 35%;
+ transform:rotate(-12deg);filter:blur(4cqw);opacity:.74;
+ transition:opacity .35s,inset .35s
+}
+#screen[data-light=cool] .motif:after{background:linear-gradient(112deg,#924bff,#f040ce,#296aff)}
+#screen[data-light=detail] .motif:after{background:linear-gradient(112deg,#d99df5,#ff82b9,transparent)}
+#screen[data-vol="0"] .motif:after{inset:32% 15%;opacity:.43}
+#screen[data-vol="2"] .motif:after{inset:5% -2%;opacity:1}
+#screen .motif:empty:after{display:none}
+@media(prefers-reduced-motion:reduce){#screen .motif:after{transition:none}}
 </style>
 </head>
 <body><main>
@@ -265,7 +281,7 @@ input[type=range]{background:transparent;-webkit-appearance:none;border:0}
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.7 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.8 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
