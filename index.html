@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Please Please Generator</title>
 <style>
-:root{color-scheme:light;--ink:#290b37;--paper:#f8f2f8;--line:#e6d9e8;--pink:#ff3b82;--muted:#6d5773;--plum:#240b32}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:0 32px 38px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:73px;gap:12px}.brand{font-weight:850;font-size:19px;letter-spacing:-.06em}.brand b{color:#bb1258}a{color:inherit;text-underline-offset:3px}.intro{padding:33px 0 25px}h1{font-size:clamp(34px,6.8vw,91px);line-height:.98;letter-spacing:-.075em;margin:0 0 15px;font-weight:890}.intro p{margin:0;color:var(--muted);font-size:16px}.workspace{display:grid;grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:22px;min-width:0}h2{font-size:23px;letter-spacing:-.04em;margin:0 0 15px}fieldset{padding:0;border:0;margin:0 0 15px;min-width:0}legend,.label{font-weight:750;display:block;margin-bottom:7px}.chips{display:flex;flex-wrap:wrap;gap:6px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button,select,input[type=text]{min-height:38px;border:1px solid var(--line);border-radius:10px;background:white;padding:7px 10px}button:hover{border-color:#9c6ba6}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #a01960;outline-offset:3px}input[type=text],select{width:100%}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.minor{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:8px}input[type=range]{width:100%;margin:1px 0;accent-color:#b51761;cursor:pointer}.screen{height:clamp(185px,24vw,310px);border-radius:15px;background:#1a1122;position:relative;overflow:hidden;isolation:isolate;color:#fff;--anchor:70%;--alpha:.65;display:grid;place-items:center}.screen:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at var(--anchor) 32%,#ed409a 0%,#6e297e 35%,transparent 68%);opacity:var(--alpha);z-index:-1}.screen[data-light=cool]:before{background:radial-gradient(ellipse at var(--anchor) 32%,#e632aa 0%,#4238b5 39%,transparent 68%)}.screen[data-light=detail]:before{background:radial-gradient(ellipse at var(--anchor) 32%,#ffe6d8 0%,#923a87 28%,transparent 65%)}.screen[data-mode=hybrid]{background:#faf9f7;color:var(--ink);--alpha:0}.screen[data-place=right]{--anchor:27%}.screen[data-place=bottom]{--anchor:65%}.screen[data-vol="0"]{--alpha:.17}.screen[data-vol="2"]{--alpha:.9}.screen[data-mode=none]{background:#f5eafa;color:var(--ink);--alpha:0}.screen[data-mode=archive]{background:#291e36;--alpha:.14}.screen small{position:absolute;top:11px;left:12px;background:#210d2d;color:white;padding:4px 8px;border-radius:20px}.space{position:absolute;left:6%;top:39%;width:32%;height:28%;border:1px dashed currentColor;opacity:.72;border-radius:8px;display:grid;place-items:center;font-size:12px;text-align:center;padding:5px}.screen[data-place=right] .space{left:auto;right:6%}.screen[data-place=bottom] .space{left:6%;top:auto;bottom:7%;width:88%;height:21%}.motif{position:absolute;left:48%;top:22%;width:43%;height:62%;display:grid;align-content:center;justify-items:center;gap:9px;text-align:center}.screen[data-place=right] .motif{left:9%}.screen[data-place=bottom] .motif{left:29%;top:16%;height:52%}.screen[data-place=center] .motif{left:24%;width:52%}.screen[data-place=center] .space,.screen[data-mode=none] .motif{display:none}.screen[data-mode=none] .space{left:12%;width:76%;top:31%;height:40%}.motif span{background:#f8d9f0;color:var(--ink);border-radius:20px;padding:5px 13px;font-size:clamp(12px,1.35vw,18px);font-weight:800;max-width:100%;overflow-wrap:anywhere;line-height:1.16}.motif span:first-child{transform:rotate(-8deg)}.motif span:last-child{transform:rotate(8deg);background:#ff77a9}.screen[data-vol="0"] .motif{transform:scale(.82)}.screen[data-vol="2"] .motif{transform:scale(1.13)}.screen[data-place=center][data-mode=none] .space{display:grid}.result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:15px 0 8px}.result-head h2{margin:0}textarea{display:block;width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#faf6fa;padding:12px;font:13px/1.55 ui-monospace,monospace}.copy{background:var(--pink);border-color:transparent;font-weight:850}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.status{font-size:13px;color:var(--muted)}.hint{color:var(--muted);font-size:13px;margin:6px 0 0}.idea{padding:10px;border-radius:10px;background:#f8eff8;margin:0 0 14px;min-height:43px}.idea p{margin:0}.off,[hidden]{display:none!important}details{margin-top:14px}summary{cursor:pointer;font-weight:750}details .row{margin-top:8px}footer{margin-top:19px;color:var(--muted);font-size:12px;display:flex;gap:13px;flex-wrap:wrap}@media(max-width:850px){.workspace{grid-template-columns:1fr}.screen{height:245px}}@media(max-width:480px){main{padding:0 13px 22px}.panel{padding:15px}.row{grid-template-columns:1fr}.intro{padding-top:25px}header{min-height:55px}header a{display:none}}
-.screen[data-mode=mini]{background:#340e2c}.screen[data-mode=mini]:before{background:radial-gradient(ellipse at var(--anchor) 42%,#9f446f 0%,#66234e 38%,transparent 66%)}
+:root{color-scheme:light;--ink:#290b37;--paper:#f8f2f8;--line:#e6d9e8;--pink:#ff3b82;--muted:#6d5773;--plum:#240b32}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:0 32px 38px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:73px;gap:12px}.brand{font-weight:850;font-size:19px;letter-spacing:-.06em}.brand b{color:#bb1258}a{color:inherit;text-underline-offset:3px}.intro{padding:33px 0 25px}h1{font-size:clamp(34px,6.8vw,91px);line-height:.98;letter-spacing:-.075em;margin:0 0 15px;font-weight:890}.intro p{margin:0;color:var(--muted);font-size:16px}.workspace{display:grid;grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:22px;min-width:0}h2{font-size:23px;letter-spacing:-.04em;margin:0 0 15px}fieldset{padding:0;border:0;margin:0 0 15px;min-width:0}legend,.label{font-weight:750;display:block;margin-bottom:7px}.chips{display:flex;flex-wrap:wrap;gap:6px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button,select,input[type=text]{min-height:38px;border:1px solid var(--line);border-radius:10px;background:white;padding:7px 10px}button:hover{border-color:#9c6ba6}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #a01960;outline-offset:3px}input[type=text],select{width:100%}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.minor{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:8px}input[type=range]{width:100%;margin:1px 0;accent-color:#b51761;cursor:pointer}.screen{height:clamp(185px,24vw,310px);border-radius:15px;background:#1a1122;position:relative;overflow:hidden;isolation:isolate;color:#fff;--anchor:70%;--alpha:.65;display:grid;place-items:center}.screen:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at var(--anchor) 32%,#ed409a 0%,#6e297e 35%,transparent 68%);opacity:var(--alpha);z-index:-1}.screen[data-mode=hybrid]{background:#faf9f7;color:var(--ink);--alpha:0}.screen[data-place=right]{--anchor:27%}.screen[data-place=bottom]{--anchor:65%}.screen[data-vol="0"]{--alpha:.17}.screen[data-vol="2"]{--alpha:.9}.screen[data-mode=none]{background:#f5eafa;color:var(--ink);--alpha:0}.screen[data-mode=archive]{background:#291e36;--alpha:.14}.screen small{position:absolute;top:11px;left:12px;background:#210d2d;color:white;padding:4px 8px;border-radius:20px}.space{position:absolute;left:6%;top:39%;width:32%;height:28%;border:1px dashed currentColor;opacity:.72;border-radius:8px;display:grid;place-items:center;font-size:12px;text-align:center;padding:5px}.screen[data-place=right] .space{left:auto;right:6%}.screen[data-place=bottom] .space{left:6%;top:auto;bottom:7%;width:88%;height:21%}.motif{position:absolute;left:48%;top:22%;width:43%;height:62%;display:grid;align-content:center;justify-items:center;gap:9px;text-align:center}.screen[data-place=right] .motif{left:9%}.screen[data-place=bottom] .motif{left:29%;top:16%;height:52%}.screen[data-place=center] .motif{left:24%;width:52%}.screen[data-place=center] .space,.screen[data-mode=none] .motif{display:none}.screen[data-mode=none] .space{left:12%;width:76%;top:31%;height:40%}.motif span{background:#f8d9f0;color:var(--ink);border-radius:20px;padding:5px 13px;font-size:clamp(12px,1.35vw,18px);font-weight:800;max-width:100%;overflow-wrap:anywhere;line-height:1.16}.motif span:first-child{transform:rotate(-8deg)}.motif span:last-child{transform:rotate(8deg);background:#ff77a9}.screen[data-vol="0"] .motif{transform:scale(.82)}.screen[data-vol="2"] .motif{transform:scale(1.13)}.screen[data-place=center][data-mode=none] .space{display:grid}.result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:15px 0 8px}.result-head h2{margin:0}textarea{display:block;width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#faf6fa;padding:12px;font:13px/1.55 ui-monospace,monospace}.copy{background:var(--pink);border-color:transparent;font-weight:850}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.status{font-size:13px;color:var(--muted)}.hint{color:var(--muted);font-size:13px;margin:6px 0 0}.idea{padding:10px;border-radius:10px;background:#f8eff8;margin:0 0 14px;min-height:43px}.idea p{margin:0}.off,[hidden]{display:none!important}details{margin-top:14px}summary{cursor:pointer;font-weight:750}details .row{margin-top:8px}footer{margin-top:19px;color:var(--muted);font-size:12px;display:flex;gap:13px;flex-wrap:wrap}@media(max-width:850px){.workspace{grid-template-columns:1fr}.screen{height:245px}}@media(max-width:480px){main{padding:0 13px 22px}.panel{padding:15px}.row{grid-template-columns:1fr}.intro{padding-top:25px}header{min-height:55px}header a{display:none}}
+.screen[data-mode=mini]{background:#340e2c}
 .screen[data-mode=hybrid]:before,.screen[data-mode=none]:before{display:none}
 input[type=checkbox]{accent-color:#b51761}
 #mjSettings{margin:8px 0}
@@ -71,25 +71,25 @@ button[aria-pressed=false]{background:transparent}
 @media(max-width:540px){:root{--radius:26px}#quick fieldset,#advanced fieldset,#fine{padding:18px 16px}#paths{width:100%}#paths button{flex:1;padding-inline:8px}.chips button{font-size:13px;padding:8px 10px}#models button{flex:auto}#models{width:100%}.result-head,.actions,#extraMJ{margin:14px 4px}#prompt{font-size:16px}#quick .chips button{padding-inline:8px}#reserve{display:grid;grid-template-columns:1fr 1fr}}
 
 /* 0.9.2 */
-:root{--radius:40px;--acid:#e1ff66}
-body{background:linear-gradient(112deg,#b2eedc,transparent 47% 65%,#ffd1bc),linear-gradient(25deg,#f9ebce,#ebdeff 55%,#c2c8ff);background-attachment:fixed}
+:root{--radius:40px;--gold:#ffe260}
+body{background:#300643}
 h1{font-weight:600;letter-spacing:-.072em}
 #quick fieldset,#advanced fieldset,#fine{background:#ffffffb8;box-shadow:inset 0 1px #ffffffba}
 #quick fieldset:first-child{background:linear-gradient(115deg,#ffbdd9,#ffabc9 60%,#ffc4ac)}
 #paths,#goal{background:#ffffffaa}
 .hint:not(:empty){background:#e8e5f7c9}
-#powerName,#volName{float:right;font-size:14px;letter-spacing:-.02em;background:var(--acid);padding:4px 12px;border-radius:22px}
-input[type=range]{appearance:none;height:34px;background:transparent;display:block;padding:0;--track:linear-gradient(to right,#202026 0 var(--level),transparent var(--level)),repeating-linear-gradient(110deg,#49395842 0 2px,transparent 2px 6px)}
+#powerName,#volName{float:right;font-size:14px;letter-spacing:-.02em;background:var(--gold);padding:4px 12px;border-radius:22px}
+input[type=range]{appearance:none;height:34px;background:transparent;display:block;padding:0;--track:linear-gradient(90deg,#ff9b67,#ee5497,#ba49e9)}
 input[type=range]::-webkit-slider-runnable-track{background:var(--track);height:14px;border-radius:14px}
 input[type=range]::-moz-range-track{background:var(--track);height:14px;border-radius:14px}
-input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--acid);width:32px;height:32px;margin-top:-9px;border-radius:50%;border:8px solid #201e23;box-shadow:0 2px 6px #30223a40}
-input[type=range]::-moz-range-thumb{background:var(--acid);width:16px;height:16px;border-radius:50%;border:8px solid #201e23}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:#fff;width:32px;height:32px;margin-top:-9px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 6px #30223a40}
+input[type=range]::-moz-range-thumb{background:#fff;width:24px;height:24px;border-radius:50%;border:4px solid #fff}
 input[type=range]:disabled{opacity:.5}
 .panel:last-child{background:#19191e;box-shadow:0 14px 40px #27234118}
 #screen{container-type:inline-size;background:#100e18}
 #screen[data-mode=hybrid],#screen[data-mode=none]{background:#faf9f7}
 #screen:before{display:none}
-#wave{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+
 #screen small{background:transparent;opacity:.72;font-size:12px}
 #space{border:0;padding:0;opacity:1;font-size:clamp(16px,5.1cqw,34px);line-height:1.04;font-weight:580;letter-spacing:-.055em;place-items:center start;text-align:left;text-wrap:balance;width:36%}
 #screen[data-place=bottom] #space,#screen[data-mode=none] #space{width:88%;left:6%;place-items:center;text-align:center}
@@ -97,18 +97,52 @@ input[type=range]:disabled{opacity:.5}
 #screen[data-place=bottom] .motif{top:12%;width:58%;left:21%}
 .motif{transition:transform .35s ease,left .35s ease;gap:5px}
 .motif span{font-size:clamp(12px,3cqw,18px);font-weight:620;letter-spacing:-.025em;border-radius:50px;padding:8px 14px;box-shadow:0 4px 15px #11021c30}
-.motif span:last-child{background:var(--acid)}
+.motif span:last-child{background:var(--gold)}
 .motif[data-many=yes] span{font-size:clamp(11px,2.4cqw,15px);padding:5px 10px}
-#copy{background:var(--acid)}#copy:hover{background:#eeffa8}
+#copy{background:var(--gold)}#copy:hover{background:#bd2040}
 #prompt{background:#28282e}
 @media(min-width:851px){.workspace>.panel:last-child{position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow:auto;scrollbar-width:thin}}
 @media(max-width:540px){:root{--radius:26px}}
 @media(prefers-reduced-motion:reduce){.motif{transition:none}}
+
+/* Quiz Please */
+:root{--ink:#300643;--muted:#71567f;--card:#451562;--hint:#eddff9;--cta:#cf294b}
+header,.intro,footer,#glassControl,#whiteControl{color:white}
+.brand b,.intro h1 em{color:var(--gold);font-style:normal}
+.intro p,footer{color:#ebd9f6}
+#paths{background:#491964;color:white}
+#paths button[aria-pressed=true]{color:var(--ink);background:white;border-color:white}
+#quick fieldset,#advanced fieldset,#fine,#crop{background:#fff;box-shadow:none}
+#crop{padding:18px 24px;border-radius:var(--radius);margin:0}
+#quick fieldset:first-child{background:#f5dcff}
+#goal{background:white}
+.guide{color:var(--ink)}
+.hint:not(:empty){background:#f4edfa;color:#503263}
+.hint:not(:empty):before{color:#562572;background:#e6d3f6}
+.panel:last-child{background:var(--card);box-shadow:none}
+#screen{background:#19171e;color:#fff;border:2px solid #bc9ad1}
+#screen[data-mode=hybrid],#screen[data-mode=none]{background:#fff;color:var(--ink)}
+#screen small{opacity:1;font-size:12px}
+#screen .motif span{background:#f2dbff;color:var(--ink);box-shadow:none}
+#screen .motif span:last-child{background:var(--gold)}
+#space{font-weight:680;overflow-wrap:anywhere}
+.panel:last-child button[aria-pressed=false],#shuffle{background:#582674;border-color:#9767b1}
+#prompt{background:#320947;color:white}
+#copy{color:white;background:var(--cta)}
+#copy:hover{background:#b91e40}
+#copy:disabled{background:#69447d;color:#e5cfea;cursor:default}
+#extraMJ,.status{color:#f4e9ff}
+#mjSettings .hint:not(:empty){background:transparent;color:#f4e9ff;padding:0}
+#mjSettings .hint:before{display:none}
+#glassControl,#whiteControl{padding-inline:20px}
+#advanced fieldset:has(#themeObject) .row:has(label[hidden]){grid-template-columns:1fr}
+input[type=range]::-webkit-slider-thumb{box-shadow:0 1px 6px #30064366}
+:focus-visible{outline:3px solid #e24f93;outline-offset:2px}
 </style>
 </head>
 <body><main>
 <header><div class="brand">please<b>!</b> please<b>!</b></div><a href="#sources">Корпоративный сайт</a></header>
-<section class="intro"><div><h1>Please Please Generator</h1><p>Конструктор визуалов для презентаций «Квиз, плиз!»</p></div><div class="chips" id="paths" aria-label="Режим"></div></section>
+<section class="intro"><div><h1>Please Please <em>Generator</em></h1><p>Конструктор визуалов для презентаций «Квиз, плиз!»</p></div><div class="chips" id="paths" aria-label="Режим"></div></section>
 <div class="workspace">
 <section class="panel" aria-labelledby="setup"><h2 id="setup">Задача слайда</h2>
 <div id="quick">
@@ -119,19 +153,19 @@ input[type=range]:disabled{opacity:.5}
 <fieldset id="backBox"><legend>Фон</legend><div class="chips" id="back"></div><p class="hint" id="backTip"></p></fieldset>
 <details id="fine"><summary>Тонкая настройка</summary><div class="row"><label>Формат<select id="aspect"></select></label><label>Свет<select id="glow"></select></label></div></details></div>
 <div id="advanced" hidden>
-<fieldset><legend>Тип слайда</legend><div class="chips" id="roles"></div></fieldset>
+<fieldset><legend>Тип слайда</legend><div class="chips" id="roles"></div><p class="hint" id="roleHint"></p></fieldset>
 
 <fieldset id="theme-field"><legend>Тема</legend><div class="chips" id="themes"></div></fieldset>
 <fieldset><legend>Визуальный приём</legend><div class="chips" id="methods"></div><p class="hint" id="methodHint"></p>
-<details id="other"><summary>Готовые сцены и другие варианты</summary><div class="chips" id="modes"></div></details><p class="hint" id="imageAdvice"></p></fieldset>
+<details id="other"><summary>Готовые сцены и другие варианты</summary><div class="chips" id="modes"></div></details></fieldset>
 
-<fieldset id="volume-field"><label class="label" for="volume">Громкость <output id="volName" for="volume"></output></label><input type="range" id="volume" min="0" max="2" step="1"><div class="minor"><span>Тихо</span><span>Нормально</span><span>Громко</span></div><p class="hint" id="volumeRecommendation" aria-live="polite"></p><p class="hint" id="volHint"></p></fieldset>
+<fieldset id="volume-field"><label class="label" for="volume">Громкость <output id="volName" for="volume"></output></label><input type="range" id="volume" min="0" max="2" step="1"><div class="minor"><span>Тихо</span><span>Нормально</span><span>Громко</span></div><p class="hint" id="volHint"></p></fieldset>
 <fieldset id="composition-controls" hidden><legend>Композиция</legend><div class="chips" id="compositions"></div><p class="hint" id="compositionHint"></p></fieldset>
 <fieldset id="conceptField" hidden><legend>Идея кадра</legend><div class="chips" id="concepts"></div><label id="actorField" hidden>Главный предмет<select id="actor"></select></label><p id="conceptHint" class="hint"></p></fieldset>
 
 <div id="object-controls">
-<fieldset><legend>Основные предметы</legend><div class="row"><label>Предмет темы<select id="themeObject"></select></label><label>Предмет квиза<select id="quizObject"></select></label></div><p class="hint">На громком уровне окружение подбирается автоматически.</p></fieldset>
-<div class="idea"><p id="idea"></p></div>
+<fieldset><legend>Основные предметы</legend><div class="row"><label>Предмет темы<select id="themeObject"></select></label><label>Предмет квиза<select id="quizObject"></select></label></div></fieldset>
+
 
 <fieldset><label class="label" id="sceneLabel" for="scene">Своя ситуация</label><input id="scene" type="text" placeholder="Например, карандаш застрял в кубике льда"></fieldset>
 </div>
@@ -150,19 +184,19 @@ input[type=range]:disabled{opacity:.5}
 <details id="crop"><summary>Кадрирование</summary><div class="row"><label>Место под текст<select id="place"><option value="left">Слева</option><option value="right">Справа</option><option value="bottom">Внизу</option><option value="center">Без резерва</option></select></label><label>Формат<select id="ratio"><option>16:9</option><option>4:3</option><option>1:1</option><option>4:5</option><option>3:4</option><option>9:16</option><option>3:2</option><option>2:3</option></select></label></div></details></div>
 </section>
 <section class="panel" aria-labelledby="outputTitle">
-<div class="screen" id="screen" role="img"><canvas id="wave" aria-hidden="true"></canvas><small>Композиция</small><div class="space" id="space"></div><div class="motif" id="motif"></div></div>
+<div class="screen" id="screen" role="img"><small>Схема размещения</small><div class="space" id="space"></div><div class="motif" id="motif"></div></div>
 <div class="result-head"><h2 id="outputTitle">Промпт</h2><div class="chips" id="models"></div></div>
 <details id="extraMJ"><summary>Настройки Midjourney</summary><div id="mjSettings" hidden><b>Thinking</b><div class="chips" id="thinking"></div><p class="hint" id="thinkHint"></p><details><summary>Единый стиль серии</summary><label for="styleCode">Код стиля Midjourney</label><input id="styleCode" type="text" inputmode="numeric" placeholder="Число из Copy Style code"><p class="hint">Код сохраняется для следующих слайдов. Если у тебя картинка, добавь её в Styles в Midjourney.</p></details><p id="styleNote" class="hint"></p></div></details>
-<p class="hint" id="roleHint"></p>
+
 <textarea id="prompt" aria-labelledby="outputTitle" readonly></textarea>
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.2 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.3 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
- title: ['Титул',2,'left','flash','Крупный образ, который задаёт тон всей презентации.'],
+ title: ['Титул',2,'left','flash','Для деловой обложки подойдёт нормальная громкость, для эмоционального открытия — громкая.'],
  divider: ['Отсечка',1,'left','flash','Одна читаемая метафора для перехода к новому разделу.'],
  corporate: ['Корпоратив',2,'bottom','flash','Передай ощущение совместной игры через один узнаваемый момент.'],
  package: ['Пакет',1,'left','glass','Текст пакета и цена ведут. Стекло подходит для B2B.'],
@@ -686,45 +720,8 @@ for(const [id,key] of Object.entries({goal:'goal',aspect:'ratio',glow:'light',br
  $(id).oninput=e=>{q[key]=e.target.value;if(id==='goal')q.volume=1;render()};
 }
 $('power').oninput=e=>{q.volume=Number(e.target.value);render()};
-let lastWave='';
-function drawWave(){
- const screen=$('screen'),canvas=$('wave'),{place,mode,light,vol}=screen.dataset;
- const w=screen.clientWidth,h=screen.clientHeight,v=Number(vol);
- if(!w||!h)return;
- const d=Math.min(2,window.devicePixelRatio||1),key=[w,h,d,place,mode,light,v].join('/');
- if(lastWave===key)return;
- lastWave=key;
- canvas.width=w*d;canvas.height=h*d;
- const c=canvas.getContext('2d');
- if(!c||mode==='none')return;
- c.scale(d,d);
- const white=mode==='hybrid',bottom=place==='bottom';
- const x=w*({left:.706,right:.294,center:.5,bottom:.5}[place]||.5),y=h*(bottom?.38:.52);
- const r=Math.min(w*(bottom?.35:place==='center'?.39:.286),h*(bottom?.36:.54))*[.64,.94,1.31][v];
- const gradient=c.createLinearGradient(x-r,y-r*.45,x+r,y+r*.45);
- const colors=white?['#ec4714','#cb1669','#753aba','#281171']:light==='cool'?['#795fff','#ff51c3','#646aff','#79fffa']:light==='detail'?['#ffa270','#fff6db','#ed95fe','#9271ff']:['#ffae53','#ff5979','#ff35d6','#8264ff'];
- colors.forEach((color,i)=>gradient.addColorStop(i/3,color));
- c.fillStyle=gradient;
- const tau=Math.PI*2;
- for(let j=0;j<52;j++){
-  const t=j*tau/52;
-  for(let i=0;i<164;i++){
-   const a=i*tau/164,b=t+2*a,ring=.74+.25*Math.cos(b)+.096*Math.sin(3*a+v*.45);
-   const u=ring*Math.cos(a),z=Math.sin(b);
-   const k=ring*Math.sin(a)*.69+.26*z+.135*Math.sin(2*a+.5);
-   const px=x+r*(u+.3*k),py=y+r*(k-.29*u);
-   const depth=.5+.5*Math.cos(b-.9);
-   c.globalAlpha=(.16+.8*depth)*[.64,.9,1][v];
-   c.beginPath();c.arc(px,py,Math.max(.45,r*(.003+.007*depth)),0,tau);c.fill();
-  }
- }
-}
-new ResizeObserver(drawWave).observe($('screen'));
 function updateArt(){
- for(const id of ['volume','power'])$(id).style.setProperty('--level',Number($(id).value)*50+'%');
- const titles=['Мировой охват','Игра для команды','','Темы игр','Игра про вас','Угадай трек','Играем вместе','Наша победа','Спецпроекты','','Наши кейсы','Твой заголовок'];
- if($('screen').dataset.mode!=='none')$('space').textContent=advanced?(dataSlide(state)?'200+ городов':'Твой заголовок'):titles[q.goal];
- drawWave();
+ if($('screen').dataset.mode!=='none')$('space').textContent='Ваш заголовок';
 }
 function simple(){
  const [,name,why,type,brief]=tasks[q.goal], photo=type==='photo',layout=type==='layout',gen=!photo&&!layout,custom=type==='custom';
@@ -804,20 +801,9 @@ function render() {
  });
  buttons('miniScenes',Object.fromEntries(Object.entries(miniScenes).map(([key,scene])=>[key,scene.label])),state.miniScene,key=>{state.miniScene=key;});
  $('theme-field').hidden=mini || (campaign&&!hasCast(state)) || custom || state.mode==='none';
- $('imageAdvice').textContent=({
-  title:'Для обложки попробуй орбиту или подмену масштаба.',
-  divider:'Для перехода между разделами подойдёт один предмет с неожиданным стыком.',
-  package:'Предметная съёмка или стекло для одного пакета. Для сравнения пакетов — спокойная постановка или без картинки.',
-  project:'Свяжи продукт партнёра с квизом через общую форму или действие.',
-  metrics:'Без картинки, если главное — цифры. Архивное фото добавляй, когда оно объясняет контекст.',
-  infographic:'Без картинки, если главное — данные. Предметная съёмка уместна как тихий акцент.',
-  case:'Фото из архива — реальное событие и результат.',
-  corporate:'Для громкого корпоратива выбери два главных предмета. Генератор добавит офисные вещи, детали игры и неожиданные ассоциации.',
-  everyday:'Покажи знакомое действие через повседневные вещи.'
- })[state.role] || role[4];
  $('composition-controls').hidden=!objects||custom||state.method==='reveal';
- if(state.method==='scale'&&objects)$('imageAdvice').textContent='Размер стола помогает оценить масштаб предмета.';
- if(liveScale(state))$('imageAdvice').textContent='Люди задают масштаб. Цветной свет остаётся на предмете.';
+
+
  $('compositionHint').textContent=liveScale(state)?'Акцент — предмет и игроки. Группа добавляет пиццу и напитки на стол.':state.method==='scale'?'Акцент объединяет миниатюру и предмет. Группа добавляет детали игры.':compositions[state.composition][1];
 
  buttons('compositions',Object.fromEntries(layouts[state.method].map(key=>[key,compositions[key][0]])),state.composition,key=>{state.composition=key;});
@@ -838,22 +824,19 @@ function render() {
  $('scene').closest('fieldset').hidden=alive;
  $('quizObject').closest('label').hidden=single;
  $('themeObject').closest('fieldset').querySelector('legend').textContent=single?'Главный предмет':'Основные предметы';
- $('themeObject').closest('fieldset').querySelector('p').textContent=single?'Акцент сохраняет один предмет на любой громкости.':'На громком уровне окружение подбирается автоматически.';
- $('sceneLabel').textContent=generated?'Своя сцена на английском вместо готовой пары':'Какой кадр нужен';
+
+ $('sceneLabel').textContent=generated?'Своя сцена на английском':'Какой кадр нужен';
  $('scene').placeholder=generated?'A pencil is trapped inside an ice cube':'Например, реакция команды на объявление результатов';
- for(const id of ['themeObject','quizObject','idea']) $(id).closest(id==='idea'?'.idea':'fieldset').hidden=!objects || custom;
+ for(const id of ['themeObject','quizObject']) $(id).closest('fieldset').hidden=!objects || custom;
  $('models').hidden=!generated;$('shuffle').hidden=!objects || hybrid || concept || custom;$('volume-field').hidden=state.mode==='none';
  for(const id of ['volume','place','ratio','staging','light','hybridBrief']) if($(id).value!==String(state[id])) $(id).value=state[id];
  const currentScene=state.mode==='archive'?state.archiveBrief:state.scene;
  if($('scene').value!==currentScene) $('scene').value=currentScene;
- $('volumeRecommendation').textContent=state.role==='title'
-  ? (state.volume===0?'Для титула выбирай «Нормально» или «Громко». Тихий вариант не предусмотрен в шаблоне.':'Нормально — для спокойного делового титула, громко — для эмоционального открытия.')
-  : dataSlide(state)?'Громкость зафиксирована на «Тихо». График и цифры — главный акцент.':'';
  $('volName').textContent=volumes[state.volume][0];$('volHint').textContent=state.mode==='archive'?['Небольшое фото.','Крупное фото.','Эмоциональный кадр.'][state.volume]:campaign?['Компактная сцена, больше воздуха.','Ясный главный объект и собранная композиция.','Крупное действие и выразительные детали.'][state.volume]:mini?miniVolumes[state.volume].hint:volumes[state.volume][1];
  if(custom&&state.volume===2)$('volHint').textContent='Крупный план. Состав своей сцены ты задаёшь в описании.';
  if(objects&&!hasCast(state)&&!custom)$('volHint').textContent=['Компактный кадр, много воздуха.','Средний план, ясный силуэт.','Крупный план, выразительные детали.'][state.volume];
- $('volume').setAttribute('aria-valuetext',volumes[state.volume][0]);$('roleHint').textContent=mini?'Момент из игры в виде физической миниатюры.':role[4];
- $('idea').textContent=alive?'Наклон и поворот передают характер предметов.':single?'В кадре только '+first+'.':first+' + '+second;
+ $('volume').setAttribute('aria-valuetext',volumes[state.volume][0]);$('roleHint').textContent=role[4];
+
  $('ensemble').hidden=!hasCast(state);
  if(hasCast(state)){
   const main=leadItems(state),extra=castFor(state);
@@ -869,6 +852,8 @@ function render() {
  if(liveScale(state))$('volHint').textContent=['Предмет ростом с сидящего игрока. Много воздуха.','Предмет вдвое выше сидящего игрока.','Предмет втрое выше игроков. Общий план и тот же состав команды.'][state.volume];
  $('studio-controls').hidden=!objects;
  $('staging').disabled=custom||concept||alive;
+ if(state.role==='title'&&state.volume===0)$('volHint').textContent='Для титула в шаблоне выбери «Нормально» или «Громко».';
+ if(dataSlide(state))$('volHint').textContent='Громкость зафиксирована на «Тихо», чтобы сохранить акцент на данных.';
  $('outputTitle').textContent=generated?'Промпт':state.mode==='archive'?'Бриф для поиска':'Решение для слайда';
  $('copy').textContent=generated?'Копировать промпт':state.mode==='archive'?'Копировать бриф':'Копировать решение';
  $('prompt').value=buildPrompt(state);
