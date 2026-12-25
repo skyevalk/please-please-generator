@@ -162,7 +162,7 @@ input[type=range]::-moz-range-thumb{background:#6542a5;box-shadow:0 1px 5px #290
 #screen[data-place=bottom] .motif:before{inset:3% -1%}
 #screen[data-mode=hybrid],#screen[data-mode=none]{color:var(--ink)}
 
-/* Presentation tokens · 0.9.11 */
+/* Presentation tokens · 0.9.12 */
 :root{--ink:#2e0449;--plum:#1c042c;--paper:#f5f2f6;--accent:#6542a5;--pressed:#cca9df;--night:#1b1420;--violet:#6542a5;--lilac:#cca9df;--mist:#faf4fe;--muted:#4b196c;--line:color-mix(in srgb,var(--ink) 16%,white);--pad:12px;--inner:calc(var(--radius) - var(--pad));--gutter:20px}
 
 .brand b{color:#e93358}
@@ -252,8 +252,8 @@ label>select,#hybridBrief{display:block;margin-top:8px;font-weight:500}
 #volume-field .label,#powerBox .label{padding-bottom:3px}
 #volume-field .minor,#powerBox .minor{font-size:12px}
 #advanced .hint:empty,#quick .hint:empty{display:none}
-#advanced .chips:is(#roles,#themes,#methods,#concepts,#modes){display:block;text-wrap:balance;line-height:0;font-size:0;margin-inline:-3px;margin-block:-3px}
-#advanced .chips:is(#roles,#themes,#methods,#concepts,#modes) button{display:inline-block;vertical-align:middle;margin:3px;max-width:calc(100% - 6px);text-wrap:wrap}
+#advanced .chips:is(#concepts,#modes){display:block;text-wrap:balance;line-height:0;font-size:0;margin-inline:-3px;margin-block:-3px}
+#advanced .chips:is(#concepts,#modes) button{display:inline-block;vertical-align:middle;margin:3px;max-width:calc(100% - 6px);text-wrap:wrap}
 #advanced #methods button{padding-inline:10px}
 #advanced #other[open] summary{margin-bottom:10px}
 #advanced #other summary{font-size:14px}
@@ -284,6 +284,23 @@ input[type=range]::-moz-range-thumb{background:#583781}
 }
 #advanced #leads button,#advanced #amounts button{flex:1 0 auto}
 #cast span:not(.lead){background:var(--mist)}
+
+/* Compact builder */
+header{min-height:42px}
+.intro{padding:4px 0 14px;gap:10px;align-items:center}
+.intro h1{font-size:clamp(28px,3.3vw,44px);margin-bottom:4px}
+.intro p{font-size:14px}
+#advanced{gap:8px}
+#advanced fieldset{padding-block:13px}
+#advanced legend{padding-bottom:8px}
+#advanced :is(#roles,#themes,#methods){display:flex;flex-wrap:wrap;gap:5px}
+#advanced :is(#roles,#themes,#methods) button{flex:1 0 auto;letter-spacing:-.01em;padding-inline:8px}
+#advanced #roles button{padding-inline:7px}
+#advanced #compositions button{padding-inline:7px}
+@media(pointer:fine){
+ #advanced .chips button{min-height:32px;padding-block:6px}
+}
+@media(max-width:850px){.intro{align-items:flex-start}}
 </style>
 </head>
 <body><main>
@@ -338,7 +355,7 @@ input[type=range]::-moz-range-thumb{background:#583781}
 <div class="actions"><button type="button" class="copy" id="copy">Копировать промпт</button><button type="button" id="shuffle">Другая пара</button><span class="status" id="status" role="status"></span></div>
 </section>
 </div>
-<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.11 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
+<footer id="sources"><a href="https://corp.quizplease.ru/" target="_blank" rel="noopener">Корпоративный сайт</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/CHANGELOG.md">v0.9.12 · История версий</a><a href="https://github.com/skyevalk/please-please-generator/blob/main/QP-Image-Guide.md">Гайд по миниатюрам</a></footer>
 </main>
 <script>
 const roles = {
@@ -961,7 +978,7 @@ function renderFrame() {
  $('crop').hidden=state.mode==='none';
  if($('styleCode').value!==state.styleCode) $('styleCode').value=state.styleCode;
  $('styleNote').textContent=!state.styleCode?'':/^\d+$/.test(state.styleCode)?'Стиль серии · '+state.styleCode:'Код не применён. Введи только цифры.';
- buttons('roles',Object.fromEntries(Object.entries(roles).map(([k,v])=>[k,v[0]])),state.role,chooseRole);
+ buttons('roles',Object.fromEntries(Object.keys(roles).filter(k=>k!=='case').flatMap(k=>k==='comparison'?[k,'case']:[k]).map(k=>[k,roles[k][0]])),state.role,chooseRole);
  buttons('themes',Object.fromEntries(Object.keys(themes).filter(k=>k!=='quiz').flatMap(k=>k==='partner'?['partner','quiz']:[k]).map(k=>[k,themes[k][0]])),state.theme,key=>{state.theme=key;state.actor=0;state.first=0;state.hybridPair=pairKeys(key)[0];});
  buttons('modes',Object.fromEntries(allowedModes().map(key=>[key,modes[key]])),state.mode,key=>{
   if(key===state.mode) return;
